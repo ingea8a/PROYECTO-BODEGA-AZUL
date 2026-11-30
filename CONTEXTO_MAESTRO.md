@@ -91,3 +91,4 @@ Script generador: [`01_Visor_CAD_3D/scripts/build_faithful_cad.py`](./01_Visor_C
   "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --enable-webgl --use-gl=angle --use-angle=swiftshader --window-size=1520,880 --virtual-time-budget=2500 --screenshot=out.png file:///ruta/al/archivo.html
   ```
 - **Sincronización con Google Drive:** La carpeta de entrega previa está en `G:\Mi unidad\Entrega_Final_Traslado_Planta_NOVAMIX` (no crear carpetas directamente en la raíz `G:\`).
+- **Web App Traslado San Isidro (`06_App_Web_Traslado_San_Isidro/`):** Migrada desde `AI-Factory-A8a/04-APPS/traslado-san-isidro` con su workflow `.github/workflows/deploy-apps-script.yml` (usa `clasp` y el secret `CLASPRC_JSON` en GitHub Actions, preservando el `scriptId` y `.webapp-deploy-id` originales).

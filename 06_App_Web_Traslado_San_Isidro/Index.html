@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Novamix Project · Traslado San Isidro a Cota</title>
+  <!-- Tailwind CSS + Fuente Inter (estética limpia industrial) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            novamix: {
+              900: '#0b1f52',
+              800: '#0f2a63',
+              700: '#1d4ed8',
+              600: '#0e6a94'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Estilos de precisión para la vista dividida MS Project (WBS + Gantt) */
+    .vista { display: none; }
+    .vista.activa { display: block; }
+    .ms-split {
+      display: grid;
+      grid-template-columns: 58% 42%;
+    }
+    @media (max-width: 1120px) {
+      .ms-split { grid-template-columns: 1fr; }
+    }
+    .gantt-row-grid {
+      height: 44px;
+      border-bottom: 1px solid #f1f5f9;
+      position: relative;
+      background-image: linear-gradient(to right, transparent calc(100% - 1px), #f1f5f9 1px);
+      background-size: calc(100% / 14) 100%;
+    }
+    .gantt-row-grid:hover { background-color: #f8fafc; }
+    .ms-tr { height: 44px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Notificación Toast flotante (reemplaza alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 border border-slate-700">
+      <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span id="toast-message" class="text-sm font-medium">Acción completada</span>
+    </div>
+  </div>
+
+  <!-- Capa de carga sutil -->
+  <div id="load" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex-col items-center justify-center text-white">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl px-6 py-5 shadow-2xl flex items-center gap-4">
+      <div class="w-7 h-7 border-3 border-blue-400 border-t-transparent rounded-full animate-spin"></div>
+      <div>
+        <div id="load-txt" class="text-sm font-bold">Sincronizando con Google Sheets...</div>
+        <div class="text-xs text-slate-400">Calculando CPI, SPI, EV y dependencias</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Encabezado principal (Fusión Tailwind + Identidad Novamix) -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+        <!-- Marca y Logo -->
+        <div class="flex items-center gap-3.5">
+          <img id="hdr-logo" alt="Novamix" hidden class="h-10 w-auto max-w-[130px] object-contain rounded-xl bg-white p-1 border border-slate-200 shadow-xs">
+          <div id="hdr-icon-fallback" class="w-11 h-11 rounded-xl bg-gradient-to-br from-novamix-900 via-novamix-800 to-blue-600 text-white flex items-center justify-center shadow-md shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+                Novamix Project · Traslado San Isidro → Bodega 6 Cota
+              </h1>
+              <span id="hdr-ver" class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold">v2.2.0</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Gestión PMI &amp; Scrum · Valor Ganado (CPI, SPI, EV, PV, AC, EAC) · Meta primer lote: <strong class="text-slate-700">28-Feb-2027</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Botones de acción rápida en cabecera -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="abrirModalTarea(null)"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold shadow-xs transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            Nueva Tarea WBS
+          </button>
+
+          <button type="button" onclick="reprogramarDependencias()"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+            title="Recalcula fechas Inicio/Fin en cascada según las predecesoras">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+            </svg>
+            Auto-programar Dependencias
+          </button>
+
+          <button type="button" onclick="cargarDatos(true)"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium shadow-xs transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            Sincronizar
+          </button>
+
+          <a href="https://docs.google.com/spreadsheets/d/1yaxKM6Mrl4vAkGXfEQhN9oru9jH5Z2T_TqdHlaidca0/edit" target="_blank"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold transition-all">
+            <span>Google Sheet</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Barra de pestañas de navegación (Ribbon MS Project con estilo Tailwind) -->
+      <nav class="flex items-center gap-1.5 mt-3.5 pt-3 border-t border-slate-100 overflow-x-auto">
+        <button type="button" id="tab-project" onclick="irVista('project')"
+          class="rib-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap bg-slate-900 text-white shadow-xs">
+          📊 Gantt y Hoja de Tareas (MS Project)
+        </button>
+        <button type="button" id="tab-calendario" onclick="irVista('calendario')"
+          class="rib-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap text-slate-600 hover:bg-slate-100">
+          🗓️ Calendario y Programación
+        </button>
+        <button type="button" id="tab-evm" onclick="irVista('evm')"
+          class="rib-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap text-slate-600 hover:bg-slate-100">
+          📈 Valor Ganado &amp; Gráfica EVM
+        </button>
+        <button type="button" id="tab-ordenes" onclick="irVista('ordenes')"
+          class="rib-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap text-slate-600 hover:bg-slate-100">
+          🔧 Órdenes y Costos (<span id="badge-ot">0</span>)
+        </button>
+        <button type="button" id="tab-novedades" onclick="irVista('novedades')"
+          class="rib-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap text-slate-600 hover:bg-slate-100">
+          ⚠️ Novedades y Reportes (<span id="badge-nov">0</span>)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+
+    <!-- ===================================================================
+         CUADRÍCULA DE TARJETAS KPI + SEMÁFORO INDUSTRIAL + TARJETA OSCURA FINANCIERA
+         ===================================================================-->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+      <!-- Tarjeta 1: Avance Físico & EV -->
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 flex flex-col justify-between hover:shadow-md transition-shadow">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">Avance Físico (WBS)</span>
+            <h3 class="text-xs font-semibold text-slate-500 mt-2">Valor Ganado (EV) vs Plan (PV)</h3>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100">
+          <div class="flex items-baseline justify-between">
+            <div id="kpi-avance" class="text-2xl font-extrabold text-slate-900 tracking-tight">0%</div>
+            <span id="kpi-ev-chip" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">EV: $ 0</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-2 mt-2 overflow-hidden">
+            <div id="bar-avance-top" class="h-2 rounded-full bg-blue-600 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p id="kpi-avance-note" class="text-xs text-slate-500 mt-1.5">Planificado a hoy: 0% (PV: $ 0)</p>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2: SPI con Semáforo Visual -->
+      <div id="card-spi" class="bg-white rounded-2xl shadow-xs border-2 border-slate-200 p-4 flex flex-col justify-between transition-all">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="spi-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span id="spi-badge" class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">
+                Cronograma (SPI)
+              </span>
+            </div>
+            <h3 class="text-xs font-semibold text-slate-500 mt-2">SPI = EV / PV (Desempeño Tiempo)</h3>
+          </div>
+          <!-- Semáforo visual -->
+          <div class="flex flex-col gap-1 bg-slate-900 p-1.5 rounded-lg shadow-inner shrink-0">
+            <span id="spi-g" class="w-2.5 h-2.5 rounded-full bg-slate-700 transition-all"></span>
+            <span id="spi-y" class="w-2.5 h-2.5 rounded-full bg-slate-700 transition-all"></span>
+            <span id="spi-r" class="w-2.5 h-2.5 rounded-full bg-slate-700 transition-all"></span>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100">
+          <div id="kpi-spi" class="text-2xl font-extrabold text-slate-900 tracking-tight">1.00</div>
+          <p id="kpi-sv-note" class="text-xs text-slate-500 mt-1">Variación SV (EV − PV): $ 0</p>
+          <p class="text-[11px] text-slate-400 mt-1 flex gap-x-2">
+            <span><strong class="text-emerald-600">●</strong> ≥ 1.00</span>
+            <span><strong class="text-amber-500">●</strong> 0.90–0.99</span>
+            <span><strong class="text-rose-600">●</strong> &lt; 0.90</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Tarjeta 3: CPI con Semáforo Visual -->
+      <div id="card-cpi" class="bg-white rounded-2xl shadow-xs border-2 border-slate-200 p-4 flex flex-col justify-between transition-all">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="cpi-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span id="cpi-badge" class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">
+                Eficiencia Costo (CPI)
+              </span>
+            </div>
+            <h3 class="text-xs font-semibold text-slate-500 mt-2">CPI = EV / AC (Desempeño Costo)</h3>
+          </div>
+          <!-- Semáforo visual -->
+          <div class="flex flex-col gap-1 bg-slate-900 p-1.5 rounded-lg shadow-inner shrink-0">
+            <span id="cpi-g" class="w-2.5 h-2.5 rounded-full bg-slate-700 transition-all"></span>
+            <span id="cpi-y" class="w-2.5 h-2.5 rounded-full bg-slate-700 transition-all"></span>
+            <span id="cpi-r" class="w-2.5 h-2.5 rounded-full bg-slate-700 transition-all"></span>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100">
+          <div id="kpi-cpi" class="text-2xl font-extrabold text-slate-900 tracking-tight">1.00</div>
+          <p id="kpi-cv-note" class="text-xs text-slate-500 mt-1">Variación CV (EV − AC): $ 0</p>
+          <p class="text-[11px] text-slate-400 mt-1 flex gap-x-2">
+            <span><strong class="text-emerald-600">●</strong> ≥ 1.00</span>
+            <span><strong class="text-amber-500">●</strong> 0.90–0.99</span>
+            <span><strong class="text-rose-600">●</strong> &lt; 0.90</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Tarjeta 4: Impacto Financiero (Tarjeta Oscura en Degradado) -->
+      <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl shadow-md border border-slate-700 p-4 flex flex-col justify-between">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/20 px-2.5 py-1 rounded-lg border border-emerald-500/30">
+              Proyección Financiera
+            </span>
+            <h3 class="text-xs font-semibold text-slate-300 mt-2">EAC (Costo Estimado al Cierre)</h3>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-white/10 text-emerald-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-700/80">
+          <div id="kpi-eac" class="text-2xl font-extrabold text-white tracking-tight break-words">$ 0</div>
+          <p id="kpi-bac-note" class="text-xs text-slate-300 mt-1">BAC Base: $ 0 &nbsp;|&nbsp; AC Real: $ 0</p>
+          <p id="kpi-vac-note" class="text-[11px] text-emerald-400 mt-0.5 font-semibold">VAC (Ahorro/Desv): $ 0</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         VISTA 1 — MS PROJECT: TABLA WBS / EDT + DIAGRAMA DE GANTT CON DEPENDENCIAS
+         ===================================================================-->
+    <section id="v-project" class="vista activa">
+      <div class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+        <!-- Barra superior de la tabla MS Project -->
+        <div class="px-5 py-3.5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50/60">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+              <span>Cronograma Maestro WBS y Diagrama de Gantt</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">● Ruta Crítica</span>
+            </h2>
+            <p class="text-xs text-slate-500">
+              Cambie el <strong>% Real</strong> directo en la fila o pulse <strong>✏️</strong> para marcar dependencias Fin-a-Inicio entre tareas.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="filtro-sprint" onchange="dibujarProject()"
+              class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/30">
+              <option value="">Todos los Sprints (1 a 6)</option>
+              <option value="Sprint 1">Sprint 1 (Fin Nov)</option>
+              <option value="Sprint 2">Sprint 2 (Dic)</option>
+              <option value="Sprint 3">Sprint 3-4 (Obra)</option>
+              <option value="Sprint 4">Sprint 4-5 (Traslado)</option>
+              <option value="Sprint 6">Sprint 6 (Cierre)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Pantalla dividida: Izquierda Tabla WBS / Derecha Gantt -->
+        <div class="ms-split">
+          <div class="overflow-x-auto border-r-2 border-slate-300">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100/90 text-slate-700 border-b border-slate-200 uppercase text-[11px] font-bold tracking-wider h-11">
+                  <th class="px-2.5">EDT</th>
+                  <th class="px-2">ID</th>
+                  <th class="px-2.5">Tarea / Sprint</th>
+                  <th class="px-2">Dur.</th>
+                  <th class="px-2">Inicio</th>
+                  <th class="px-2">Fin</th>
+                  <th class="px-2">Depende de (Pred.)</th>
+                  <th class="px-2">% Plan</th>
+                  <th class="px-2">% Real</th>
+                  <th class="px-2.5">BAC (COP)</th>
+                  <th class="px-2.5">EV (Ganado)</th>
+                  <th class="px-2.5 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="ms-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <!-- Mitad Derecha: Escala Temporal y Barras de Gantt -->
+          <div class="overflow-x-auto bg-white relative">
+            <div class="h-11 bg-slate-100/90 border-b border-slate-200 flex flex-col min-w-[600px]">
+              <div class="flex h-[22px] border-b border-slate-200 text-[10px] font-extrabold text-slate-700 uppercase">
+                <div class="flex items-center justify-center border-r border-slate-200" style="width:12%">NOV 26</div>
+                <div class="flex items-center justify-center border-r border-slate-200" style="width:32%">DICIEMBRE 2026</div>
+                <div class="flex items-center justify-center border-r border-slate-200" style="width:32%">ENERO 2027</div>
+                <div class="flex items-center justify-center" style="width:24%">FEBRERO 2027</div>
+              </div>
+              <div class="flex h-[22px] text-[10px] text-slate-400 font-bold">
+                <div class="flex-1 flex items-center justify-center border-r border-dashed border-slate-200">S1</div>
+                <div class="flex-1 flex items-center justify-center border-r border-dashed border-slate-200">S2</div>
+                <div class="flex-1 flex items-center justify-center border-r border-dashed border-slate-200">S3</div>
+                <div class="flex-1 flex items-center justify-center border-r border-dashed border-slate-200">S4</div>
+                <div class="flex-1 flex items-center justify-center border-r border-dashed border-slate-200">S5</div>
+                <div class="flex-1 flex items-center justify-center border-r border-dashed border-slate-200">S6</div>
+                <div class="flex-1 flex items-center justify-center border-r border-dashed border-slate-200">S7</div>
+                <div class="flex-1 flex items-center justify-center border-r border-dashed border-slate-200">S8</div>
+                <div class="flex-1 flex items-center justify-center border-r border-dashed border-slate-200">S9</div>
+                <div class="flex-1 flex items-center justify-center border-r border-dashed border-slate-200">S10</div>
+                <div class="flex-1 flex items-center justify-center border-r border-dashed border-slate-200">S11</div>
+                <div class="flex-1 flex items-center justify-center border-r border-dashed border-slate-200">S12</div>
+                <div class="flex-1 flex items-center justify-center border-r border-dashed border-slate-200">S13</div>
+                <div class="flex-1 flex items-center justify-center">28F</div>
+              </div>
+            </div>
+            <div id="ms-gantt-body" class="relative min-w-[600px]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VISTA 2 — CALENDARIO INTERACTIVO Y PROGRAMADOR DIARIO
+         ===================================================================-->
+    <section id="v-calendario" class="vista">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Calendario Mensual (8 cols) -->
+        <div class="lg:col-span-8 bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+          <div class="bg-gradient-to-r from-novamix-900 to-novamix-600 text-white px-5 py-3.5 flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="cambiarMesCal(-1)" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer">◀ Anterior</button>
+              <button type="button" onclick="irMesHoy()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer">Hoy</button>
+              <button type="button" onclick="cambiarMesCal(1)" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold cursor-pointer">Siguiente ▶</button>
+            </div>
+            <h2 id="cal-titulo-mes" class="text-sm sm:text-base font-extrabold tracking-wide uppercase">NOVIEMBRE 2026</h2>
+            <span class="text-xs text-sky-100">Toque cualquier día para ver o agendar</span>
+          </div>
+          <div class="grid grid-cols-7 bg-slate-100 border-b border-slate-200 text-center text-[11px] font-bold text-slate-600 py-2">
+            <div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div><div>DOM</div>
+          </div>
+          <div id="cal-grid-dias" class="grid grid-cols-7"></div>
+        </div>
+
+        <!-- Agenda del día y formulario programador (4 cols) -->
+        <div class="lg:col-span-4 bg-white rounded-2xl shadow-xs border border-slate-200 p-5 space-y-5">
+          <div class="pb-3 border-b border-slate-100 flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Agenda del Día</h3>
+              <p class="text-xs text-slate-500">Tareas activas y órdenes programadas</p>
+            </div>
+            <span id="cal-dia-sel-txt" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold">—</span>
+          </div>
+
+          <div id="cal-agenda-dia" class="space-y-2 max-h-60 overflow-y-auto"></div>
+
+          <hr class="border-slate-100">
+
+          <form onsubmit="programarDesdeCalendario(event)" class="space-y-3.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">➕ Programar Actividad en esta Fecha</h4>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Fecha</label>
+                <input type="date" id="cal-f-fecha" required class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2 text-xs font-medium">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Frente</label>
+                <select id="cal-f-frente" class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2 text-xs font-medium">
+                  <option value="Eléctrico">⚡ Eléctrico</option>
+                  <option value="Mecánico / Montaje">🛠️ Mecánico / Montaje</option>
+                  <option value="Obra Blanca / Pisos">🧱 Obra Blanca / Pisos</option>
+                  <option value="Logística / Traslado">🚛 Logística / Traslado</option>
+                  <option value="Gestión / Permisos">📄 Gestión / Permisos</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Tarea WBS asociada</label>
+              <select id="cal-f-tarea" class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2 text-xs font-medium"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Descripción de la actividad</label>
+              <input type="text" id="cal-f-desc" required placeholder="Ej. Visita contratista eléctrico 75 kVA..."
+                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2 text-xs font-medium">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Responsable</label>
+              <input type="text" id="cal-f-resp" value="Alejandro"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2 text-xs font-medium">
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition-all cursor-pointer">
+              📌 Agendar en el Plan del Proyecto
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VISTA 3 — VALOR GANADO (EVM) + GRÁFICO COMPARATIVO DE BARRAS + INSIGHT GERENCIAL
+         ===================================================================-->
+    <section id="v-evm" class="vista">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Gráfico de Barras Comparativo EVM (5 cols) — inspirado en tu Calculadora -->
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-5">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Comparativa Valor Ganado (COP)</h3>
+              <p class="text-xs text-slate-500">Planificado (PV) vs. Ganado (EV) vs. Costo Real (AC)</p>
+            </div>
+            <span id="evm-status-chip" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+              En línea base
+            </span>
+          </div>
+
+          <div class="relative bg-slate-50/70 rounded-xl border border-slate-100 p-5">
+            <div class="h-52 flex items-end justify-around gap-4 relative pt-6">
+              <div class="absolute inset-x-0 top-6 border-t border-dashed border-slate-200 pointer-events-none"></div>
+              <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-slate-200 pointer-events-none"></div>
+              <div class="absolute inset-x-0 bottom-0 border-t border-slate-300 pointer-events-none"></div>
+
+              <!-- Barra 1: PV -->
+              <div class="flex flex-col items-center w-1/3 max-w-[110px] h-full justify-end z-10">
+                <span id="bar-pv-lbl" class="text-[11px] font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md mb-1.5">PV</span>
+                <div class="w-full bg-slate-200/50 rounded-t-xl h-full flex items-end overflow-hidden">
+                  <div id="bar-pv" class="w-full bg-gradient-to-t from-slate-600 to-slate-400 rounded-t-xl transition-all duration-500" style="height: 10%"></div>
+                </div>
+              </div>
+
+              <!-- Barra 2: EV -->
+              <div class="flex flex-col items-center w-1/3 max-w-[110px] h-full justify-end z-10">
+                <span id="bar-ev-lbl" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md mb-1.5">EV</span>
+                <div class="w-full bg-slate-200/50 rounded-t-xl h-full flex items-end overflow-hidden">
+                  <div id="bar-ev" class="w-full bg-gradient-to-t from-emerald-600 to-emerald-400 rounded-t-xl transition-all duration-500" style="height: 10%"></div>
+                </div>
+              </div>
+
+              <!-- Barra 3: AC -->
+              <div class="flex flex-col items-center w-1/3 max-w-[110px] h-full justify-end z-10">
+                <span id="bar-ac-lbl" class="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md mb-1.5">AC</span>
+                <div class="w-full bg-slate-200/50 rounded-t-xl h-full flex items-end overflow-hidden">
+                  <div id="bar-ac" class="w-full bg-gradient-to-t from-blue-600 to-blue-400 rounded-t-xl transition-all duration-500" style="height: 10%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-around gap-4 mt-3 text-center text-xs">
+              <div class="w-1/3">
+                <div class="font-semibold text-slate-600">PV (Plan hoy)</div>
+                <div id="val-pv-chart" class="font-bold text-slate-900 mt-0.5">$ 0</div>
+              </div>
+              <div class="w-1/3">
+                <div class="font-semibold text-emerald-700">EV (Ganado)</div>
+                <div id="val-ev-chart" class="font-bold text-slate-900 mt-0.5">$ 0</div>
+              </div>
+              <div class="w-1/3">
+                <div class="font-semibold text-blue-700">AC (Costo Real)</div>
+                <div id="val-ac-chart" class="font-bold text-slate-900 mt-0.5">$ 0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nota de interpretación gerencial dinámica -->
+          <div class="mt-4 p-3.5 rounded-xl bg-blue-50/70 border border-blue-100 text-xs sm:text-sm text-slate-700 flex items-start gap-2.5">
+            <svg class="w-5 h-5 text-blue-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <p id="evm-insight-text">Calculando diagnóstico PMI del proyecto...</p>
+          </div>
+        </div>
+
+        <!-- Tabla completa de Fórmulas EVM (7 cols) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6 overflow-x-auto">
+          <div class="mb-4 pb-3 border-b border-slate-100">
+            <h3 class="text-base font-bold text-slate-900">Matriz de Indicadores de Valor Ganado (PMI / PMBOK)</h3>
+            <p class="text-xs text-slate-500">Cálculo automático a partir del avance WBS y los costos reales cargados</p>
+          </div>
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 uppercase text-[11px] font-bold">
+                <th class="p-2.5">Sigla</th>
+                <th class="p-2.5">Indicador</th>
+                <th class="p-2.5">Valor Actual</th>
+                <th class="p-2.5">Fórmula</th>
+                <th class="p-2.5">Diagnóstico</th>
+              </tr>
+            </thead>
+            <tbody id="evm-tabla-detalle" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VISTA 4 — ÓRDENES DE TRABAJO Y COSTOS / MATERIALES (CON BORRADO FÁCIL)
+         ===================================================================-->
+    <section id="v-ordenes" class="vista">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Órdenes de Proyecto (6 cols) -->
+        <div class="lg:col-span-6 bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6">
+          <div class="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">🔧 Órdenes de Trabajo del Proyecto</h3>
+              <p class="text-xs text-slate-500">Frentes eléctrico, mecánico, obra blanca y traslado</p>
+            </div>
+          </div>
+
+          <form onsubmit="guardarNuevaOrden(event)" class="space-y-3 mb-6 bg-slate-50/70 p-4 rounded-xl border border-slate-200/80">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Sprint / Tarea WBS</label>
+                <select id="ot-tarea" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Frente</label>
+                <select id="ot-frente" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium">
+                  <option value="Eléctrico">⚡ Eléctrico</option>
+                  <option value="Mecánico / Montaje">🛠️ Mecánico / Montaje</option>
+                  <option value="Obra Blanca / Pisos">🧱 Obra Blanca / Pisos</option>
+                  <option value="Logística / Traslado">🚛 Logística / Traslado</option>
+                  <option value="Gestión / Permisos">📄 Gestión / Permisos</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Fecha programada</label>
+                <input type="date" id="ot-fecha" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Responsable</label>
+                <input type="text" id="ot-resp" value="Alejandro" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Descripción de la Orden</label>
+              <input type="text" id="ot-desc" required placeholder="Actividad específica en San Isidro o Cota..."
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium">
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs cursor-pointer">
+              ➕ Emitir Orden de Proyecto
+            </button>
+          </form>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 uppercase text-[11px] font-bold">
+                  <th class="p-2.5">ID</th>
+                  <th class="p-2.5">Fecha</th>
+                  <th class="p-2.5">Frente / Actividad</th>
+                  <th class="p-2.5">Estado</th>
+                  <th class="p-2.5 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="ot-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Costos, Insumos y Materiales (6 cols) -->
+        <div class="lg:col-span-6 bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6">
+          <div class="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">📦 Costos, Insumos y Materiales (AC)</h3>
+              <p class="text-xs text-slate-500">Alimenta automáticamente el Costo Real (AC) y el índice CPI</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold">COP</span>
+          </div>
+
+          <form onsubmit="guardarCostoIndividual(event)" class="space-y-3 mb-6 bg-slate-50/70 p-4 rounded-xl border border-slate-200/80">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Categoría</label>
+                <select id="c-cat" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium">
+                  <option value="Materiales">🧱 Materiales</option>
+                  <option value="Insumos">📦 Insumos</option>
+                  <option value="Mano de obra">👷 Mano de obra</option>
+                  <option value="Equipos / Maquinaria">⚙️ Equipos / Maquinaria</option>
+                  <option value="Transporte / Logística">🚛 Transporte / Logística</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Origen (Regla Reutilizar 1.º)</label>
+                <select id="c-ori" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium">
+                  <option value="Compra nueva">🛒 Compra nueva</option>
+                  <option value="Reutilizado San Isidro">♻️ Reutilizado San Isidro ($0)</option>
+                  <option value="Reparación">🔧 Reparación</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Presupuestado (COP)</label>
+                <input type="number" id="c-pres" value="0" min="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Costo Real AC (COP)</label>
+                <input type="number" id="c-real" value="0" min="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Descripción del Insumo / Servicio</label>
+                <input type="text" id="c-desc" required placeholder="Ej. Tablero eléctrico / Cableado..."
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Proveedor / Cotización</label>
+                <input type="text" id="c-prov" placeholder="Ej. Proveedor · COT-01"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium">
+              </div>
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs cursor-pointer">
+              💰 Guardar Costo y Recalcular CPI
+            </button>
+          </form>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 uppercase text-[11px] font-bold">
+                  <th class="p-2.5">ID</th>
+                  <th class="p-2.5">Insumo / Categoría</th>
+                  <th class="p-2.5">Origen</th>
+                  <th class="p-2.5">Presup.</th>
+                  <th class="p-2.5">Real (AC)</th>
+                  <th class="p-2.5 text-right">Borrar</th>
+                </tr>
+              </thead>
+              <tbody id="costos-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VISTA 5 — NOVEDADES Y GENERADOR AUTOMÁTICO DE REPORTES
+         ===================================================================-->
+    <section id="v-novedades" class="vista">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6">
+          <div class="mb-4 pb-3 border-b border-slate-100">
+            <h3 class="text-base font-bold text-slate-900">⚠️ Registro de Novedades y Riesgos</h3>
+            <p class="text-xs text-slate-500">Terminología oficial Novamix: "Novedades" (nunca "Alertas")</p>
+          </div>
+
+          <form onsubmit="guardarNuevaNovedad(event)" class="space-y-3 mb-6 bg-slate-50/70 p-4 rounded-xl border border-slate-200/80">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Tipo</label>
+                <select id="n-tipo" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium">
+                  <option value="Novedad">⚠️ Novedad</option>
+                  <option value="Riesgo">🛡️ Riesgo</option>
+                  <option value="Decisión pendiente">⚖️ Decisión pendiente</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Responsable</label>
+                <input type="text" id="n-resp" value="Alejandro" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Descripción</label>
+              <input type="text" id="n-desc" required placeholder="Hecho concreto..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Plan de acción / Mitigación</label>
+              <input type="text" id="n-mit" required placeholder="Acción para destrabar..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium">
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs cursor-pointer">
+              ⚠️ Registrar Novedad
+            </button>
+          </form>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 uppercase text-[11px] font-bold">
+                  <th class="p-2.5">ID</th>
+                  <th class="p-2.5">Novedad / Mitigación</th>
+                  <th class="p-2.5">Estado</th>
+                  <th class="p-2.5 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="nov-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6">
+          <div class="mb-4 pb-3 border-b border-slate-100">
+            <h3 class="text-base font-bold text-slate-900">📋 Generador de Informes de Proyecto</h3>
+            <p class="text-xs text-slate-500">Con resumen ejecutivo en negrilla listo para Outlook o WhatsApp</p>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <button type="button" onclick="generarInformePM(false)"
+              class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer">
+              📄 Informe Operativo (Sin Costos — Regla Novamix)
+            </button>
+            <button type="button" onclick="generarInformePM(true)"
+              class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
+              💼 Informe Gerencial PMI (Con CPI, SPI, EV, AC, EAC)
+            </button>
+            <button type="button" onclick="copiarInformePM()"
+              class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold cursor-pointer">
+              📋 Copiar al portapapeles
+            </button>
+          </div>
+          <pre id="informe-box" class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs font-mono whitespace-pre-wrap leading-relaxed overflow-x-auto">Seleccione un formato arriba para generar el informe con los datos en vivo.</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página estilo Calculadora Industrial -->
+  <footer class="mt-auto border-t border-slate-200 bg-white py-4">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <span>Novamix Exportaciones S.A.S. • Suite de Control de Proyectos PMI / Scrum</span>
+      <span>SPI = EV / PV &nbsp;|&nbsp; CPI = EV / AC &nbsp;|&nbsp; EAC = BAC / CPI</span>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL ESTILO "INFORMACIÓN DE LA TAREA" DE MS PROJECT CON DEPENDENCIAS VISUALES
+       ===================================================================-->
+  <div id="modal-tarea" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="bg-gradient-to-r from-novamix-900 to-novamix-600 text-white px-5 py-3.5 flex items-center justify-between">
+        <span id="mt-titulo" class="text-sm font-bold">Información de la Tarea (WBS)</span>
+        <button type="button" onclick="cerrarModalTarea()" class="text-white/80 hover:text-white text-lg font-bold cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="submitModalTarea(event)" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <input type="hidden" id="mt-id">
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">EDT / WBS</label>
+            <input type="text" id="mt-edt" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Sprint</label>
+            <input type="text" id="mt-sprint" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Ruta Crítica</label>
+            <select id="mt-critica" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold">
+              <option value="SI">🔴 Sí (Crítica)</option>
+              <option value="NO">🔵 No (Con holgura)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nombre de la Tarea</label>
+          <input type="text" id="mt-nombre" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold">
+        </div>
+
+        <!-- Selector visual de dependencias -->
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <label class="block text-xs font-bold text-slate-700 mb-2">
+            🔗 Depende de (Predecesoras Fin-a-Inicio) — marque las tareas que deben terminar antes:
+          </label>
+          <div id="mt-pred-checks" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-36 overflow-y-auto"></div>
+          <label class="flex items-center gap-2 mt-2.5 text-xs font-semibold text-blue-700 cursor-pointer">
+            <input type="checkbox" id="mt-autoprogramar" checked class="w-4 h-4 rounded text-blue-600">
+            <span>Auto-ajustar la Fecha de Inicio al día siguiente de la última predecesora marcada</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Fecha Inicio</label>
+            <input type="date" id="mt-ini" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Fecha Fin</label>
+            <input type="date" id="mt-fin" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">% Avance Real</label>
+            <input type="number" min="0" max="100" id="mt-avance" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Estado</label>
+            <select id="mt-estado" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold">
+              <option value="Por iniciar">Por iniciar</option>
+              <option value="En curso">En curso</option>
+              <option value="Completada">Completada</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Presupuesto BAC (COP)</label>
+            <input type="number" min="0" id="mt-bac" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Responsable</label>
+            <input type="text" id="mt-resp" required class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Notas / Revisores</label>
+            <input type="text" id="mt-notas" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold">
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+          <button type="button" id="btn-borrar-tarea" onclick="borrarTareaModal()"
+            class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-600 border border-rose-200 text-xs font-bold transition-all cursor-pointer">
+            🗑️ Eliminar tarea
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="cerrarModalTarea()"
+              class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+              Cancelar
+            </button>
+            <button type="submit"
+              class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs cursor-pointer">
+              💾 Guardar en Cronograma
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    var DATA = null;
+    var PROY_INI_MS = new Date('2026-11-23T00:00:00').getTime();
+    var PROY_FIN_MS = new Date('2027-02-28T23:59:59').getTime();
+    var CAL_ANIO = 2026;
+    var CAL_MES = 10;
+    var CAL_DIA_SEL = '2026-11-23';
+    var toastTimer = null;
+
+    var copFormatter = new Intl.NumberFormat('es-CO', {
+      style: 'currency',
+      currency: 'COP',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    });
+
+    function cop(n) {
+      return copFormatter.format(Math.round(Number(n || 0)));
+    }
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      t.classList.remove('translate-y-20', 'opacity-0');
+      t.classList.add('translate-y-0', 'opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        t.classList.remove('translate-y-0', 'opacity-100');
+        t.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    function setLoad(on, txt) {
+      if (txt) document.getElementById('load-txt').textContent = txt;
+      var el = document.getElementById('load');
+      if (on) {
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      } else {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+    }
+
+    function irVista(v) {
+      ['project', 'calendario', 'evm', 'ordenes', 'novedades'].forEach(function(k) {
+        document.getElementById('v-' + k).classList.toggle('activa', k === v);
+        var btn = document.getElementById('tab-' + k);
+        if (k === v) {
+          btn.className = 'rib-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap bg-slate-900 text-white shadow-xs';
+        } else {
+          btn.className = 'rib-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap text-slate-600 hover:bg-slate-100';
+        }
+      });
+    }
+
+    function cargarLogo() {
+      google.script.run.withSuccessHandler(function(b64) {
+        if (b64 && b64.indexOf('data:image') === 0) {
+          var img = document.getElementById('hdr-logo');
+          img.src = b64;
+          img.hidden = false;
+          document.getElementById('hdr-icon-fallback').style.display = 'none';
+        }
+      }).getLogoBase64();
+    }
+
+    function cargarDatos(conOverlay) {
+      if (conOverlay) setLoad(true, 'Sincronizando con Google Sheets...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          setLoad(false);
+          DATA = res;
+          if (res.hoy) CAL_DIA_SEL = res.hoy;
+          document.getElementById('ot-fecha').value = res.hoy || '2026-11-23';
+          document.getElementById('cal-f-fecha').value = CAL_DIA_SEL;
+          renderizarTodo();
+          if (conOverlay) showToast('Proyecto sincronizado con Google Sheets');
+        })
+        .withFailureHandler(function(err) {
+          setLoad(false);
+          showToast('Error: ' + err.message);
+        })
+        .obtenerDatosProyecto();
+    }
+
+    function actualizarSemaforoIndice(prefijo, valor, titulo) {
+      var card = document.getElementById('card-' + prefijo);
+      var dot = document.getElementById(prefijo + '-dot');
+      var badge = document.getElementById(prefijo + '-badge');
+      var g = document.getElementById(prefijo + '-g');
+      var y = document.getElementById(prefijo + '-y');
+      var r = document.getElementById(prefijo + '-r');
+
+      g.className = 'w-2.5 h-2.5 rounded-full bg-slate-700 transition-all';
+      y.className = 'w-2.5 h-2.5 rounded-full bg-slate-700 transition-all';
+      r.className = 'w-2.5 h-2.5 rounded-full bg-slate-700 transition-all';
+
+      if (valor >= 1.0) {
+        card.className = 'bg-white rounded-2xl shadow-xs border-2 border-emerald-200 p-4 flex flex-col justify-between transition-all';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
+        badge.className = 'text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg';
+        badge.textContent = titulo + ' · Óptimo';
+        g.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] transition-all';
+      } else if (valor >= 0.9) {
+        card.className = 'bg-white rounded-2xl shadow-xs border-2 border-amber-200 p-4 flex flex-col justify-between transition-all';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+        badge.className = 'text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg';
+        badge.textContent = titulo + ' · Atención';
+        y.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24] transition-all';
+      } else {
+        card.className = 'bg-white rounded-2xl shadow-xs border-2 border-rose-200 p-4 flex flex-col justify-between transition-all';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse';
+        badge.className = 'text-[11px] font-bold uppercase tracking-wider text-rose-700 bg-rose-100 px-2.5 py-1 rounded-lg';
+        badge.textContent = titulo + ' · Crítico';
+        r.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e] transition-all';
+      }
+    }
+
+    function renderizarTodo() {
+      if (!DATA) return;
+      var e = DATA.evm;
+      var k = DATA.kpis;
+
+      document.getElementById('hdr-ver').textContent = DATA.version;
+      document.getElementById('badge-ot').textContent = k.ordenesAbiertas;
+      document.getElementById('badge-nov').textContent = k.novedadesAbiertas;
+
+      // KPI 1: Avance & EV
+      document.getElementById('kpi-avance').textContent = e.avanceFisico + '%';
+      document.getElementById('kpi-ev-chip').textContent = 'EV: ' + cop(e.EV);
+      document.getElementById('bar-avance-top').style.width = Math.min(100, e.avanceFisico) + '%';
+      document.getElementById('kpi-avance-note').textContent = 'Planificado a hoy: ' + e.avancePlanificado + '% (PV: ' + cop(e.PV) + ')';
+
+      // KPI 2: SPI con Semáforo
+      document.getElementById('kpi-spi').textContent = e.SPI.toFixed(2);
+      document.getElementById('kpi-sv-note').textContent = 'Variación SV (EV − PV): ' + cop(e.SV);
+      actualizarSemaforoIndice('spi', e.SPI, 'SPI');
+
+      // KPI 3: CPI con Semáforo
+      document.getElementById('kpi-cpi').textContent = e.CPI.toFixed(2);
+      document.getElementById('kpi-cv-note').textContent = 'Variación CV (EV − AC): ' + cop(e.CV);
+      actualizarSemaforoIndice('cpi', e.CPI, 'CPI');
+
+      // KPI 4: Tarjeta oscura financiera
+      document.getElementById('kpi-eac').textContent = cop(e.EAC);
+      document.getElementById('kpi-bac-note').textContent = 'BAC: ' + cop(e.BAC) + ' | AC Real: ' + cop(e.AC);
+      document.getElementById('kpi-vac-note').textContent = 'VAC (BAC − EAC): ' + cop(e.VAC) + ' · TCPI: ' + e.TCPI.toFixed(2);
+
+      // Selectores de tareas
+      var opts = DATA.gantt.map(function(t) {
+        return '<option value="' + t.ID + ' · ' + t.Sprint + '">' + t.EDT + ' (' + t.ID + ') ' + t.Tarea + '</option>';
+      }).join('');
+      document.getElementById('ot-tarea').innerHTML = opts;
+      document.getElementById('cal-f-tarea').innerHTML = opts;
+
+      dibujarProject();
+      dibujarCalendario();
+      dibujarEVM();
+      dibujarOrdenesYCostos();
+      dibujarNovedades();
+    }
+
+    /* ---- 1. MS PROJECT: TABLA WBS + DEPENDENCIAS + DIAGRAMA DE GANTT ---- */
+    function renderTagsDependencias(t) {
+      if (!t.Predecesora) return '<span class="text-slate-400 text-[11px]">Libre</span>';
+      var preds = t.Predecesora.split(',').filter(Boolean);
+      var bloq = t.Bloqueada_Por || [];
+      return preds.map(function(p) {
+        var estaBloq = bloq.indexOf(p) !== -1;
+        var cls = estaBloq
+          ? 'bg-amber-50 text-amber-800 border-amber-200'
+          : 'bg-blue-50 text-blue-700 border-blue-200';
+        return '<span class="inline-block px-1.5 py-0.5 rounded border text-[10px] font-bold mr-1 ' + cls + '" title="' +
+          (estaBloq ? ('Esperando a que ' + p + ' llegue al 100%') : ('Predecesora ' + p + ' completada')) + '">' +
+          (estaBloq ? '⏳ ' : '✅ ') + p + '</span>';
+      }).join('');
+    }
+
+    function dibujarProject() {
+      var filtro = document.getElementById('filtro-sprint').value;
+      var tareas = DATA.gantt.filter(function(t) {
+        return !filtro || t.Sprint.indexOf(filtro) !== -1;
+      });
+
+      var filasHtml = '';
+      var barrasHtml = '';
+
+      var hoyMs = new Date((DATA.hoy || '2026-11-23') + 'T12:00:00').getTime();
+      var pctHoy = Math.max(0, Math.min(100, ((hoyMs - PROY_INI_MS) / (PROY_FIN_MS - PROY_INI_MS)) * 100));
+      barrasHtml += '<div class="absolute top-0 bottom-0 w-0.5 bg-rose-600 z-20 pointer-events-none" style="left:' + pctHoy + '%">' +
+        '<span class="absolute top-0.5 -translate-x-1/2 bg-rose-600 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded">HOY</span></div>';
+
+      var pasosPct = [0, 10, 25, 50, 75, 90, 100];
+
+      tareas.forEach(function(t) {
+        var esCrit = String(t.Critica).toUpperCase() === 'SI';
+        var opcionesPct = pasosPct.indexOf(t.Avance_Pct) === -1 ? pasosPct.concat([t.Avance_Pct]).sort(function(a,b){return a-b;}) : pasosPct;
+        var selectRapido = '<select onchange="cambiarAvanceRapido(\'' + t.ID + '\', this.value)" ' +
+          'class="rounded-lg border border-slate-300 bg-white px-1.5 py-1 text-xs font-bold text-slate-800 focus:ring-2 focus:ring-blue-500/30 cursor-pointer">' +
+          opcionesPct.map(function(p) {
+            return '<option value="' + p + '" ' + (p === t.Avance_Pct ? 'selected' : '') + '>' + p + '%</option>';
+          }).join('') + '</select>';
+
+        filasHtml += '<tr class="ms-tr hover:bg-blue-50/40 transition-colors">' +
+          '<td class="px-2.5 whitespace-nowrap ' + (esCrit ? 'border-l-3 border-l-rose-500' : '') + '">' +
+            '<span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 font-bold text-[11px]">' + t.EDT + '</span>' +
+          '</td>' +
+          '<td class="px-2 font-extrabold text-slate-900 whitespace-nowrap">' + t.ID + '</td>' +
+          '<td class="px-2.5 max-w-[230px] truncate cursor-pointer" onclick="abrirModalTarea(\'' + t.ID + '\')" title="' + t.Tarea + '">' +
+            (esCrit ? '<span class="inline-block w-2 h-2 rounded-full bg-rose-500 mr-1.5" title="Ruta Crítica"></span>' : '') +
+            '<span class="font-semibold text-slate-800">' + t.Tarea + '</span> ' +
+            '<span class="text-[11px] text-slate-400">(' + t.Sprint + ')</span>' +
+          '</td>' +
+          '<td class="px-2 text-slate-500 whitespace-nowrap">' + t.Duracion_Dias + 'd</td>' +
+          '<td class="px-2 text-slate-600 whitespace-nowrap">' + t.Fecha_Inicio + '</td>' +
+          '<td class="px-2 text-slate-600 whitespace-nowrap">' + t.Fecha_Fin + '</td>' +
+          '<td class="px-2 whitespace-nowrap cursor-pointer" onclick="abrirModalTarea(\'' + t.ID + '\')">' + renderTagsDependencias(t) + '</td>' +
+          '<td class="px-2 text-slate-500 whitespace-nowrap">' + t.Pct_Plan + '%</td>' +
+          '<td class="px-2 whitespace-nowrap">' + selectRapido + '</td>' +
+          '<td class="px-2.5 font-medium text-slate-700 whitespace-nowrap">' + cop(t.Presupuesto_BAC) + '</td>' +
+          '<td class="px-2.5 font-bold text-emerald-700 whitespace-nowrap">' + cop(t.EV) + '</td>' +
+          '<td class="px-2.5 text-right whitespace-nowrap">' +
+            '<button type="button" onclick="abrirModalTarea(\'' + t.ID + '\')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-700 text-xs font-bold mr-1 cursor-pointer" title="Editar tarea y dependencias">✏️</button>' +
+            '<button type="button" onclick="eliminarTareaDirecto(\'' + t.ID + '\')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-bold cursor-pointer" title="Eliminar tarea">🗑️</button>' +
+          '</td>' +
+        '</tr>';
+
+        var iniMs = new Date(t.Fecha_Inicio + 'T00:00:00').getTime();
+        var finMs = new Date(t.Fecha_Fin + 'T23:59:59').getTime();
+        var left = Math.max(0, Math.min(94, ((iniMs - PROY_INI_MS) / (PROY_FIN_MS - PROY_INI_MS)) * 100));
+        var width = Math.max(4, Math.min(100 - left, ((finMs - iniMs) / (PROY_FIN_MS - PROY_INI_MS)) * 100));
+
+        var bgOuter = t.Avance_Pct >= 100
+          ? 'bg-emerald-100 border-emerald-500'
+          : (esCrit ? 'bg-rose-100 border-rose-500' : 'bg-blue-100 border-blue-500');
+        var bgInner = t.Avance_Pct >= 100
+          ? 'bg-emerald-600'
+          : (esCrit ? 'bg-rose-600' : 'bg-blue-700');
+
+        barrasHtml += '<div class="gantt-row-grid cursor-pointer" onclick="abrirModalTarea(\'' + t.ID + '\')">' +
+          '<div class="absolute top-2.5 h-6 rounded-md border overflow-hidden shadow-2xs ' + bgOuter + '" style="left:' + left + '%;width:' + width + '%" title="' + t.ID + ': ' + t.Tarea + ' (' + t.Avance_Pct + '%)">' +
+            '<div class="h-full transition-all duration-300 ' + bgInner + '" style="width:' + t.Avance_Pct + '%"></div>' +
+          '</div>' +
+          '<span class="absolute top-3.5 text-[11px] font-bold text-slate-700 whitespace-nowrap pointer-events-none" style="left:calc(' + (left + width) + '% + 6px)">' +
+            t.ID + ' (' + t.Avance_Pct + '%)' + (t.Predecesora ? ' 🔗 ' + t.Predecesora : '') +
+          '</span>' +
+        '</div>';
+      });
+
+      document.getElementById('ms-tbody').innerHTML = filasHtml;
+      document.getElementById('ms-gantt-body').innerHTML = barrasHtml;
+    }
+
+    function cambiarAvanceRapido(id, nuevoAvance) {
+      setLoad(true, 'Actualizando ' + id + ' al ' + nuevoAvance + '%...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          setLoad(false);
+          DATA = res;
+          renderizarTodo();
+          showToast('Avance de ' + id + ' actualizado a ' + nuevoAvance + '%');
+        })
+        .withFailureHandler(function(err) { setLoad(false); showToast('Error: ' + err.message); })
+        .guardarAvanceRapidoTarea({ id: id, avance: Number(nuevoAvance) });
+    }
+
+    function reprogramarDependencias() {
+      setLoad(true, 'Auto-programando fechas según dependencias...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          setLoad(false);
+          DATA = res;
+          renderizarTodo();
+          showToast('Fechas reprogramadas en cascada (Fin-a-Inicio)');
+        })
+        .withFailureHandler(function(err) { setLoad(false); showToast('Error: ' + err.message); })
+        .reprogramarTodoPorDependencias();
+    }
+
+    function abrirModalTarea(id) {
+      var t = id ? DATA.gantt.find(function(x) { return x.ID === id; }) : null;
+      document.getElementById('mt-titulo').textContent = t ? ('Editar Tarea ' + t.ID + ' · Dependencias y Fechas') : 'Nueva Tarea en el Cronograma WBS';
+      document.getElementById('mt-id').value = t ? t.ID : '';
+      document.getElementById('mt-edt').value = t ? t.EDT : ((DATA.gantt.length + 1) + '.1');
+      document.getElementById('mt-sprint').value = t ? t.Sprint : 'Sprint 1 (Fin Nov)';
+      document.getElementById('mt-critica').value = t ? t.Critica : 'SI';
+      document.getElementById('mt-nombre').value = t ? t.Tarea : '';
+      document.getElementById('mt-ini').value = t ? t.Fecha_Inicio : '2026-11-23';
+      document.getElementById('mt-fin').value = t ? t.Fecha_Fin : '2026-12-04';
+      document.getElementById('mt-avance').value = t ? t.Avance_Pct : 0;
+      document.getElementById('mt-estado').value = t ? t.Estado : 'Por iniciar';
+      document.getElementById('mt-bac').value = t ? t.Presupuesto_BAC : 0;
+      document.getElementById('mt-resp').value = t ? t.Responsable : 'Alejandro';
+      document.getElementById('mt-notas').value = t ? t.Notas : '';
+      document.getElementById('btn-borrar-tarea').style.display = t ? 'inline-flex' : 'none';
+
+      var seleccionadas = t && t.Predecesora ? t.Predecesora.split(',').map(function(s){return s.trim();}) : [];
+      var checksHtml = DATA.gantt
+        .filter(function(x) { return !t || x.ID !== t.ID; })
+        .map(function(x) {
+          var chk = seleccionadas.indexOf(x.ID) !== -1 ? 'checked' : '';
+          return '<label class="flex items-center gap-2 p-1.5 rounded-lg hover:bg-blue-50 text-xs font-medium text-slate-700 cursor-pointer">' +
+            '<input type="checkbox" class="chk-pred-val w-4 h-4 rounded text-blue-600" value="' + x.ID + '" ' + chk + ' onchange="alMarcarPredecesora()">' +
+            '<span class="truncate"><b>' + x.ID + '</b> (' + x.EDT + ') ' + x.Tarea + ' <small class="text-slate-400">[' + x.Fecha_Fin + ']</small></span>' +
+          '</label>';
+        }).join('');
+      document.getElementById('mt-pred-checks').innerHTML = checksHtml || '<span class="text-xs text-slate-400">No hay otras tareas</span>';
+
+      var m = document.getElementById('modal-tarea');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function alMarcarPredecesora() {
+      if (!document.getElementById('mt-autoprogramar').checked) return;
+      var seleccionadas = [];
+      document.querySelectorAll('.chk-pred-val:checked').forEach(function(el) {
+        seleccionadas.push(el.value);
+      });
+      if (!seleccionadas.length) return;
+
+      var maxFin = '';
+      seleccionadas.forEach(function(pid) {
+        var pt = DATA.gantt.find(function(x) { return x.ID === pid; });
+        if (pt && pt.Fecha_Fin > maxFin) maxFin = pt.Fecha_Fin;
+      });
+      if (!maxFin) return;
+
+      var iniActual = document.getElementById('mt-ini').value;
+      var finActual = document.getElementById('mt-fin').value;
+      var durMs = Math.max(86400000, new Date(finActual + 'T12:00:00').getTime() - new Date(iniActual + 'T12:00:00').getTime());
+
+      var nuevoIniDate = new Date(maxFin + 'T12:00:00');
+      nuevoIniDate.setDate(nuevoIniDate.getDate() + 1);
+      var nuevoFinDate = new Date(nuevoIniDate.getTime() + durMs);
+
+      document.getElementById('mt-ini').value = nuevoIniDate.toISOString().slice(0, 10);
+      document.getElementById('mt-fin').value = nuevoFinDate.toISOString().slice(0, 10);
+    }
+
+    function cerrarModalTarea() {
+      var m = document.getElementById('modal-tarea');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function submitModalTarea(e) {
+      e.preventDefault();
+      var preds = [];
+      document.querySelectorAll('.chk-pred-val:checked').forEach(function(el) {
+        preds.push(el.value);
+      });
+      var payload = {
+        id: document.getElementById('mt-id').value,
+        edt: document.getElementById('mt-edt').value,
+        sprint: document.getElementById('mt-sprint').value,
+        critica: document.getElementById('mt-critica').value,
+        tarea: document.getElementById('mt-nombre').value,
+        inicio: document.getElementById('mt-ini').value,
+        fin: document.getElementById('mt-fin').value,
+        predecesora: preds.join(','),
+        autoProgramar: document.getElementById('mt-autoprogramar').checked,
+        avance: document.getElementById('mt-avance').value,
+        estado: document.getElementById('mt-estado').value,
+        bac: document.getElementById('mt-bac').value,
+        responsable: document.getElementById('mt-resp').value,
+        notas: document.getElementById('mt-notas').value
+      };
+      cerrarModalTarea();
+      setLoad(true, 'Guardando tarea y aplicando dependencias...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          setLoad(false);
+          DATA = res;
+          renderizarTodo();
+          showToast('Tarea guardada en el cronograma');
+        })
+        .withFailureHandler(function(err) { setLoad(false); showToast('Error: ' + err.message); })
+        .guardarTareaProject(payload);
+    }
+
+    function borrarTareaModal() {
+      var id = document.getElementById('mt-id').value;
+      if (!id) return;
+      cerrarModalTarea();
+      eliminarTareaDirecto(id);
+    }
+
+    function eliminarTareaDirecto(id) {
+      if (!confirm('¿Seguro que desea eliminar la tarea ' + id + ' del cronograma?')) return;
+      setLoad(true, 'Eliminando tarea ' + id + '...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          setLoad(false);
+          DATA = res;
+          renderizarTodo();
+          showToast('Tarea ' + id + ' eliminada');
+        })
+        .withFailureHandler(function(err) { setLoad(false); showToast('Error: ' + err.message); })
+        .eliminarTareaProject(id);
+    }
+
+    /* ---- 2. CALENDARIO INTERACTIVO MENSUAL Y AGENDA DIARIA ---- */
+    var NOMBRES_MESES = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+
+    function cambiarMesCal(delta) {
+      CAL_MES += delta;
+      if (CAL_MES > 11) { CAL_MES = 0; CAL_ANIO++; }
+      if (CAL_MES < 0) { CAL_MES = 11; CAL_ANIO--; }
+      dibujarCalendario();
+    }
+
+    function irMesHoy() {
+      var h = new Date((DATA && DATA.hoy ? DATA.hoy : '2026-11-23') + 'T12:00:00');
+      CAL_ANIO = h.getFullYear();
+      CAL_MES = h.getMonth();
+      CAL_DIA_SEL = DATA && DATA.hoy ? DATA.hoy : '2026-11-23';
+      dibujarCalendario();
+    }
+
+    function fmtFecha(y, m, d) {
+      return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    }
+
+    function eventosDeFecha(fechaStr) {
+      var evs = [];
+      if (!DATA) return evs;
+      DATA.gantt.forEach(function(t) {
+        if (fechaStr >= t.Fecha_Inicio && fechaStr <= t.Fecha_Fin) {
+          var esExtremo = (fechaStr === t.Fecha_Inicio || fechaStr === t.Fecha_Fin);
+          evs.push({
+            id: t.ID,
+            esOrden: false,
+            cls: t.Critica === 'SI' ? 'bg-rose-50 text-rose-800 border-l-3 border-rose-500' : 'bg-blue-50 text-blue-800 border-l-3 border-blue-500',
+            texto: (esExtremo ? '🚩 ' : '') + t.ID + ': ' + t.Tarea,
+            detalle: t.Sprint + ' · Resp: ' + t.Responsable + ' (' + t.Avance_Pct + '%)'
+          });
+        }
+      });
+      DATA.ordenes.forEach(function(o) {
+        if (String(o.Fecha) === fechaStr) {
+          evs.push({
+            id: o.ID_Orden,
+            esOrden: true,
+            cls: 'bg-amber-50 text-amber-900 border-l-3 border-amber-500',
+            texto: '🔧 ' + o.ID_Orden + ': ' + o.Descripcion,
+            detalle: o.Frente + ' · ' + o.Responsable + ' [' + o.Estado + ']'
+          });
+        }
+      });
+      if (fechaStr === '2027-02-28') {
+        evs.push({
+          id: 'HITO',
+          esOrden: false,
+          cls: 'bg-emerald-50 text-emerald-900 border-l-3 border-emerald-500',
+          texto: '🎯 HITO FINAL: Primer Lote Cota',
+          detalle: 'Meta máxima de entrega conforme'
+        });
+      }
+      return evs;
+    }
+
+    function seleccionarDiaCal(fechaStr) {
+      CAL_DIA_SEL = fechaStr;
+      document.getElementById('cal-f-fecha').value = fechaStr;
+      dibujarCalendario();
+    }
+
+    function dibujarCalendario() {
+      document.getElementById('cal-titulo-mes').textContent = NOMBRES_MESES[CAL_MES] + ' ' + CAL_ANIO;
+      var primerDia = new Date(CAL_ANIO, CAL_MES, 1);
+      var offsetLunes = (primerDia.getDay() + 6) % 7;
+      var diasEnMes = new Date(CAL_ANIO, CAL_MES + 1, 0).getDate();
+
+      var celdas = '';
+      for (var i = 0; i < offsetLunes; i++) {
+        celdas += '<div class="min-h-[96px] bg-slate-50/70 border-r border-b border-slate-100"></div>';
+      }
+      for (var d = 1; d <= diasEnMes; d++) {
+        var fStr = fmtFecha(CAL_ANIO, CAL_MES, d);
+        var evs = eventosDeFecha(fStr);
+        var esHoy = fStr === (DATA && DATA.hoy);
+        var esSel = fStr === CAL_DIA_SEL;
+        var ring = esSel ? 'ring-2 ring-inset ring-amber-500 bg-amber-50/20' : (esHoy ? 'ring-2 ring-inset ring-blue-500 bg-blue-50/20' : 'bg-white hover:bg-slate-50');
+
+        var tags = evs.slice(0, 3).map(function(e) {
+          return '<span class="block text-[10px] font-bold px-1.5 py-0.5 rounded mb-1 truncate ' + e.cls + '" title="' + e.texto + '">' + e.texto + '</span>';
+        }).join('');
+        if (evs.length > 3) {
+          tags += '<span class="text-[10px] text-slate-400 font-bold">+' + (evs.length - 3) + ' más</span>';
+        }
+        celdas += '<div onclick="seleccionarDiaCal(\'' + fStr + '\')" class="min-h-[96px] p-1.5 border-r border-b border-slate-100 cursor-pointer transition-all ' + ring + '">' +
+          '<div class="flex items-center justify-between text-xs font-extrabold text-slate-700 mb-1">' +
+            '<span>' + d + '</span>' +
+            (evs.length ? '<span class="text-[10px] font-semibold text-slate-400">' + evs.length + '</span>' : '') +
+          '</div>' +
+          tags +
+        '</div>';
+      }
+      document.getElementById('cal-grid-dias').innerHTML = celdas;
+
+      document.getElementById('cal-dia-sel-txt').textContent = CAL_DIA_SEL;
+      var evsDia = eventosDeFecha(CAL_DIA_SEL);
+      if (!evsDia.length) {
+        document.getElementById('cal-agenda-dia').innerHTML =
+          '<p class="text-xs text-slate-400 py-3">No hay tareas ni órdenes programadas para este día.</p>';
+      } else {
+        document.getElementById('cal-agenda-dia').innerHTML = evsDia.map(function(e) {
+          var btnBorrar = e.esOrden
+            ? '<button type="button" onclick="borrarOrden(\'' + e.id + '\')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-[11px] font-bold cursor-pointer shrink-0">🗑️ Borrar</button>'
+            : '';
+          return '<div class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2">' +
+            '<div class="min-w-0"><div class="font-bold text-xs text-slate-900 truncate">' + e.texto + '</div>' +
+            '<div class="text-[11px] text-slate-500">' + e.detalle + '</div></div>' +
+            btnBorrar +
+          '</div>';
+        }).join('');
+      }
+    }
+
+    function programarDesdeCalendario(e) {
+      e.preventDefault();
+      var payload = {
+        fecha: document.getElementById('cal-f-fecha').value,
+        frente: document.getElementById('cal-f-frente').value,
+        sprintTarea: document.getElementById('cal-f-tarea').value,
+        descripcion: document.getElementById('cal-f-desc').value,
+        responsable: document.getElementById('cal-f-resp').value,
+        estado: 'Abierta'
+      };
+      setLoad(true, 'Agendando actividad en el calendario...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          setLoad(false);
+          DATA = res.datos;
+          document.getElementById('cal-f-desc').value = '';
+          renderizarTodo();
+          showToast('Actividad agendada para ' + payload.fecha);
+        })
+        .withFailureHandler(function(err) { setLoad(false); showToast('Error: ' + err.message); })
+        .registrarOrden(payload);
+    }
+
+    /* ---- 3. VALOR GANADO (EVM) + GRÁFICO COMPARATIVO ---- */
+    function dibujarEVM() {
+      var e = DATA.evm;
+
+      // Gráfico de barras vertical PV vs EV vs AC
+      var maxVal = Math.max(e.PV, e.EV, e.AC, 1);
+      var hPV = Math.max(6, Math.round((e.PV / maxVal) * 100));
+      var hEV = Math.max(6, Math.round((e.EV / maxVal) * 100));
+      var hAC = Math.max(6, Math.round((e.AC / maxVal) * 100));
+
+      document.getElementById('bar-pv').style.height = hPV + '%';
+      document.getElementById('bar-ev').style.height = hEV + '%';
+      document.getElementById('bar-ac').style.height = hAC + '%';
+
+      document.getElementById('bar-pv-lbl').textContent = e.avancePlanificado + '%';
+      document.getElementById('bar-ev-lbl').textContent = e.avanceFisico + '%';
+      document.getElementById('bar-ac-lbl').textContent = 'CPI ' + e.CPI.toFixed(2);
+
+      document.getElementById('val-pv-chart').textContent = cop(e.PV);
+      document.getElementById('val-ev-chart').textContent = cop(e.EV);
+      document.getElementById('val-ac-chart').textContent = cop(e.AC);
+
+      var insight = '';
+      if (e.SPI < 0.95 || e.CPI < 0.95) {
+        insight = '<strong>Atención gerencial:</strong> El proyecto registra un SPI de <strong>' + e.SPI.toFixed(2) +
+          '</strong> y un CPI de <strong>' + e.CPI.toFixed(2) + '</strong>. La proyección al cierre (EAC) es de <strong>' +
+          cop(e.EAC) + '</strong> frente al presupuesto base de ' + cop(e.BAC) + '. Revise las tareas de Ruta Crítica.';
+      } else {
+        insight = '<strong>Desempeño saludable:</strong> El traslado mantiene un SPI de <strong>' + e.SPI.toFixed(2) +
+          '</strong> y un CPI de <strong>' + e.CPI.toFixed(2) + '</strong>. El Valor Ganado acumulado es de <strong>' +
+          cop(e.EV) + '</strong>, en línea con la meta del 28-Feb-2027.';
+      }
+      document.getElementById('evm-insight-text').innerHTML = insight;
+
+      var filas = [
+        ['BAC', 'Budget at Completion (Presupuesto Base)', cop(e.BAC), 'Σ Presupuesto base tareas', 'Línea base aprobada'],
+        ['PV', 'Planned Value (Valor Planificado a hoy)', cop(e.PV), 'BAC × % Planificado a hoy', e.avancePlanificado + '% debería estar listo hoy'],
+        ['EV', 'Earned Value (Valor Ganado real)', cop(e.EV), 'BAC × % Avance físico real', e.avanceFisico + '% logrado realmente'],
+        ['AC', 'Actual Cost (Costo Real Ejecutado)', cop(e.AC), 'Σ Costos reales en hoja Costos', 'Insumos, materiales y mano de obra'],
+        ['SPI', 'Schedule Performance Index (Cronograma)', e.SPI.toFixed(2), 'EV / PV', e.SPI >= 1 ? '✅ En cronograma' : '⚠️ Atraso frente al plan'],
+        ['CPI', 'Cost Performance Index (Eficiencia Costo)', e.CPI.toFixed(2), 'EV / AC', e.CPI >= 1 ? '✅ Dentro de presupuesto' : '⚠️ Sobrecosto'],
+        ['SV', 'Schedule Variance (Variación Cronograma)', cop(e.SV), 'EV − PV', e.SV >= 0 ? 'Sin atraso valorizado' : 'Brecha por ejecutar'],
+        ['CV', 'Cost Variance (Variación Costo)', cop(e.CV), 'EV − AC', e.CV >= 0 ? 'Ahorro frente al valor ganado' : 'Desviación de costo'],
+        ['EAC', 'Estimate at Completion (Proyección Cierre)', cop(e.EAC), 'BAC / CPI', 'Costo final proyectado'],
+        ['ETC', 'Estimate to Complete (Falta por gastar)', cop(e.ETC), 'EAC − AC', 'Flujo de caja restante'],
+        ['VAC', 'Variance at Completion (Variación al cierre)', cop(e.VAC), 'BAC − EAC', e.VAC >= 0 ? 'Cierra en presupuesto' : 'Sobrecosto proyectado'],
+        ['TCPI', 'To-Complete Performance Index', e.TCPI.toFixed(2), '(BAC − EV) / (BAC − AC)', 'Eficiencia exigida en el resto']
+      ];
+      document.getElementById('evm-tabla-detalle').innerHTML = filas.map(function(r) {
+        return '<tr class="hover:bg-slate-50">' +
+          '<td class="p-2.5 font-extrabold text-slate-900">' + r[0] + '</td>' +
+          '<td class="p-2.5 text-slate-700">' + r[1] + '</td>' +
+          '<td class="p-2.5 font-bold text-slate-900">' + r[2] + '</td>' +
+          '<td class="p-2.5"><code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px]">' + r[3] + '</code></td>' +
+          '<td class="p-2.5 text-slate-600">' + r[4] + '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    /* ---- 4. ÓRDENES Y COSTOS (CON BORRADO DIRECTO) ---- */
+    function dibujarOrdenesYCostos() {
+      document.getElementById('ot-tbody').innerHTML = DATA.ordenes.length
+        ? DATA.ordenes.map(function(o) {
+            var cerrada = o.Estado === 'Cerrada';
+            var badge = cerrada
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+              : 'bg-amber-50 text-amber-800 border-amber-200';
+            return '<tr class="hover:bg-slate-50">' +
+              '<td class="p-2.5 font-bold text-slate-900 whitespace-nowrap">' + o.ID_Orden + '</td>' +
+              '<td class="p-2.5 text-slate-500 whitespace-nowrap">' + o.Fecha + '</td>' +
+              '<td class="p-2.5"><div class="font-semibold text-slate-800">' + o.Descripcion + '</div>' +
+                '<div class="text-[11px] text-slate-400">' + o.Frente + ' · ' + o.Sprint_Tarea + ' (' + o.Responsable + ')</div></td>' +
+              '<td class="p-2.5"><span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ' + badge + '">' + o.Estado + '</span></td>' +
+              '<td class="p-2.5 text-right whitespace-nowrap">' +
+                (!cerrada ? '<button onclick="cerrarOT(\'' + o.ID_Orden + '\')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white text-xs font-bold mr-1 cursor-pointer" title="Marcar cerrada">✅</button>' : '') +
+                '<button onclick="borrarOrden(\'' + o.ID_Orden + '\')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-bold cursor-pointer" title="Eliminar orden">🗑️ Borrar</button>' +
+              '</td>' +
+            '</tr>';
+          }).join('')
+        : '<tr><td colspan="5" class="p-4 text-center text-slate-400">Sin órdenes registradas</td></tr>';
+
+      document.getElementById('costos-tbody').innerHTML = DATA.costos.length
+        ? DATA.costos.map(function(c) {
+            var esReut = String(c.Origen).indexOf('Reutilizado') !== -1;
+            var badge = esReut ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-blue-50 text-blue-700 border-blue-200';
+            return '<tr class="hover:bg-slate-50">' +
+              '<td class="p-2.5 font-bold text-slate-900 whitespace-nowrap">' + c.ID_Item + '</td>' +
+              '<td class="p-2.5"><div class="font-semibold text-slate-800">' + c.Descripcion_Insumo + '</div>' +
+                '<div class="text-[11px] text-slate-400">' + c.Categoria + (c.Proveedor_Cotizacion ? ' · ' + c.Proveedor_Cotizacion : '') + '</div></td>' +
+              '<td class="p-2.5"><span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ' + badge + '">' + c.Origen + '</span></td>' +
+              '<td class="p-2.5 text-slate-600 whitespace-nowrap">' + cop(c.Presupuestado_COP) + '</td>' +
+              '<td class="p-2.5 font-bold text-slate-900 whitespace-nowrap">' + cop(c.Real_COP) + '</td>' +
+              '<td class="p-2.5 text-right"><button onclick="borrarCosto(\'' + c.ID_Item + '\')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-bold cursor-pointer">🗑️</button></td>' +
+            '</tr>';
+          }).join('')
+        : '<tr><td colspan="6" class="p-4 text-center text-slate-400">Sin costos registrados</td></tr>';
+    }
+
+    function guardarNuevaOrden(e) {
+      e.preventDefault();
+      var payload = {
+        sprintTarea: document.getElementById('ot-tarea').value,
+        frente: document.getElementById('ot-frente').value,
+        fecha: document.getElementById('ot-fecha').value,
+        responsable: document.getElementById('ot-resp').value,
+        descripcion: document.getElementById('ot-desc').value,
+        estado: 'Abierta'
+      };
+      setLoad(true, 'Emitiendo orden de proyecto...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          setLoad(false);
+          DATA = res.datos;
+          document.getElementById('ot-desc').value = '';
+          renderizarTodo();
+          showToast('Orden ' + res.id + ' creada');
+        })
+        .withFailureHandler(function(err) { setLoad(false); showToast('Error: ' + err.message); })
+        .registrarOrden(payload);
+    }
+
+    function cerrarOT(id) {
+      setLoad(true, 'Cerrando orden ' + id + '...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          setLoad(false);
+          DATA = res;
+          renderizarTodo();
+          showToast('Orden ' + id + ' cerrada');
+        })
+        .withFailureHandler(function(err) { setLoad(false); showToast('Error: ' + err.message); })
+        .cambiarEstadoOrden({ id: id, estado: 'Cerrada' });
+    }
+
+    function borrarOrden(id) {
+      if (!confirm('¿Eliminar la orden ' + id + '?')) return;
+      setLoad(true, 'Eliminando orden ' + id + '...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          setLoad(false);
+          DATA = res;
+          renderizarTodo();
+          showToast('Orden ' + id + ' eliminada');
+        })
+        .withFailureHandler(function(err) { setLoad(false); showToast('Error: ' + err.message); })
+        .eliminarOrden(id);
+    }
+
+    function borrarCosto(id) {
+      if (!confirm('¿Eliminar el registro de costo ' + id + '?')) return;
+      setLoad(true, 'Eliminando costo ' + id + '...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          setLoad(false);
+          DATA = res;
+          renderizarTodo();
+          showToast('Costo ' + id + ' eliminado');
+        })
+        .withFailureHandler(function(err) { setLoad(false); showToast('Error: ' + err.message); })
+        .eliminarCosto(id);
+    }
+
+    function guardarCostoIndividual(e) {
+      e.preventDefault();
+      var item = {
+        categoria: document.getElementById('c-cat').value,
+        origen: document.getElementById('c-ori').value,
+        presupuestado: Number(document.getElementById('c-pres').value) || 0,
+        real: Number(document.getElementById('c-real').value) || 0,
+        descripcion: document.getElementById('c-desc').value,
+        proveedor: document.getElementById('c-prov').value
+      };
+      setLoad(true, 'Guardando costo y recalculando CPI...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          setLoad(false);
+          DATA = res.datos;
+          document.getElementById('c-desc').value = '';
+          document.getElementById('c-pres').value = '0';
+          document.getElementById('c-real').value = '0';
+          renderizarTodo();
+          showToast('Costo registrado y CPI actualizado');
+        })
+        .withFailureHandler(function(err) { setLoad(false); showToast('Error: ' + err.message); })
+        .registrarCostoLote({ proveedorGeneral: item.proveedor, estadoGeneral: 'Ejecutado', items: [item] });
+    }
+
+    /* ---- 5. NOVEDADES Y REPORTES ---- */
+    function dibujarNovedades() {
+      document.getElementById('nov-tbody').innerHTML = DATA.novedades.map(function(n) {
+        var ab = n.Estado === 'Abierto';
+        var badge = ab ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        return '<tr class="hover:bg-slate-50">' +
+          '<td class="p-2.5 font-bold text-slate-900 whitespace-nowrap">' + n.ID_Novedad + '</td>' +
+          '<td class="p-2.5"><div class="font-semibold text-slate-800">' + n.Descripcion + '</div>' +
+            '<div class="text-[11px] text-slate-500">Acción: ' + n.Impacto_Mitigacion + ' (' + n.Responsable + ')</div></td>' +
+          '<td class="p-2.5"><span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ' + badge + '">' + n.Estado + '</span></td>' +
+          '<td class="p-2.5 text-right whitespace-nowrap">' +
+            (ab ? '<button onclick="cerrarNov(\'' + n.ID_Novedad + '\')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white text-xs font-bold mr-1 cursor-pointer">✅</button>' : '') +
+            '<button onclick="borrarNovedad(\'' + n.ID_Novedad + '\')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-bold cursor-pointer">🗑️</button>' +
+          '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function guardarNuevaNovedad(e) {
+      e.preventDefault();
+      var payload = {
+        tipo: document.getElementById('n-tipo').value,
+        responsable: document.getElementById('n-resp').value,
+        descripcion: document.getElementById('n-desc').value,
+        mitigacion: document.getElementById('n-mit').value
+      };
+      setLoad(true, 'Guardando novedad...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          setLoad(false);
+          DATA = res.datos;
+          document.getElementById('n-desc').value = '';
+          document.getElementById('n-mit').value = '';
+          renderizarTodo();
+          showToast('Novedad ' + res.id + ' registrada');
+        })
+        .withFailureHandler(function(err) { setLoad(false); showToast('Error: ' + err.message); })
+        .registrarNovedad(payload);
+    }
+
+    function cerrarNov(id) {
+      setLoad(true, 'Cerrando novedad ' + id + '...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          setLoad(false);
+          DATA = res;
+          renderizarTodo();
+          showToast('Novedad ' + id + ' cerrada');
+        })
+        .withFailureHandler(function(err) { setLoad(false); showToast('Error: ' + err.message); })
+        .cambiarEstadoNovedad({ id: id, estado: 'Cerrado' });
+    }
+
+    function borrarNovedad(id) {
+      if (!confirm('¿Eliminar la novedad ' + id + '?')) return;
+      setLoad(true, 'Eliminando novedad ' + id + '...');
+      google.script.run
+        .withSuccessHandler(function(res) {
+          setLoad(false);
+          DATA = res;
+          renderizarTodo();
+          showToast('Novedad ' + id + ' eliminada');
+        })
+        .withFailureHandler(function(err) { setLoad(false); showToast('Error: ' + err.message); })
+        .eliminarNovedad(id);
+    }
+
+    function generarInformePM(conEVM) {
+      if (!DATA) return;
+      var e = DATA.evm;
+      var k = DATA.kpis;
+      var out = [];
+      out.push('**Resumen ejecutivo: Traslado San Isidro → Bodega 6 Cota con avance físico del ' + e.avanceFisico + '% (SPI: ' + e.SPI.toFixed(2) + (conEVM ? ', CPI: ' + e.CPI.toFixed(2) : '') + ', ' + k.ordenesAbiertas + ' órdenes abiertas y ' + k.novedadesAbiertas + ' novedades activas).**');
+      out.push('');
+      out.push('INFORME DE ESTADO DE PROYECTO · TRASLADO SAN ISIDRO A BODEGA 6 COTA');
+      out.push('Fecha de corte: ' + DATA.hoy + ' · Hito meta: 28-feb-2027');
+      out.push('====================================================================');
+      if (conEVM) {
+        out.push('');
+        out.push('1. INDICADORES DE VALOR GANADO (PMI / EVM)');
+        out.push('• BAC (Presupuesto Base): ' + cop(e.BAC));
+        out.push('• PV (Valor Planificado a hoy): ' + cop(e.PV) + ' (' + e.avancePlanificado + '%)');
+        out.push('• EV (Valor Ganado real): ' + cop(e.EV) + ' (' + e.avanceFisico + '%)');
+        out.push('• AC (Costo Real Ejecutado): ' + cop(e.AC));
+        out.push('• SPI (Índice de Cronograma): ' + e.SPI.toFixed(2) + ' | SV: ' + cop(e.SV));
+        out.push('• CPI (Índice de Costo): ' + e.CPI.toFixed(2) + ' | CV: ' + cop(e.CV));
+        out.push('• EAC (Proyección al cierre): ' + cop(e.EAC) + ' | VAC: ' + cop(e.VAC));
+      }
+      out.push('');
+      out.push((conEVM ? '2' : '1') + '. CRONOGRAMA WBS / SPRINTS Y DEPENDENCIAS');
+      DATA.gantt.forEach(function(t) {
+        out.push('• [' + t.EDT + ' · ' + t.ID + '] ' + t.Tarea + ' — Real: ' + t.Avance_Pct + '% vs Plan: ' + t.Pct_Plan + '% (' + t.Fecha_Inicio + ' a ' + t.Fecha_Fin + (t.Predecesora ? ' · Depende de: ' + t.Predecesora : '') + ')');
+      });
+      out.push('');
+      out.push((conEVM ? '3' : '2') + '. NOVEDADES');
+      var novs = DATA.novedades.filter(function(n) { return n.Estado === 'Abierto'; });
+      if (!novs.length) out.push('• Sin novedades abiertas.');
+      novs.forEach(function(n) {
+        out.push('• [' + n.ID_Novedad + ' · ' + n.Tipo + '] ' + n.Descripcion + ' → Acción: ' + n.Impacto_Mitigacion);
+      });
+      document.getElementById('informe-box').textContent = out.join('\n');
+      showToast('Informe generado');
+    }
+
+    function copiarInformePM() {
+      var txt = document.getElementById('informe-box').textContent;
+      navigator.clipboard.writeText(txt).then(function() {
+        showToast('Informe copiado al portapapeles');
+      });
+    }
+
+    cargarLogo();
+    cargarDatos(false);
+  </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+name: Deploy Apps Script - Traslado San Isidro
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "06_App_Web_Traslado_San_Isidro/**"
+      - ".github/workflows/deploy-apps-script.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 06_App_Web_Traslado_San_Isidro
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Instalar clasp
+        run: npm install -g @google/clasp
+
+      - name: Configurar credenciales de clasp
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+        run: |
+          if [ -z "$CLASPRC_JSON" ]; then
+            echo "Falta el secret CLASPRC_JSON en GitHub."
+            exit 1
+          fi
+          printf '%s' "$CLASPRC_JSON" > "$HOME/.clasprc.json"
+
+      - name: Crear proyecto Apps Script vinculado al Sheet si aun no existe
+        run: |
+          if [ ! -f ".clasp.json" ]; then
+            cp appsscript.json appsscript.json.bak
+            clasp create --type sheets \
+              --parentId "1yaxKM6Mrl4vAkGXfEQhN9oru9jH5Z2T_TqdHlaidca0" \
+              --title "App Traslado San Isidro a Cota" \
+              --rootDir .
+            mv appsscript.json.bak appsscript.json
+            git config user.name "fabrica-ia-bot"
+            git config user.email "fabrica-ia-bot"
+            git add .clasp.json
+            git commit -m "apps-script: guardar scriptId de traslado-san-isidro"
+            git push
+          fi
+
+      - name: Subir codigo y publicar Web App (manteniendo la misma URL)
+        run: |
+          cat > appsscript.json <<'EOF'
+          {
+            "timeZone": "America/Bogota",
+            "dependencies": {},
+            "exceptionLogging": "STACKDRIVER",
+            "runtimeVersion": "V8",
+            "webapp": {
+              "executeAs": "USER_DEPLOYING",
+              "access": "ANYONE_ANONYMOUS"
+            }
+          }
+          EOF
+          clasp push -f
+          DEPLOY_ID="AKfycbz-NO-WEBAPP"
+          # Si ya existe un deploymentId guardado en .webapp-deploy-id, reutilizarlo siempre
+          if [ -f ".webapp-deploy-id" ]; then
+            DEPLOY_ID=$(cat .webapp-deploy-id | tr -d '[:space:]')
+            clasp deploy --deploymentId "$DEPLOY_ID" --description "Web App v1.1.0 $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          else
+            OUT=$(clasp deploy --description "Web App Novamix Traslado v1.1.0")
+            echo "$OUT"
+            DEPLOY_ID=$(echo "$OUT" | grep -oE "AKfy[A-Za-z0-9_-]+" | head -n 1 || true)
+            printf '%s' "$DEPLOY_ID" > .webapp-deploy-id
+            git config user.name "fabrica-ia-bot"
+            git config user.email "fabrica-ia-bot"
+            git add .webapp-deploy-id appsscript.json
+            git commit -m "apps-script: fijar deploymentId de Web App traslado-san-isidro" || true
+            git push || true
+          fi
+          echo "URL_WEBAPP=https://script.google.com/macros/s/$DEPLOY_ID/exec"
+          echo "### App Traslado San Isidro publicada" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Deployment ID:** \`$DEPLOY_ID\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **URL de la App Web:** https://script.google.com/macros/s/$DEPLOY_ID/exec" >> "$GITHUB_STEP_SUMMARY"

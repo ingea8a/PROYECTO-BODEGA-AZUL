@@ -15,6 +15,7 @@ Librería y repositorio centralizado de ingeniería, presupuestos, planos, cotiz
 | [`03_Presentaciones_y_Dossier/`](./03_Presentaciones_y_Dossier/) | Presentación Ejecutiva Sencilla, Dossier Maestro Conciliado (13 láminas), Lámina Render ENESVAL y guiones de envío. |
 | [`04_Ingenieria_Planos_y_Montaje/`](./04_Ingenieria_Planos_y_Montaje/) | Plan maestro de desmonte y 17 pasos de montaje, memoria de cálculo de cables y redes, oficinas 2do piso, sistema de aceite, Big Bags y láminas PNG. |
 | [`05_Cotizaciones_Renders_y_Fotos/`](./05_Cotizaciones_Renders_y_Fotos/) | Cotización Tecnisol (`$27,7M`), Oferta ENESVAL (`3322026`), renders conceptuales y fotos reales de la planta actual en San Isidro. |
+| [`06_App_Web_Traslado_San_Isidro/`](./06_App_Web_Traslado_San_Isidro/) | Web App en Google Apps Script (`Codigo.gs`, `Index.html`, `.clasp.json`, `.webapp-deploy-id`) migrada desde `AI-Factory-A8a` con despliegue automático en [`.github/workflows/deploy-apps-script.yml`](./.github/workflows/deploy-apps-script.yml). |
 
 ---
 
