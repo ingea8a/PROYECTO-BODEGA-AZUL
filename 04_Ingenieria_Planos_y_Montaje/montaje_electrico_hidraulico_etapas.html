@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan Visual por Etapas: Montaje Eléctrico, Neumático e Hidráulico (Tanque Cónico de Aceite) — NOVAMIX</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    svg text {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    @media print {
+      body { background: #ffffff !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .print-page-break { page-break-before: always; break-before: page; }
+      .avoid-break { page-break-inside: avoid; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 p-4 md:p-6">
+
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- ENCABEZADO GENERAL Y RESUMEN DE LAS 6 MEJORAS INTEGRADAS              -->
+    <!-- ===================================================================== -->
+    <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm avoid-break">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">
+            INGENIERÍA DE CAMPO — GUÍA VISUAL POR ETAPAS PARA TÉCNICOS ($7.0M + IVA MANO DE OBRA)
+          </span>
+          <h1 class="text-2xl font-bold text-slate-900 mt-2">
+            Plan Detallado de Montaje Eléctrico (10 d), Neumático (4 d) e Hidráulico / Aceite (4 d)
+          </h1>
+          <p class="text-sm text-slate-600 mt-1">
+            Integra el <strong>tanque cilindrocónico pesador de aceite con descarga por aire comprimido</strong> junto al tablero de mando (<code>T-MZ</code>), flauta de aspersión en mezcladora, sensor de cierre de compuerta, filtración de polvo (<code>ZFM</code>), admisión exterior del compresor de <code>15 HP</code> y generador en 1er piso.
+          </p>
+        </div>
+        <div class="no-print shrink-0">
+          <button onclick="window.print()" class="px-4 py-2.5 rounded-lg text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-sm cursor-pointer">
+            🖨️ Imprimir Guía para Técnicos (PDF)
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjetas resumen de los 6 puntos técnicos definidos -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4 text-xs">
+        <div class="p-3 rounded-lg bg-amber-50 border border-amber-200">
+          <div class="font-bold text-amber-950">1. Tanque Cónico Pesador de Aceite + Flauta</div>
+          <p class="text-slate-700 mt-0.5">
+            Ubicado <strong>en plataforma junto al tablero <code>T-MZ</code></strong>: recibe aceite bombeado desde el <strong>Isotanque</strong>, lo pesa (tanque cónico desde la mitad hacia abajo) y lo descarga con <strong>aire comprimido</strong> por línea hidráulica hacia la <strong>flauta de aspersión</strong> dentro de la mezcladora.
+          </p>
+        </div>
+        <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
+          <div class="font-bold text-emerald-950">2. Sensor Cierre Compuerta + Renovación Sensores</div>
+          <p class="text-slate-700 mt-0.5">
+            Nuevo <strong>sensor inductivo de cierre</strong> en la compuerta de descarga de la mezcladora (con piloto/interlock en tablero <code>T-MZ</code>) y renovación de finales de carrera en rejas.
+          </p>
+        </div>
+        <div class="p-3 rounded-lg bg-sky-50 border border-sky-200">
+          <div class="font-bold text-sky-950">3. Aspiración de Polvo con Turbina y Filtros (ZFM)</div>
+          <p class="text-slate-700 mt-0.5">
+            Campana captadora sobre la boca de carga de la mezcladora conectada a <strong>turbina de aspiración + módulo de filtros</strong> para evitar salida de polvo al vaciar sacos.
+          </p>
+        </div>
+        <div class="p-3 rounded-lg bg-purple-50 border border-purple-200">
+          <div class="font-bold text-purple-950">4. Potencia Lista para Proveedor Big Bags</div>
+          <p class="text-slate-700 mt-0.5">
+            Se deja acometida trifásica <code>220 V</code> (breaker <code>3×50 A</code>, cable <code>3×#10</code>) y caja seccionadora en la columna del mueble donde indique el proveedor del Big Bag.
+          </p>
+        </div>
+        <div class="p-3 rounded-lg bg-blue-50 border border-blue-200">
+          <div class="font-bold text-blue-950">5. Compresor 15 HP con Toma de Aire Exterior</div>
+          <p class="text-slate-700 mt-0.5">
+            Único <strong>compresor de pistón de 15 HP</strong> en el rack de servicios con <strong>ducto de admisión hacia afuera de la bodega</strong> para aspirar aire limpio sin polución de planta.
+          </p>
+        </div>
+        <div class="p-3 rounded-lg bg-red-50 border border-red-200">
+          <div class="font-bold text-red-950">6. Generador Eléctrico en 1er Piso + Exosto Exterior</div>
+          <p class="text-slate-700 mt-0.5">
+            Ubicado en el <strong>1er piso junto a la entrada</strong> (zona libre bajo oficinas), con transferencia junto al <code>TGA</code> y <strong>tubo de exosto directo hacia la calle</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 1: DIAGRAMA GENERAL INTEGRADO + DETALLE DEL TANQUE CÓNICO       -->
+    <!-- ===================================================================== -->
+    <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-5 avoid-break">
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900">
+          ARQUITECTURA REAL DE CONEXIONES EN PLANTA Y PLATAFORMA (+4.44 m)
+        </span>
+        <h2 class="text-lg font-bold text-slate-900 mt-1">
+          1. Diagrama General: Isotanque en Rack → Tanque Cónico Pesador Junto al Tablero T-MZ → Inyección con Aire a Flauta en Mezcladora
+        </h2>
+        <p class="text-xs text-slate-600">
+          El <strong>Isotanque de almacenamiento</strong> permanece abajo en el Rack de Servicios (<code>R-09 / R-13</code>) y bombea el aceite por el Puente Aéreo (<code>+4.60 m</code>) hasta el <strong>Tanque Pequeño Cilindrocónico sobre Báscula</strong> ubicado arriba en la plataforma justo al lado del <strong>Tablero de Mando (<code>T-MZ</code>)</strong>. Una vez pesado el aceite, se inyecta <strong>aire comprimido</strong> a su interior para empujarlo por la <strong>línea hidráulica</strong> hacia la <strong>flauta de aspersión</strong> dentro de la mezcladora.
+        </p>
+      </div>
+
+      <div class="w-full overflow-x-auto">
+        <svg viewBox="0 0 1140 565" class="w-full h-auto bg-slate-50 rounded-lg border border-slate-200">
+          <defs>
+            <marker id="m-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+            </marker>
+            <marker id="m-amb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+            </marker>
+            <marker id="m-sky" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+            </marker>
+            <marker id="m-grn" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+            </marker>
+          </defs>
+
+          <!-- Piso general bodega N.P.T. ±0.00 m (y = 510) y Muro Exterior Frontal (x = 45) -->
+          <line x1="25" y1="510" x2="1115" y2="510" stroke="#1e293b" stroke-width="3" />
+          <line x1="45" y1="40" x2="45" y2="510" stroke="#334155" stroke-width="4" />
+          <text x="32" y="275" text-anchor="middle" fill="#475569" font-size="10" font-weight="bold" transform="rotate(-90 32 275)">FACHADA / EXTERIOR BODEGA (AIRE LIMPIO Y SALIDA EXOSTO)</text>
+
+          <!-- =============================================================== -->
+          <!-- ZONA 1 (IZQUIERDA): 1ER PISO ENTRADA — GENERADOR + EXOSTO + TGA -->
+          <!-- =============================================================== -->
+          <rect x="48" y="260" width="180" height="248" fill="#fefce8" fill-opacity="0.55" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="5,3" />
+          <text x="138" y="278" text-anchor="middle" fill="#854d0e" font-size="9.5" font-weight="bold">1ER PISO JUNTO A ENTRADA</text>
+          <text x="138" y="291" text-anchor="middle" fill="#a16207" font-size="8.2">(Bajo losa 2° Piso Oficinas)</text>
+
+          <!-- Generador Eléctrico en 1er piso -->
+          <rect x="74" y="424" width="112" height="68" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+          <text x="130" y="448" text-anchor="middle" fill="#7f1d1d" font-size="10" font-weight="bold">GENERADOR</text>
+          <text x="130" y="462" text-anchor="middle" fill="#991b1b" font-size="9" font-weight="bold">ELÉCTRICO</text>
+          <text x="130" y="476" text-anchor="middle" fill="#b91c1c" font-size="8">(En 1er piso entrada)</text>
+          <rect x="71" y="492" width="118" height="15" fill="#475569" />
+
+          <!-- Tubo de Exosto saliendo hacia afuera por fachada -->
+          <path d="M 74,440 L 18,440 L 18,408" fill="none" stroke="#475569" stroke-width="5" />
+          <ellipse cx="58" cy="440" rx="9" ry="5.5" fill="#334155" />
+          <text x="86" y="414" fill="#334155" font-size="8.2" font-weight="bold">← Exosto sale afuera</text>
+
+          <!-- Tablero Transferencia + Tablero General TGA (3x200A) -->
+          <rect x="96" y="318" width="70" height="58" rx="3" fill="#dc2626" stroke="#7f1d1d" stroke-width="2" />
+          <text x="131" y="339" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="bold">TGA 3×200A</text>
+          <text x="131" y="353" text-anchor="middle" fill="#fecaca" font-size="8" font-weight="bold">+ TRANSFERENCIA</text>
+          <text x="131" y="366" text-anchor="middle" fill="#ffffff" font-size="7.5">220/127 V (67.2 kVA)</text>
+          <path d="M 131,424 L 131,378" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#m-red)" />
+
+          <!-- =============================================================== -->
+          <!-- ZONA 2 (CENTRO-IZQ): RACK DE SERVICIOS (R-09 / R-13)            -->
+          <!-- Compresor 15 HP con Ducto Exterior + Isotanque y Bomba Aceite   -->
+          <!-- =============================================================== -->
+          <rect x="260" y="140" width="225" height="370" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2" />
+          <text x="372" y="160" text-anchor="middle" fill="#4c1d95" font-size="10" font-weight="bold">RACK SERVICIOS (R-09 / R-13)</text>
+          <text x="372" y="173" text-anchor="middle" fill="#6d28d9" font-size="8.2">Compresor 15 HP + Isotanque Aceite</text>
+
+          <!-- Compresor de Pistón 15 HP único -->
+          <rect x="275" y="205" width="195" height="90" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+          <text x="372" y="225" text-anchor="middle" fill="#0c4a6e" font-size="9.5" font-weight="bold">COMPRESOR DE PISTÓN 15 HP</text>
+          <text x="372" y="238" text-anchor="middle" fill="#0369a1" font-size="8">(Aspira aire exterior sin polvo)</text>
+          <rect x="288" y="248" width="78" height="34" rx="3" fill="#bae6fd" stroke="#0369a1" stroke-width="1.4" />
+          <text x="327" y="269" text-anchor="middle" fill="#0c4a6e" font-size="8" font-weight="bold">Cabezote 15HP</text>
+          <rect x="378" y="248" width="78" height="34" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="1.4" />
+          <text x="417" y="264" text-anchor="middle" fill="#0369a1" font-size="7.8" font-weight="bold">Pulmón / FRL</text>
+          <text x="417" y="275" text-anchor="middle" fill="#0369a1" font-size="7.5">Aire 90 PSI</text>
+
+          <!-- DUCTO DE ADMISIÓN DE AIRE LIMPIO DESDE EL EXTERIOR DE LA BODEGA -->
+          <path d="M 22,190 L 327,190 L 327,248" fill="none" stroke="#0284c7" stroke-width="6" />
+          <path d="M 22,190 L 327,190 L 327,248" fill="none" stroke="#bae6fd" stroke-width="3.2" stroke-dasharray="8,4" />
+          <polygon points="10,180 28,172 28,208 10,200" fill="#0284c7" />
+          <rect x="65" y="164" width="188" height="20" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" />
+          <text x="159" y="178" text-anchor="middle" fill="#0c4a6e" font-size="8.2" font-weight="bold">💨 Ducto Admisión Aire Exterior (Ø 4"–6")</text>
+
+          <!-- ALMACENAMIENTO: ISOTANQUE DE MASA DE ACEITE + BOMBA EN RACK -->
+          <rect x="275" y="318" width="195" height="175" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+          <text x="372" y="337" text-anchor="middle" fill="#78350f" font-size="9.5" font-weight="bold">ALMACENAMIENTO DE ACEITE</text>
+          <text x="372" y="350" text-anchor="middle" fill="#92400e" font-size="8">(Envía masa de aceite hacia la plataforma)</text>
+
+          <!-- Isotanque 1,000 L (Rejilla metálica) -->
+          <rect x="288" y="364" width="96" height="96" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+          <line x1="288" y1="396" x2="384" y2="396" stroke="#d97706" stroke-width="1.2" />
+          <line x1="288" y1="428" x2="384" y2="428" stroke="#d97706" stroke-width="1.2" />
+          <line x1="320" y1="364" x2="320" y2="460" stroke="#d97706" stroke-width="1.2" />
+          <line x1="352" y1="364" x2="352" y2="460" stroke="#d97706" stroke-width="1.2" />
+          <text x="336" y="408" text-anchor="middle" fill="#78350f" font-size="9.5" font-weight="bold">ISOTANQUE</text>
+          <text x="336" y="421" text-anchor="middle" fill="#92400e" font-size="8" font-weight="bold">MASA ACEITE</text>
+
+          <!-- Bomba de trasiego hacia el tanque cónico superior -->
+          <circle cx="428" cy="434" r="20" fill="#f59e0b" stroke="#92400e" stroke-width="1.8" />
+          <text x="428" y="432" text-anchor="middle" fill="#ffffff" font-size="7.8" font-weight="bold">BOMBA</text>
+          <text x="428" y="442" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="bold">ENVÍO</text>
+          <line x1="384" y1="434" x2="408" y2="434" stroke="#d97706" stroke-width="3.5" />
+          <rect x="282" y="472" width="180" height="10" fill="#78350f" />
+
+          <!-- =============================================================== -->
+          <!-- PUENTE AÉREO PORTASERVICIOS (+4.60 m) ENTRE RACK Y TORRE        -->
+          <!-- =============================================================== -->
+          <rect x="485" y="96" width="120" height="8" fill="#cbd5e1" stroke="#475569" stroke-width="1.2" />
+          <text x="545" y="58" text-anchor="middle" fill="#1e293b" font-size="9.2" font-weight="bold">PUENTE AÉREO (+4.60 m)</text>
+          <text x="545" y="120" text-anchor="middle" fill="#15803d" font-size="8.2" font-weight="bold">Paso Libre Montacargas</text>
+
+          <!-- 1) Bandeja Eléctrica Principal desde TGA -> Rack -> Puente -> T-MZ -->
+          <path d="M 131,318 L 131,68 L 650,68 L 650,136" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#m-red)" />
+          <path d="M 372,68 L 372,140" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#m-red)" />
+
+          <!-- 2) Tubería de Llenado de Aceite desde Bomba Isotanque -> Tanque Cónico Pesador junto a T-MZ -->
+          <path d="M 448,434 L 468,434 L 468,78 L 742,78 L 742,134" fill="none" stroke="#d97706" stroke-width="3" marker-end="url(#m-amb)" />
+
+          <!-- 3) Tubería Neumática 90 PSI desde Compresor -> Tanque Cónico (Impulsión) + Compuerta + Big Bag -->
+          <path d="M 456,265 L 478,265 L 478,88 L 762,88 L 762,134" fill="none" stroke="#0284c7" stroke-width="2.6" stroke-dasharray="7,3" marker-end="url(#m-sky)" />
+          <path d="M 762,88 L 938,88 L 938,260" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="6,3" marker-end="url(#m-sky)" />
+
+          <!-- =============================================================== -->
+          <!-- ZONA 3 (DERECHA): TORRE DE PREMEZCLA (+4.44 m)                  -->
+          <!-- Tablero T-MZ + TANQUE CÓNICO PESADOR DE ACEITE + MEZCLADORA      -->
+          <!-- =============================================================== -->
+          <!-- Piso Plataforma +4.44 m (y = 250) y Columnas (x = 610 y x = 1090) -->
+          <rect x="600" y="250" width="500" height="10" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.5" />
+          <rect x="610" y="260" width="14" height="250" fill="#475569" />
+          <rect x="1080" y="260" width="14" height="250" fill="#475569" />
+
+          <!-- A) TABLERO DE MANDO T-MZ (a la izquierda en la plataforma) -->
+          <rect x="616" y="138" width="76" height="108" rx="3" fill="#f8fafc" stroke="#334155" stroke-width="2.2" />
+          <text x="654" y="155" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="bold">TABLERO T-MZ</text>
+          <text x="654" y="167" text-anchor="middle" fill="#dc2626" font-size="7.5" font-weight="bold">(Mando + Sensores)</text>
+          <!-- Indicador digital de la báscula del tanque cónico de aceite -->
+          <rect x="624" y="174" width="60" height="24" rx="2" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
+          <text x="654" y="185" text-anchor="middle" fill="#064e3b" font-size="7.2" font-weight="bold">PESO ACEITE</text>
+          <text x="654" y="195" text-anchor="middle" fill="#047857" font-size="8.5" font-weight="bold">00.0 kg</text>
+          <circle cx="632" cy="210" r="4" fill="#16a34a" />
+          <text x="660" y="213" text-anchor="middle" fill="#166534" font-size="7" font-weight="bold">Comp. Cerrada</text>
+          <circle cx="632" cy="224" r="4" fill="#0284c7" />
+          <text x="660" y="227" text-anchor="middle" fill="#0369a1" font-size="7" font-weight="bold">Inyecc. Aire</text>
+          <circle cx="632" cy="238" r="4" fill="#059669" />
+          <text x="660" y="241" text-anchor="middle" fill="#065f46" font-size="7" font-weight="bold">Turbina ZFM</text>
+
+          <!-- =============================================================== -->
+          <!-- B) SISTEMA DE PESAJE DE ACEITE JUNTO AL TABLERO (TANQUE CÓNICO) -->
+          <!-- Cilíndrico arriba y CÓNICO DESDE LA MITAD HACIA ABAJO            -->
+          <!-- Descarga impulsada por Aire Comprimido -> Línea Hidráulica      -->
+          <!-- =============================================================== -->
+          <rect x="702" y="114" width="104" height="134" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,2" />
+          <text x="754" y="127" text-anchor="middle" fill="#92400e" font-size="8" font-weight="bold">PESAJE ACEITE (PLATAFORMA)</text>
+
+          <!-- Soportes / Celdas de Carga de la Báscula del Tanque Cónico -->
+          <rect x="712" y="182" width="16" height="10" rx="2" fill="#059669" stroke="#064e3b" stroke-width="1.2" />
+          <rect x="778" y="182" width="16" height="10" rx="2" fill="#059669" stroke="#064e3b" stroke-width="1.2" />
+          <line x1="718" y1="192" x2="718" y2="246" stroke="#475569" stroke-width="2.5" />
+          <line x1="788" y1="192" x2="788" y2="246" stroke="#475569" stroke-width="2.5" />
+          <!-- Cable celda de carga al Tablero T-MZ -->
+          <path d="M 712,187 L 692,187" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="2,2" />
+
+          <!-- TANQUE PEQUEÑO: Mitad superior cilíndrica (y=138..178) + Mitad inferior CÓNICA (y=178..224) -->
+          <polygon points="725,138 781,138 781,178 753,224 725,178" fill="#fde68a" stroke="#b45309" stroke-width="2.2" />
+          <line x1="725" y1="178" x2="781" y2="178" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3,2" />
+          <text x="753" y="154" text-anchor="middle" fill="#78350f" font-size="7.8" font-weight="bold">AIRE COMPR. ↓</text>
+          <text x="753" y="170" text-anchor="middle" fill="#92400e" font-size="8" font-weight="bold">TANQUE</text>
+          <text x="753" y="192" text-anchor="middle" fill="#92400e" font-size="7.8" font-weight="bold">CÓNICO</text>
+          <text x="753" y="203" text-anchor="middle" fill="#065f46" font-size="7.2" font-weight="bold">(En Báscula)</text>
+
+          <!-- Válvula inferior en la punta del cono + LÍNEA HIDRÁULICA hacia la Flauta dentro de la Mezcladora -->
+          <circle cx="753" cy="228" r="5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2" />
+          <path d="M 753,233 L 753,242 L 812,242 L 812,192 L 845,192" fill="none" stroke="#b45309" stroke-width="3.5" marker-end="url(#m-amb)" />
+          <text x="754" y="246" text-anchor="middle" fill="#78350f" font-size="7.2" font-weight="bold">Línea Hidráulica →</text>
+
+          <!-- =============================================================== -->
+          <!-- C) MEZCLADORA PRINCIPAL CON FLAUTA DE ASPERSIÓN A SU INTERIOR   -->
+          <!-- =============================================================== -->
+          <rect x="835" y="168" width="150" height="80" rx="5" fill="#bae6fd" stroke="#0369a1" stroke-width="2.2" />
+          <text x="910" y="184" text-anchor="middle" fill="#0c4a6e" font-size="9.5" font-weight="bold">MEZCLADORA PRINCIPAL</text>
+
+          <!-- FLAUTA DE ASPERSIÓN INTERNA + CORTINA DE GOTAS DE ACEITE -->
+          <line x1="845" y1="192" x2="972" y2="192" stroke="#b45309" stroke-width="4" />
+          <g fill="#d97706">
+            <polygon points="862,194 856,214 868,214" />
+            <polygon points="888,194 882,214 894,214" />
+            <polygon points="914,194 908,214 920,214" />
+            <polygon points="940,194 934,214 946,214" />
+            <polygon points="964,194 958,214 970,214" />
+          </g>
+          <text x="910" y="228" text-anchor="middle" fill="#92400e" font-size="8.2" font-weight="bold">Flauta Interna de Aspersión de Aceite</text>
+          <text x="910" y="240" text-anchor="middle" fill="#075985" font-size="7.5">(Impulsado por aire desde el tanque cónico)</text>
+
+          <!-- =============================================================== -->
+          <!-- D) SISTEMA DE ASPIRACIÓN Y FILTRACIÓN DE POLVO (ZFM)            -->
+          <!-- =============================================================== -->
+          <polygon points="812,168 838,168 844,148 818,148" fill="#a7f3d0" stroke="#059669" stroke-width="1.8" />
+          <text x="826" y="142" text-anchor="middle" fill="#065f46" font-size="7.8" font-weight="bold">Boca Carga MP</text>
+          <path d="M 830,148 L 830,118 L 1035,118 L 1035,138" fill="none" stroke="#059669" stroke-width="3.2" marker-end="url(#m-grn)" />
+          <rect x="995" y="138" width="96" height="108" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+          <text x="1043" y="156" text-anchor="middle" fill="#064e3b" font-size="8.8" font-weight="bold">FILTRACIÓN ZFM</text>
+          <text x="1043" y="169" text-anchor="middle" fill="#047857" font-size="7.8" font-weight="bold">Turbina Aspiración</text>
+          <text x="1043" y="181" text-anchor="middle" fill="#047857" font-size="7.8">+ Filtros Polvo</text>
+          <rect x="1005" y="192" width="76" height="42" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="1.2" />
+          <text x="1043" y="210" text-anchor="middle" fill="#065f46" font-size="7.5" font-weight="bold">Filtra Aire al</text>
+          <text x="1043" y="221" text-anchor="middle" fill="#065f46" font-size="7.5" font-weight="bold">Rellenar Mezcl.</text>
+
+          <!-- =============================================================== -->
+          <!-- E) COMPUERTA DE MEZCLADORA CON NUEVO SENSOR DE CIERRE            -->
+          <!-- =============================================================== -->
+          <rect x="862" y="260" width="95" height="22" rx="3" fill="#fef08a" stroke="#ca8a04" stroke-width="2" />
+          <text x="910" y="275" text-anchor="middle" fill="#854d0e" font-size="8.2" font-weight="bold">COMPUERTA MEZCL.</text>
+          <circle cx="855" cy="271" r="6.5" fill="#16a34a" stroke="#052e16" stroke-width="1.5" />
+          <path d="M 848,271 L 654,271 L 654,250" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#m-grn)" />
+          <rect x="678" y="276" width="142" height="18" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1" />
+          <text x="749" y="288" text-anchor="middle" fill="#14532d" font-size="7.8" font-weight="bold">★ Nuevo Sensor Cierre Compuerta</text>
+
+          <!-- Tolva Pulmón inferior -->
+          <polygon points="848,284 972,284 932,380 888,380" fill="#cbd5e1" stroke="#334155" stroke-width="1.8" />
+          <text x="910" y="328" text-anchor="middle" fill="#1e293b" font-size="9" font-weight="bold">TOLVA PULMÓN</text>
+
+          <!-- F) PUNTO DE POTENCIA PARA EL PROVEEDOR DEL SISTEMA BIG BAGS -->
+          <rect x="650" y="370" width="122" height="56" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+          <text x="711" y="388" text-anchor="middle" fill="#7f1d1d" font-size="8.5" font-weight="bold">PUNTO POTENCIA</text>
+          <text x="711" y="401" text-anchor="middle" fill="#991b1b" font-size="8.2" font-weight="bold">PROVEEDOR BIG BAG</text>
+          <text x="711" y="414" text-anchor="middle" fill="#b91c1c" font-size="7.5">220V 3F (3×50A) + Aire 90 PSI</text>
+          <path d="M 654,250 L 654,370" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#m-red)" />
+          <path d="M 772,398 L 838,398" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#m-red)" />
+
+          <rect x="838" y="386" width="152" height="118" rx="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,3" />
+          <text x="914" y="418" text-anchor="middle" fill="#047857" font-size="8.5" font-weight="bold">2 TORNILLOS BAJO TOLVA</text>
+          <text x="914" y="431" text-anchor="middle" fill="#065f46" font-size="7.6">(Adelantan el montaje al frente)</text>
+          <text x="914" y="450" text-anchor="middle" fill="#334155" font-size="9" font-weight="bold">+ ESTACIÓN BIG BAGS</text>
+          <text x="914" y="463" text-anchor="middle" fill="#475569" font-size="7.6">Tablero Neum. 70×50×25 + Caja Vibr.</text>
+          <text x="914" y="475" text-anchor="middle" fill="#475569" font-size="7.6">Mariposa Ø12" + 4 Resortes Goodyear</text>
+        </svg>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- DETALLE AMPLIADO DEL TANQUE CÓNICO PESADOR E INYECCIÓN DE ACEITE    -->
+      <!-- =================================================================== -->
+      <div class="border-2 border-amber-200 bg-amber-50/30 rounded-xl p-4 space-y-3">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+          <div>
+            <span class="px-2.5 py-0.5 rounded bg-amber-200 text-amber-950 text-xs font-bold">
+              ZOOM CONSTRUCTIVO — ESTACIÓN DE PESAJE E IMPULSIÓN DE ACEITE EN PLATAFORMA (+4.44 m)
+            </span>
+            <h3 class="text-sm font-bold text-slate-900 mt-1">
+              Funcionamiento del Tanque Cilindrocónico Pesador con Descarga por Aire Comprimido hacia la Flauta de la Mezcladora
+            </h3>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+          <div class="md:col-span-2">
+            <svg viewBox="0 0 680 270" class="w-full h-auto bg-white rounded-lg border border-amber-200">
+              <!-- Piso plataforma +4.44 m -->
+              <rect x="20" y="242" width="640" height="10" fill="#0284c7" />
+              <text x="650" y="236" text-anchor="end" fill="#0369a1" font-size="9" font-weight="bold">PISO PLATAFORMA (+4.44 m)</text>
+
+              <!-- 1. Tablero de mando a la izquierda -->
+              <rect x="35" y="65" width="95" height="177" rx="3" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+              <text x="82" y="86" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="bold">TABLERO MANDO</text>
+              <rect x="47" y="98" width="71" height="36" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+              <text x="82" y="112" text-anchor="middle" fill="#064e3b" font-size="8" font-weight="bold">INDICADOR PESO</text>
+              <text x="82" y="126" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="bold">18.5 kg</text>
+              <text x="82" y="155" text-anchor="middle" fill="#475569" font-size="8">1° Corta bomba al peso</text>
+              <text x="82" y="170" text-anchor="middle" fill="#0284c7" font-size="8" font-weight="bold">2° Abre aire impulsión</text>
+
+              <!-- 2. Bastidor y Celdas de Carga de la Báscula -->
+              <line x1="195" y1="142" x2="195" y2="242" stroke="#475569" stroke-width="4" />
+              <line x1="315" y1="142" x2="315" y2="242" stroke="#475569" stroke-width="4" />
+              <rect x="183" y="128" width="24" height="14" rx="2" fill="#059669" stroke="#064e3b" stroke-width="1.5" />
+              <rect x="303" y="128" width="24" height="14" rx="2" fill="#059669" stroke="#064e3b" stroke-width="1.5" />
+              <text x="160" y="138" text-anchor="end" fill="#065f46" font-size="8.5" font-weight="bold">Celdas de Carga →</text>
+              <path d="M 183,135 L 130,116" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="3,2" />
+
+              <!-- 3. TANQUE PEQUEÑO CILINDROCÓNICO (Cilíndrico arriba y=65..135 | Cónico abajo y=135..205) -->
+              <polygon points="205,65 305,65 305,135 255,205 205,135" fill="#fef3c7" stroke="#b45309" stroke-width="2.5" />
+              <!-- Tapa superior bridada / hermética para soportar presión de aire -->
+              <rect x="200" y="59" width="110" height="7" rx="2" fill="#78350f" />
+              <!-- Línea divisoria mitad cilíndrica / mitad cónica -->
+              <line x1="205" y1="135" x2="305" y2="135" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4,3" />
+              <text x="255" y="102" text-anchor="middle" fill="#78350f" font-size="9.5" font-weight="bold">MITAD SUPERIOR</text>
+              <text x="255" y="115" text-anchor="middle" fill="#92400e" font-size="8.5">Cilíndrica (Cámara Aire)</text>
+              <text x="255" y="156" text-anchor="middle" fill="#92400e" font-size="9" font-weight="bold">MITAD INFERIOR</text>
+              <text x="255" y="169" text-anchor="middle" fill="#b45309" font-size="8.5" font-weight="bold">En Cono (Descarga Total)</text>
+
+              <!-- Entrada 1: Llegada de Aceite bombeado desde el Isotanque (con acople flexible) -->
+              <path d="M 155,25 L 230,25 L 230,59" fill="none" stroke="#d97706" stroke-width="3.5" marker-end="url(#m-amb)" />
+              <rect x="221" y="34" width="18" height="14" rx="2" fill="#f59e0b" stroke="#78350f" stroke-width="1.2" />
+              <text x="150" y="21" fill="#92400e" font-size="8.5" font-weight="bold">Aceite desde Isotanque (Flexible + Válvula)</text>
+
+              <!-- Entrada 2: Inyección de Aire Comprimido al interior del tanque cónico -->
+              <path d="M 355,25 L 280,25 L 280,59" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="6,3" marker-end="url(#m-sky)" />
+              <rect x="271" y="34" width="18" height="14" rx="2" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.2" />
+              <text x="360" y="21" fill="#0369a1" font-size="8.5" font-weight="bold">Inyección Aire Comprimido (Empuja Aceite ↓)</text>
+
+              <!-- Flechas internas de presión de aire empujando el cono de aceite -->
+              <path d="M 240,75 L 240,122" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#m-sky)" />
+              <path d="M 270,75 L 270,122" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#m-sky)" />
+
+              <!-- Salida inferior del cono -> Válvula descarga + Acople flexible + LÍNEA HIDRÁULICA -->
+              <rect x="245" y="205" width="20" height="14" rx="2" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2" />
+              <path d="M 255,219 L 255,228 L 385,228 L 385,112 L 455,112" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#m-amb)" />
+              <text x="335" y="221" text-anchor="middle" fill="#78350f" font-size="8.5" font-weight="bold">Línea Hidráulica Presurizada →</text>
+
+              <!-- 4. Mezcladora y Flauta de Aspersión Interna -->
+              <rect x="440" y="75" width="215" height="155" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.2" />
+              <text x="547" y="95" text-anchor="middle" fill="#0c4a6e" font-size="10" font-weight="bold">INTERIOR DE LA MEZCLADORA</text>
+
+              <!-- Flauta interna con boquillas de aspersión -->
+              <line x1="455" y1="112" x2="635" y2="112" stroke="#78350f" stroke-width="5" />
+              <g fill="#f59e0b" opacity="0.85">
+                <polygon points="475,115 463,165 487,165" />
+                <polygon points="512,115 500,165 524,165" />
+                <polygon points="549,115 537,165 561,165" />
+                <polygon points="586,115 574,165 598,165" />
+                <polygon points="620,115 608,165 632,165" />
+              </g>
+              <text x="547" y="185" text-anchor="middle" fill="#92400e" font-size="9" font-weight="bold">Flauta de Aspersión (5 Boquillas)</text>
+              <text x="547" y="200" text-anchor="middle" fill="#075985" font-size="8">El aire comprimido garantiza vaciado 100% del cono</text>
+              <text x="547" y="212" text-anchor="middle" fill="#075985" font-size="8">y pulverización uniforme sobre la premezcla</text>
+            </svg>
+          </div>
+
+          <div class="text-xs space-y-2.5 text-slate-700">
+            <div class="p-3 bg-white rounded-lg border border-amber-200">
+              <div class="font-bold text-amber-950">Paso 1 — Bombeo y Pesaje junto al Tablero:</div>
+              <p class="mt-0.5">
+                La bomba en el rack envía aceite desde el <strong>Isotanque</strong> hasta el <strong>tanque cilindrocónico</strong> ubicado al lado del tablero <code>T-MZ</code>. Las celdas de carga pesan la masa exacta requerida y cortan la bomba.
+              </p>
+            </div>
+            <div class="p-3 bg-white rounded-lg border border-sky-200">
+              <div class="font-bold text-sky-950">Paso 2 — Descarga con Aire Comprimido:</div>
+              <p class="mt-0.5">
+                Se cierra la entrada, se abre la salida del cono inferior y se inyecta <strong>aire comprimido al interior del tanque</strong>, empujando todo el aceite por la <strong>línea hidráulica</strong> hacia la <strong>flauta de aspersión</strong> dentro de la mezcladora.
+              </p>
+            </div>
+            <div class="p-3 bg-white rounded-lg border border-emerald-200">
+              <div class="font-bold text-emerald-950">Detalle Crítico de Montaje:</div>
+              <p class="mt-0.5">
+                Las 3 conexiones al tanque cónico (<strong>llegada de aceite</strong>, <strong>entrada de aire comprimido</strong> y <strong>salida hidráulica del cono</strong>) deben llevar <strong>tramo de manguera flexible</strong> para no amarrar la báscula.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 2: ETAPAS VISUALES DEL MONTAJE ELÉCTRICO (10 DÍAS HÁBILES)      -->
+    <!-- ===================================================================== -->
+    <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4 print-page-break avoid-break">
+      <div class="border-b border-slate-200 pb-3">
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800">
+          FRENTE 1 — MONTAJE ELÉCTRICO Y SENSORES (10 DÍAS HÁBILES)
+        </span>
+        <h2 class="text-lg font-bold text-slate-900 mt-1">
+          2. Paso a Paso por Etapas del Montaje Eléctrico (5 Etapas de 2 Días = 10 Días Hábiles)
+        </h2>
+        <p class="text-xs text-slate-600">
+          Inicia una vez la Torre y las Mezcladoras están ancladas en Parcelas de Cota. Reutiliza el tablero <code>T-MZ</code> actual integrando el pesaje del tanque cónico, sensor de compuerta y aspiración <code>ZFM</code>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
+        <!-- Etapa E1 -->
+        <div class="border-2 border-red-200 bg-red-50/40 rounded-xl p-3.5 space-y-2 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-red-700 text-white font-bold">ETAPA E1</span>
+              <span class="font-bold text-red-900">Días 1 y 2</span>
+            </div>
+            <h3 class="font-bold text-slate-900 mt-2 text-sm">Generador 1er Piso, Exosto y Tablero TGA</h3>
+            <ul class="mt-1.5 space-y-1 text-slate-700">
+              <li>• Ubicación del <strong>Generador Eléctrico</strong> en el 1er piso junto a la entrada y salida de <strong>exosto hacia afuera</strong>.</li>
+              <li>• Conexión de transferencia y Tablero General <code>TGA (3×200 A)</code> + salida a subtablero oficinas (<code>T-OFI</code>).</li>
+            </ul>
+          </div>
+          <div class="pt-2 border-t border-red-200 text-red-900 font-semibold">
+            ✔ Entregable: Energía de red y respaldo lista en entrada.
+          </div>
+        </div>
+
+        <!-- Etapa E2 -->
+        <div class="border-2 border-red-200 bg-red-50/40 rounded-xl p-3.5 space-y-2 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-red-700 text-white font-bold">ETAPA E2</span>
+              <span class="font-bold text-red-900">Días 3 y 4</span>
+            </div>
+            <h3 class="font-bold text-slate-900 mt-2 text-sm">Bandeja Aérea (+4.8m) y Puente (+4.6m)</h3>
+            <ul class="mt-1.5 space-y-1 text-slate-700">
+              <li>• Tendido de bandeja portacables aérea desde <code>TGA</code> hasta el Rack de Servicios (<code>R-09 / R-13</code>).</li>
+              <li>• Montaje del <strong>Puente Aéreo (+4.60 m)</strong> y alimentación eléctrica a Compresor <code>15 HP</code>, Bomba del Isotanque y Torre.</li>
+            </ul>
+          </div>
+          <div class="pt-2 border-t border-red-200 text-red-900 font-semibold">
+            ✔ Entregable: Troncal aérea pasada sin cables en piso.
+          </div>
+        </div>
+
+        <!-- Etapa E3 -->
+        <div class="border-2 border-red-200 bg-red-50/40 rounded-xl p-3.5 space-y-2 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-red-700 text-white font-bold">ETAPA E3</span>
+              <span class="font-bold text-red-900">Días 5 y 6</span>
+            </div>
+            <h3 class="font-bold text-slate-900 mt-2 text-sm">Reorganización Tablero T-MZ y Turbina ZFM</h3>
+            <ul class="mt-1.5 space-y-1 text-slate-700">
+              <li>• Reorganización, peinado y marquillado del tablero de mando <code>T-MZ</code> en plataforma (<code>+4.44 m</code>).</li>
+              <li>• Canalización EMT hacia motor Mezcladora Grande (<code>3×#6</code>), rejas y arranque de la <strong>Turbina de Filtración ZFM</strong>.</li>
+            </ul>
+          </div>
+          <div class="pt-2 border-t border-red-200 text-red-900 font-semibold">
+            ✔ Entregable: Motores de plataforma y colector energizados.
+          </div>
+        </div>
+
+        <!-- Etapa E4 -->
+        <div class="border-2 border-red-200 bg-red-50/40 rounded-xl p-3.5 space-y-2 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-red-700 text-white font-bold">ETAPA E4</span>
+              <span class="font-bold text-red-900">Días 7 y 8</span>
+            </div>
+            <h3 class="font-bold text-slate-900 mt-2 text-sm">Sensor Compuerta y Control Tanque Cónico</h3>
+            <ul class="mt-1.5 space-y-1 text-slate-700">
+              <li>• Instalación del <strong>sensor de cierre en la compuerta de la mezcladora</strong> y renovación de sensores en rejas.</li>
+              <li>• Conexión de celdas de carga del <strong>tanque cónico de aceite</strong> al indicador junto a <code>T-MZ</code> (corte de bomba e inyección de aire).</li>
+            </ul>
+          </div>
+          <div class="pt-2 border-t border-red-200 text-red-900 font-semibold">
+            ✔ Entregable: Compuerta supervisada y pesaje de aceite activo.
+          </div>
+        </div>
+
+        <!-- Etapa E5 -->
+        <div class="border-2 border-red-200 bg-red-50/40 rounded-xl p-3.5 space-y-2 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-red-700 text-white font-bold">ETAPA E5</span>
+              <span class="font-bold text-red-900">Días 9 y 10</span>
+            </div>
+            <h3 class="font-bold text-slate-900 mt-2 text-sm">Potencia Big Bag (2 Tornillos + Mesa)</h3>
+            <ul class="mt-1.5 space-y-1 text-slate-700">
+              <li>• Instalación de la <strong>caja de potencia 220V 3F (3×50 A)</strong> para alimentar los <strong>2 tornillos dosificadores bajo la tolva</strong>, la <strong>Caja de Potencia de Vibradores</strong> y el soplador de la estación Big Bag (+ Ensacadora si es Op. 1).</li>
+              <li>• Pruebas de secuencia completa: compuerta cerrada → pesaje aceite → barrido neumático a flauta.</li>
+            </ul>
+          </div>
+          <div class="pt-2 border-t border-red-200 text-red-900 font-semibold">
+            ✔ Entregable: Planta lista para puesta en marcha.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 3: ETAPAS SECUENCIALES NEUMÁTICA (4d) → HIDRÁULICA/ACEITE (4d)  -->
+    <!-- ===================================================================== -->
+    <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4 avoid-break">
+      <div class="border-b border-slate-200 pb-3">
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">
+          FRENTE 2 Y 3 (MISMO EQUIPO TÉCNICO EN SECUENCIA: 4 DÍAS NEUMÁTICA + 4 DÍAS HIDRÁULICA/ACEITE = 8 DÍAS)
+        </span>
+        <h2 class="text-lg font-bold text-slate-900 mt-1">
+          3. Paso a Paso por Etapas: Montaje Neumático (Días 1 a 4) seguido de Montaje Hidráulico / Aceite (Días 5 a 8)
+        </h2>
+        <p class="text-xs text-slate-600">
+          El mismo equipo monta primero la red de aire comprimido (que alimenta también la impulsión del tanque cónico) y enseguida monta el circuito de aceite desde el Isotanque hasta la flauta de aspersión.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+        <!-- Etapa N1: Días 1 y 2 -->
+        <div class="border-2 border-sky-200 bg-sky-50/40 rounded-xl p-3.5 space-y-2 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-sky-700 text-white font-bold">NEUMÁTICA N1</span>
+              <span class="font-bold text-sky-900">Días 1 y 2</span>
+            </div>
+            <h3 class="font-bold text-slate-900 mt-2 text-sm">Compresor 15 HP y Ducto Exterior</h3>
+            <ul class="mt-1.5 space-y-1 text-slate-700">
+              <li>• Ubicación del único <strong>Compresor de Pistón de 15 HP</strong> en el Rack de Servicios (<code>R-09 / R-13</code>).</li>
+              <li>• Construcción del <strong>ducto de admisión de aire desde afuera de la bodega (Ø 4"–6")</strong> para que aspire aire fresco libre de polvo del proceso.</li>
+            </ul>
+          </div>
+          <div class="pt-2 border-t border-sky-200 text-sky-900 font-semibold">
+            ✔ Entregable: Compresor protegido contra polución.
+          </div>
+        </div>
+
+        <!-- Etapa N2: Días 3 y 4 -->
+        <div class="border-2 border-sky-200 bg-sky-50/40 rounded-xl p-3.5 space-y-2 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-sky-700 text-white font-bold">NEUMÁTICA N2</span>
+              <span class="font-bold text-sky-900">Días 3 y 4</span>
+            </div>
+            <h3 class="font-bold text-slate-900 mt-2 text-sm">Línea al Tanque Cónico, Compuerta y Big Bag</h3>
+            <ul class="mt-1.5 space-y-1 text-slate-700">
+              <li>• Tendido de línea neumática por el Puente Aéreo (<code>+4.60 m</code>) con reguladores/filtros <code>FRL</code>.</li>
+              <li>• Conexión de aire a la <strong>tapa del tanque cónico de aceite</strong>, cilindros de compuerta y bajante al <strong>Tablero Neumático CR (70×50×25)</strong> del Big Bag (<code>Mariposa Ø12"</code>, <code>4 Resortes Goodyear</code> y <code>2 Cilindros Ganchos</code>).</li>
+            </ul>
+          </div>
+          <div class="pt-2 border-t border-sky-200 text-sky-900 font-semibold">
+            ✔ Entregable: Aire listo en tanque cónico y actuadores.
+          </div>
+        </div>
+
+        <!-- Etapa H1: Días 5 y 6 -->
+        <div class="border-2 border-amber-200 bg-amber-50/40 rounded-xl p-3.5 space-y-2 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-amber-600 text-white font-bold">HIDRÁULICA H1</span>
+              <span class="font-bold text-amber-900">Días 5 y 6</span>
+            </div>
+            <h3 class="font-bold text-slate-900 mt-2 text-sm">Banco de Isotanques y "Tanque de Fluidos" Inox</h3>
+            <ul class="mt-1.5 space-y-1 text-slate-700">
+              <li>• Conexión del <strong>Banco de Isotanques de aceite + bomba</strong> en el Rack de Servicios (<code>R-07 / R-13</code>), subiendo línea de carga por el puente aéreo.</li>
+              <li>• Montaje del <strong>"Tanque de Fluidos" en acero inoxidable sobre sus 4 patas y 4 celdas de peso</strong> junto a su <strong>tablero eléctrico propio con indicador de peso</strong>, cabezal superior (válvulas de carga, presurizado, despresurizado, niple válvula de emergencia y niple en "Y" con manómetro y presostato).</li>
+            </ul>
+          </div>
+          <div class="pt-2 border-t border-amber-200 text-amber-900 font-semibold">
+            ✔ Entregable: Tanque Inox en celdas y árbol superior listo.
+          </div>
+        </div>
+
+        <!-- Etapa H2: Días 7 y 8 -->
+        <div class="border-2 border-amber-200 bg-amber-50/40 rounded-xl p-3.5 space-y-2 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-amber-600 text-white font-bold">HIDRÁULICA H2</span>
+              <span class="font-bold text-amber-900">Días 7 y 8</span>
+            </div>
+            <h3 class="font-bold text-slate-900 mt-2 text-sm">Válvula de Descarga, Salida en "Y", Retorno y Flauta</h3>
+            <ul class="mt-1.5 space-y-1 text-slate-700">
+              <li>• Conexión de la <strong>válvula inferior de descarga</strong> seguida de la <strong>salida en "Y"</strong>: <strong>Rama 1 hacia la flauta de la mezcladora</strong> y <strong>Rama 2 de retorno</strong> al banco de isotanques.</li>
+              <li>• Ajuste de la <strong>flauta interna de aspersión</strong> en la mezcladora y pruebas de presurizado, descarga y despresurizado desde el tablero de aceite.</li>
+            </ul>
+          </div>
+          <div class="pt-2 border-t border-amber-200 text-amber-900 font-semibold">
+            ✔ Entregable: Entrega a mezcladora y retorno calibrados.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 4: LISTA DE MATERIALES Y ELEMENTOS CLAVE PARA ESTAS MEJORAS     -->
+    <!-- ===================================================================== -->
+    <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-3 avoid-break">
+      <h2 class="text-base font-bold text-slate-900">
+        4. Checklist de Equipos y Componentes a Alistar por Frente de Trabajo
+      </h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 border-y border-slate-200">
+              <th class="py-2 px-3 font-bold">Sistema / Mejora</th>
+              <th class="py-2 px-3 font-bold">Elementos Requeridos en Montaje</th>
+              <th class="py-2 px-3 font-bold">Ubicación y Función</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr>
+              <td class="py-2 px-3 font-semibold text-amber-900">1. Sistema de Aceite ("Tanque de Fluidos" Inox)</td>
+              <td class="py-2 px-3"><strong>Recipiente en acero inoxidable sobre 4 patas y 4 celdas de peso</strong> + <strong>Tablero eléctrico con indicador de peso</strong> + <strong>Válvulas superiores</strong> (carga, presurizado, despresurizado, niple emergencia sobrepresión, niple en "Y" con manómetro y presostato) + <strong>Válvula inferior de descarga con salida en "Y"</strong> (entrega a flauta + retorno) + <strong>Banco de isotanques</strong>.</td>
+              <td class="py-2 px-3"><strong>En plataforma (+4.44 m) sobre base en voladizo:</strong> recibe aceite del banco de isotanques, controla el peso exacto, presuriza con aire y entrega por la "Y" hacia la flauta de la mezcladora o a retorno.</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-semibold text-emerald-900">2. Sensor Cierre Compuerta y Rejas</td>
+              <td class="py-2 px-3"><strong>Sensor inductivo</strong> <code>M18/M30 IP67</code> en compuerta de descarga de mezcladora + finales de carrera renovados en <code>Reja Sur / Norte</code> + piloto luminoso e interlock en <code>T-MZ</code>.</td>
+              <td class="py-2 px-3"><strong>Bajo la mezcladora y en tablero T-MZ:</strong> garantiza que la compuerta esté 100% cerrada antes de cargar materia prima o descargar el aceite.</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-semibold text-sky-900">3. Filtración Polvo Carga (ZFM)</td>
+              <td class="py-2 px-3">Campana captadora sobre boca de carga + <strong>Turbina de aspiración</strong> + <strong>Módulo de filtros</strong> + guardamotor/contactor en <code>T-MZ</code>.</td>
+              <td class="py-2 px-3"><strong>En plataforma (+4.44 m):</strong> aspira el aire con polvo al arrojar la materia prima dentro de la mezcladora para que el polvo no salga a la bodega.</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-semibold text-blue-900">4. Admisión Exterior Compresor 15 HP</td>
+              <td class="py-2 px-3">Ducto <code>Ø 4" a Ø 6"</code> desde el cabezote del compresor de pistón de <code>15 HP</code> hasta el exterior de la bodega con gorro y malla protectora.</td>
+              <td class="py-2 px-3"><strong>En Rack R-09 / R-13 hacia exterior:</strong> evita que el compresor aspire aire con polución del proceso productivo.</td>
+            </tr>
+            <tr>
+              <td class="py-2 px-3 font-semibold text-red-900">5. Generador 1er Piso + Potencia Big Bag</td>
+              <td class="py-2 px-3">Ducto de exosto hacia calle + transferencia junto a <code>TGA</code> + <strong>Caja seccionadora 3×50 A (220V 3F)</strong> donde indique el proveedor del Big Bag.</td>
+              <td class="py-2 px-3"><strong>En 1er piso entrada y pie de torre:</strong> respaldo eléctrico sin humo adentro y potencia lista para el equipo de Big Bags.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

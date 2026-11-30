@@ -1,0 +1,13 @@
+# Temporales y cachés
+__pycache__/
+*.pyc
+_tmp_*.html
+test_*.html
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Perfiles temporales de navegador
+chrome_profile*/
+chrome_pdf_*/

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación Ejecutiva: Traslado Planta San Isidro → Parcelas de Cota — NOVAMIX</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    svg text {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    @media print {
+      body { background: #ffffff !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .lamina { display: block !important; page-break-after: always; break-after: page; box-shadow: none !important; border: 1px solid #cbd5e1 !important; margin-bottom: 16px !important; }
+      .lamina:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-900 p-3 md:p-6 min-h-screen">
+
+  <div class="max-w-6xl mx-auto space-y-5">
+
+    <!-- ===================================================================== -->
+    <!-- BARRA DE CONTROL DE PRESENTACIÓN (OCULTA AL IMPRIMIR PDF)             -->
+    <!-- ===================================================================== -->
+    <div class="no-print bg-slate-800 text-white rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 border border-slate-700">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-500 text-slate-950">
+          MODO PRESENTACIÓN EJECUTIVA
+        </span>
+        <span id="indicador-lamina" class="text-xs font-semibold text-slate-300">
+          Viendo todas las láminas (1 a 5) — Usa los botones para proyectar una por una
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="cambiarModoVista('diapositiva')" id="btn-modo-slide" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer">
+          🖥️ Proyectar Lámina por Lámina
+        </button>
+        <button onclick="cambiarModoVista('todas')" id="btn-modo-all" class="hidden px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-700 hover:bg-slate-600 text-white cursor-pointer">
+          📄 Ver Todas Seguido
+        </button>
+        <div id="controles-nav" class="hidden items-center gap-1.5">
+          <button onclick="irLamina(-1)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-700 hover:bg-slate-600 cursor-pointer">← Anterior</button>
+          <button onclick="irLamina(1)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 cursor-pointer">Siguiente →</button>
+        </div>
+        <button onclick="toggleCorreo()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-700 hover:bg-slate-600 text-slate-200 cursor-pointer">
+          ✉️ Texto Correo
+        </button>
+        <button onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-slate-100 text-slate-900 cursor-pointer">
+          🖨️ Guardar PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- TEXTO CORTO DE CORREO (DESPLEGABLE SOLO SI SE NECESITA COPIAR) -->
+    <div id="caja-correo" class="hidden no-print bg-slate-800 border border-slate-700 rounded-xl p-4 text-xs text-slate-200 space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="font-bold text-emerald-400">Texto breve sugerido para el correo:</span>
+        <button onclick="copiarTextoCorreo()" id="btn-copy" class="px-3 py-1 rounded bg-emerald-500 text-slate-950 font-bold cursor-pointer">Copiar texto</button>
+      </div>
+      <pre id="texto-correo-corto" class="whitespace-pre-wrap font-sans text-xs text-slate-100 bg-slate-900/80 p-3 rounded-lg">Buen día para todos,
+
+Adjunto presentación ejecutiva con los esquemas básicos de distribución, presupuesto preliminar (antes de IVA) y cronograma para el traslado de San Isidro a Parcelas de Cota (30 m × 10 m):
+
+• Opción 1 (Mueble Completo a la derecha — Ensacadora + Big Bags): 61 días hábiles (~12.2 semanas) | Subtotal estimado: $196.5M + IVA.
+• Opción 2 (Mueble Cortado centrado — 100% Big Bags): 54 días hábiles (11 semanas) | Subtotal estimado: $157.0M + IVA (ahorra $39.5M + IVA y 7 días hábiles al no reinstalar la línea de ensacadora).
+• Entrega de Bodega San Isidro: Semana 8 (tras 15 días hábiles de pintura general de oficinas y arreglo menor de piso).
+
+Quedo atento para revisarlo en reunión y definir la opción definitiva.
+
+Cordialmente,</pre>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LÁMINA 1: RESUMEN EJECUTIVO Y COMPARATIVO (OPCIÓN 1 VS OPCIÓN 2)      -->
+    <!-- ===================================================================== -->
+    <section class="lamina bg-white rounded-2xl p-6 shadow-lg space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Lámina 1 de 5 — Resumen para Toma de Decisión</span>
+          <h1 class="text-2xl font-bold text-slate-900">Traslado Planta San Isidro → Parcelas de Cota (30 × 10 m)</h1>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">NOVAMIX S.A.S.</span>
+      </div>
+
+      <!-- Esquema Visual Comparativo -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Tarjeta Opción 1 -->
+        <div class="border-2 border-emerald-500 rounded-xl p-5 bg-emerald-50/40 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded bg-emerald-600 text-white text-xs font-bold">OPCIÓN 1 — MUEBLE COMPLETO (6.30 × 5.30 m)</span>
+            <span class="text-xs font-bold text-emerald-800">Pegado a la Derecha</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center py-2">
+            <div class="bg-white p-3 rounded-lg border border-emerald-200">
+              <div class="text-xs text-slate-500">Líneas Activas</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5">Ensacadora + Big Bag</div>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-emerald-200">
+              <div class="text-xs text-slate-500">Tiempo Total</div>
+              <div class="text-base font-bold text-emerald-800 mt-0.5">61 días háb.</div>
+              <div class="text-[11px] text-slate-500">(~12.2 semanas)</div>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-emerald-200">
+              <div class="text-xs text-slate-500">Subtotal Estimado</div>
+              <div class="text-base font-bold text-emerald-900 mt-0.5">$196.5M</div>
+              <div class="text-[11px] text-slate-500">(Antes de IVA)</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-700">
+            • Conserva ambas líneas: <strong>Sacos 25–40 kg</strong> + <strong>Big Bags</strong>, con <strong>17 secciones de estantería</strong>.<br/>
+            • Incluye <strong>$39.5M + IVA</strong> exclusivos de reinstalar la ensacadora (<code>$25M</code> montaje + <code>$5M</code> bajantes + <code>$9.5M</code> Pesa Pack por 4 días).
+          </p>
+        </div>
+
+        <!-- Tarjeta Opción 2 -->
+        <div class="border-2 border-sky-500 rounded-xl p-5 bg-sky-50/40 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded bg-sky-600 text-white text-xs font-bold">OPCIÓN 2 — MUEBLE CORTADO (4.40 × 5.30 m)</span>
+            <span class="text-xs font-bold text-sky-800">Centrado en Bodega</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center py-2">
+            <div class="bg-white p-3 rounded-lg border border-sky-200">
+              <div class="text-xs text-slate-500">Línea Activa</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5">100% Big Bags</div>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-sky-200">
+              <div class="text-xs text-slate-500">Tiempo Total</div>
+              <div class="text-base font-bold text-sky-800 mt-0.5">54 días háb.</div>
+              <div class="text-[11px] text-emerald-700 font-bold">(-7 días háb.)</div>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-sky-200">
+              <div class="text-xs text-slate-500">Subtotal Estimado</div>
+              <div class="text-base font-bold text-sky-900 mt-0.5">$157.0M</div>
+              <div class="text-[11px] text-emerald-700 font-bold">(Ahorra $39.5M)</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-700">
+            • Se recorta la sección de tolva cónica (<code>-1.90 m</code>), centrando la torre con <strong>17 secciones de estantería simétricas</strong>.<br/>
+            • <strong>Ahorra $39.5M + IVA</strong> y reduce <strong>1.5 semanas de paro de planta</strong> al operar únicamente Big Bags.
+          </p>
+        </div>
+      </div>
+
+      <!-- Explicación Breve Inferior -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700">
+        <strong>Qué debemos definir hoy:</strong> Elegir entre mantener la línea de sacos pequeños junto con Big Bags (<strong>Opción 1: $196.5M | 61 días</strong>) o concentrar la planta 100% en Big Bags (<strong>Opción 2: $157.0M | 54 días</strong>). En ambos casos el equipo nuevo de Big Bags se estima en <strong>~$150M + IVA</strong> (1 mes de fabricación) y la mano de obra eléctrica/neumática en <strong>$7M + IVA</strong>.
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- LÁMINA 2: ESQUEMA PLANTA OPCIÓN 1 (MUEBLE COMPLETO A LA DERECHA)      -->
+    <!-- ===================================================================== -->
+    <section class="lamina bg-white rounded-2xl p-6 shadow-lg space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Lámina 2 de 5 — Esquema de Planta Opción 1</span>
+          <h2 class="text-xl font-bold text-slate-900">Opción 1: Mueble Completo (6.30 × 5.30 m) Pegado a la Derecha</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">Ensacadora + Big Bags | 17 Racks</span>
+      </div>
+
+      <!-- Esquema Grande y Limpio -->
+      <svg viewBox="0 0 1000 320" class="w-full h-auto bg-slate-50 rounded-xl border border-slate-200">
+        <rect x="45" y="20" width="910" height="260" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" />
+
+        <!-- 5.00 m Oficinas -->
+        <rect x="45" y="20" width="152" height="260" fill="#fef3c7" fill-opacity="0.6" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4" />
+        <text x="121" y="135" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">5.00 m OFICINAS</text>
+        <text x="121" y="153" text-anchor="middle" fill="#b45309" font-size="11">(2° Piso = 50 m²)</text>
+        <text x="121" y="170" text-anchor="middle" fill="#b45309" font-size="10">Acceso y Escaleras</text>
+        <rect x="40" y="155" width="9" height="118" fill="#f59e0b" />
+        <text x="30" y="214" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="bold" transform="rotate(-90 30 214)">PORTÓN 5.0 m</text>
+
+        <!-- ZONA ELÉCTRICA COSTADO IZQUIERDO: PRIMEROS 5.00 m DE BODEGA (X = 5.00 a 10.00 m: 3.0m Planta + 2.0m Gabinete/Transf.) -->
+        <rect x="200" y="24" width="90" height="32" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+        <text x="245" y="38" text-anchor="middle" fill="#991b1b" font-size="9.5" font-weight="bold">PLANTA ELÉCT.</text>
+        <text x="245" y="50" text-anchor="middle" fill="#b91c1c" font-size="8.5" font-weight="bold">(3.00 m largo)</text>
+        <rect x="292" y="24" width="58" height="32" fill="#dc2626" stroke="#7f1d1d" stroke-width="2" />
+        <text x="321" y="38" text-anchor="middle" fill="#ffffff" font-size="8.8" font-weight="bold">GABINETE</text>
+        <text x="321" y="49" text-anchor="middle" fill="#fecaca" font-size="8" font-weight="bold">+ TRANSF.</text>
+
+        <!-- 8 Racks Izquierda (desde X = 10.00 m hasta 29.20 m = 19.20 m) -->
+        <rect x="353" y="24" width="420" height="30" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+        <text x="563" y="43" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="bold">R-01 a R-06 (Desde X=10.0m)</text>
+        <rect x="776" y="24" width="74" height="32" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2" />
+        <text x="813" y="39" text-anchor="middle" fill="#4c1d95" font-size="10" font-weight="bold">R-07 SERV.</text>
+        <text x="813" y="50" text-anchor="middle" fill="#5b21b6" font-size="8.8">Comp+Isotanque</text>
+        <rect x="853" y="24" width="68" height="30" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+        <text x="887" y="43" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="bold">R-08</text>
+
+        <!-- 6 Racks Derecha (se pasan 2 secciones a la derecha = 14.40 m) + 3 Fondo = 17 Racks -->
+        <rect x="200" y="246" width="420" height="30" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+        <text x="410" y="265" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="bold">R-09 a R-14 (6 Racks Derecha = 14.40 m)</text>
+        <rect x="922" y="68" width="29" height="205" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+        <text x="936" y="170" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold" transform="rotate(-90 936 170)">R-15 a R-17 (3 Fondo)</text>
+
+        <!-- Mueble Completo a la Derecha -->
+        <rect x="675" y="112" width="160" height="164" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2" />
+        <text x="755" y="155" text-anchor="middle" fill="#0c4a6e" font-size="12.5" font-weight="bold">MUEBLE COMPLETO</text>
+        <text x="755" y="172" text-anchor="middle" fill="#0369a1" font-size="11.5" font-weight="bold">(6.30 × 5.30 m)</text>
+        <text x="755" y="190" text-anchor="middle" fill="#075985" font-size="10">2 Mezcladoras + Tanque Cónico</text>
+
+        <!-- Salida Ensacadora y Big Bag -->
+        <rect x="535" y="124" width="140" height="22" fill="#fef08a" stroke="#ca8a04" stroke-width="1.6" />
+        <text x="605" y="139" text-anchor="middle" fill="#854d0e" font-size="10.5" font-weight="bold">← ENSACADORA SACOS</text>
+        <rect x="585" y="196" width="52" height="50" fill="#bbf7d0" stroke="#059669" stroke-width="2" />
+        <rect x="637" y="213" width="38" height="16" fill="#6ee7b7" stroke="#059669" stroke-width="1.5" />
+        <text x="611" y="225" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">BIG BAG</text>
+
+        <!-- Ruta Montacargas -->
+        <path d="M 215,195 L 480,195 L 535,82 L 878,82 L 878,200 L 842,200" fill="none" stroke="#16a34a" stroke-width="3" stroke-dasharray="7,4" />
+        <text x="410" y="76" text-anchor="middle" fill="#15803d" font-size="11.5" font-weight="bold">Paso Montacargas (Carga Materia Prima por detrás de la Torre)</text>
+
+        <text x="500" y="305" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="bold">LARGO TOTAL: 30.00 m (5.00 m Oficinas + 25.00 m Bodega) × 10.00 m ANCHO</text>
+      </svg>
+
+      <!-- Explicación Breve Inferior -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-700 bg-emerald-50/50 p-4 rounded-xl border border-emerald-200">
+        <div><strong>1. Torre sin cortes:</strong> Se instala el mueble completo (<code>6.30 × 5.30 m</code>) recostado al muro derecho, manteniendo las dos mezcladoras.</div>
+        <div><strong>2. Doble empaque frontal:</strong> Hacia el pasillo central salen en paralelo la línea de <strong>Ensacadora Pesa Pack</strong> y la nueva estación de <strong>Big Bags</strong>.</div>
+        <div><strong>3. Abastecimiento limpio:</strong> El montacargas pasa por el corredor izquierdo y sube la materia prima por la parte trasera del mueble.</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- LÁMINA 3: ESQUEMA PLANTA OPCIÓN 2 (MUEBLE CORTADO CENTRADO)           -->
+    <!-- ===================================================================== -->
+    <section class="lamina bg-white rounded-2xl p-6 shadow-lg space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Lámina 3 de 5 — Esquema de Planta Opción 2</span>
+          <h2 class="text-xl font-bold text-slate-900">Opción 2: Mueble Cortado (4.40 × 5.30 m) Centrado — Exclusivo Big Bags</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-900">100% Big Bags | Ahorra $39.5M y 7 días</span>
+      </div>
+
+      <!-- Esquema Grande y Limpio -->
+      <svg viewBox="0 0 1000 320" class="w-full h-auto bg-slate-50 rounded-xl border border-slate-200">
+        <rect x="45" y="20" width="910" height="260" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" />
+        <line x1="197" y1="150" x2="920" y2="150" stroke="#0284c7" stroke-width="1" stroke-dasharray="6,4" opacity="0.5" />
+
+        <!-- 5.00 m Oficinas -->
+        <rect x="45" y="20" width="152" height="260" fill="#fef3c7" fill-opacity="0.6" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4" />
+        <text x="121" y="135" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">5.00 m OFICINAS</text>
+        <text x="121" y="153" text-anchor="middle" fill="#b45309" font-size="11">(2° Piso = 50 m²)</text>
+        <text x="121" y="170" text-anchor="middle" fill="#b45309" font-size="10">Acceso y Escaleras</text>
+        <rect x="40" y="155" width="9" height="118" fill="#f59e0b" />
+        <text x="30" y="214" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="bold" transform="rotate(-90 30 214)">PORTÓN 5.0 m</text>
+
+        <!-- ZONA ELÉCTRICA COSTADO IZQUIERDO: PRIMEROS 5.00 m DE BODEGA (X = 5.00 a 10.00 m: 3.0m Planta + 2.0m Gabinete/Transf.) -->
+        <rect x="200" y="24" width="90" height="32" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+        <text x="245" y="38" text-anchor="middle" fill="#991b1b" font-size="9.5" font-weight="bold">PLANTA ELÉCT.</text>
+        <text x="245" y="50" text-anchor="middle" fill="#b91c1c" font-size="8.5" font-weight="bold">(3.00 m largo)</text>
+        <rect x="292" y="24" width="58" height="32" fill="#dc2626" stroke="#7f1d1d" stroke-width="2" />
+        <text x="321" y="38" text-anchor="middle" fill="#ffffff" font-size="8.8" font-weight="bold">GABINETE</text>
+        <text x="321" y="49" text-anchor="middle" fill="#fecaca" font-size="8" font-weight="bold">+ TRANSF.</text>
+
+        <!-- 4 Racks Izquierda (desde X = 10.00 a 19.60 m = 9.60 m) + 8 Racks Derecha + R-13 Servicios -->
+        <rect x="353" y="24" width="282" height="30" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+        <text x="494" y="43" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="bold">R-01 a R-04 (4 Racks Izq. = 9.60 m)</text>
+
+        <rect x="200" y="246" width="490" height="30" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+        <text x="445" y="265" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="bold">R-05 a R-12 (8 Racks Derecha = 19.20 m)</text>
+
+        <!-- R-13 Servicios + 4 Fondo -->
+        <rect x="695" y="244" width="84" height="32" fill="#ddd6fe" stroke="#6d28d9" stroke-width="2" />
+        <text x="737" y="259" text-anchor="middle" fill="#4c1d95" font-size="10" font-weight="bold">R-13 SERV.</text>
+        <text x="737" y="270" text-anchor="middle" fill="#5b21b6" font-size="8.8">Comp+Isotanque</text>
+
+        <rect x="922" y="30" width="29" height="240" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+        <text x="936" y="150" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold" transform="rotate(-90 936 150)">R-14 a R-17 (4 Racks al Fondo)</text>
+
+        <!-- Mueble Cortado Centrado -->
+        <rect x="655" y="88" width="160" height="124" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.4" />
+        <text x="742" y="142" text-anchor="middle" fill="#0c4a6e" font-size="12.5" font-weight="bold">MUEBLE CORTADO</text>
+        <text x="742" y="159" text-anchor="middle" fill="#0369a1" font-size="11.5" font-weight="bold">CENTRADO (4.40 × 5.30 m)</text>
+        <text x="742" y="176" text-anchor="middle" fill="#075985" font-size="10">Mezcladora 1,600 kg + Tanque Cónico</text>
+
+        <!-- Estación Big Bag Centrada -->
+        <rect x="562" y="125" width="54" height="50" fill="#bbf7d0" stroke="#059669" stroke-width="2.2" />
+        <rect x="616" y="142" width="39" height="16" fill="#6ee7b7" stroke="#059669" stroke-width="1.5" />
+        <text x="589" y="154" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">BIG BAG</text>
+
+        <!-- Rutas Montacargas -->
+        <path d="M 215,150 L 552,150" fill="none" stroke="#0284c7" stroke-width="2.8" stroke-dasharray="6,4" />
+        <text x="385" y="140" text-anchor="middle" fill="#0369a1" font-size="11.5" font-weight="bold">PASILLO CENTRAL SIMÉTRICO (8.00 m LIBRES)</text>
+
+        <path d="M 380,150 L 580,58 L 868,58 L 868,150 L 820,150" fill="none" stroke="#16a34a" stroke-width="3" stroke-dasharray="7,4" />
+        <text x="735" y="48" text-anchor="middle" fill="#15803d" font-size="11" font-weight="bold">Canal Izquierdo Libre (2.80 m) hacia Patio Trasero (5.31 m)</text>
+
+        <text x="500" y="305" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="bold">DISTRIBUCIÓN: 4 RACKS IZQ. (DESDE X=10 m) + 8 RACKS DER. + 1 SERVICIOS + 4 FONDO = 17 SECCIONES</text>
+      </svg>
+
+      <!-- Explicación Breve Inferior -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-700 bg-sky-50/50 p-4 rounded-xl border border-sky-200">
+        <div><strong>1. Corte lateral sencillo:</strong> Al retirar los <code>1.90 m</code> de la tolva cónica que no se usaría, el mueble queda de <code>4.40 × 5.30 m</code> centrado en el eje de la bodega.</div>
+        <div><strong>2. Bodega más ordenada:</strong> Permite colocar <strong>4 racks a la izquierda (tras la planta y gabinete) y 8 racks a la derecha</strong> con un pasillo central recto de <code>8.00 m</code> directo al Big Bag.</div>
+        <div><strong>3. Menor inversión y tiempo:</strong> Evita gastar <code>$39.5M + IVA</code> en montaje/arranque de la ensacadora y adelanta la entrega final en <strong>7 días hábiles</strong>.</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- LÁMINA 4: BIG BAG (DOBLE TORNILLO), OFICINAS 2° PISO Y CONEXIONES     -->
+    <!-- ===================================================================== -->
+    <section class="lamina bg-white rounded-2xl p-6 shadow-lg space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Lámina 4 de 5 — Alcance Técnico Común a Ambas Opciones</span>
+          <h2 class="text-xl font-bold text-slate-900">Sistema Big Bag, Oficinas de 2° Piso y Conexiones de Planta</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900">Aplica en Opción 1 y Opción 2</span>
+      </div>
+
+      <!-- 3 Esquemas Visuales Simples -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- 4A: Big Bag con 2 tornillos -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 flex flex-col justify-between">
+          <div class="text-xs font-bold text-emerald-900 uppercase">1. Llenadora de Big Bags (~$150M)</div>
+          <svg viewBox="0 0 320 175" class="w-full h-auto bg-white rounded-lg border border-slate-200 my-2.5">
+            <line x1="15" y1="158" x2="305" y2="158" stroke="#334155" stroke-width="2" />
+            <rect x="30" y="34" width="90" height="7" fill="#0284c7" />
+            <rect x="38" y="41" width="7" height="117" fill="#64748b" />
+            <rect x="98" y="41" width="7" height="117" fill="#64748b" />
+            <polygon points="50,41 94,41 80,92 64,92" fill="#cbd5e1" stroke="#334155" stroke-width="1.4" />
+            <text x="72" y="64" text-anchor="middle" fill="#1e293b" font-size="9" font-weight="bold">Tolva 1.6t</text>
+            <!-- 2 Tornillos bajo tolva que adelantan la estación -->
+            <polygon points="68,92 205,64 208,72 70,100" fill="#34d399" stroke="#059669" stroke-width="1.5" />
+            <polygon points="70,99 206,71 208,78 72,106" fill="#6ee7b7" stroke="#059669" stroke-width="1.3" />
+            <text x="142" y="56" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="bold">2 Tornillos Dosificadores</text>
+            <!-- Estación adelantada (2.77 m) -->
+            <rect x="172" y="78" width="68" height="72" fill="none" stroke="#15803d" stroke-width="2" />
+            <rect x="183" y="94" width="46" height="48" rx="4" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+            <text x="206" y="121" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="bold">BIG BAG</text>
+            <ellipse cx="172" cy="152" rx="7" ry="4" fill="#dc2626" />
+            <ellipse cx="240" cy="152" rx="7" ry="4" fill="#dc2626" />
+            <rect x="178" y="148" width="56" height="7" fill="#b45309" />
+          </svg>
+          <p class="text-xs text-slate-700">
+            <strong>Doble tornillo dosificador debajo de la tolva:</strong> Adelanta la estación (<code>2.77 m</code> de alto) hacia el frente del mueble para que el techo/tolva no limite la altura. Incluye mesa vibrante y pesaje.
+          </p>
+        </div>
+
+        <!-- 4B: Oficinas 2° Piso -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 flex flex-col justify-between">
+          <div class="text-xs font-bold text-amber-900 uppercase">2. Oficinas 2° Piso (50 m²)</div>
+          <svg viewBox="0 0 320 175" class="w-full h-auto bg-white rounded-lg border border-slate-200 my-2.5">
+            <rect x="20" y="18" width="280" height="138" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+            <rect x="22" y="20" width="90" height="28" fill="#e2e8f0" stroke="#475569" stroke-width="1.2" />
+            <text x="67" y="38" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold">ESCALERA →</text>
+            <rect x="22" y="110" width="46" height="44" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+            <text x="45" y="136" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="bold">BAÑO P2</text>
+            <rect x="30" y="64" width="44" height="20" fill="#d1fae5" stroke="#059669" stroke-width="1.2" />
+            <text x="52" y="77" text-anchor="middle" fill="#065f46" font-size="9" font-weight="bold">Puesto 5</text>
+            <rect x="96" y="72" width="84" height="44" fill="#d1fae5" stroke="#059669" stroke-width="1.4" />
+            <text x="138" y="97" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="bold">ISLA 4 PUESTOS</text>
+            <line x1="200" y1="18" x2="200" y2="156" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="12,5" />
+            <rect x="222" y="30" width="64" height="36" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.3" />
+            <text x="254" y="52" text-anchor="middle" fill="#0c4a6e" font-size="9.5" font-weight="bold">GERENCIA</text>
+            <circle cx="252" cy="115" r="18" fill="#fef3c7" stroke="#d97706" stroke-width="1.3" />
+            <text x="252" y="118" text-anchor="middle" fill="#92400e" font-size="9" font-weight="bold">Juntas</text>
+          </svg>
+          <p class="text-xs text-slate-700">
+            <strong>Oficina Gerencial (18 m²) + 5 Puestos (32 m²):</strong> División en vidrio templado con ventana hacia la planta. La ejecuta la misma cuadrilla locativa tras entregar San Isidro.
+          </p>
+        </div>
+
+        <!-- 4C: Conexiones Eléctrica, Neumática y Aceite -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 flex flex-col justify-between">
+          <div class="text-xs font-bold text-indigo-900 uppercase">3. Redes y Mejoras en Torre ($7M MO)</div>
+          <svg viewBox="0 0 320 175" class="w-full h-auto bg-white rounded-lg border border-slate-200 my-2.5">
+            <line x1="15" y1="158" x2="305" y2="158" stroke="#334155" stroke-width="2" />
+            <rect x="20" y="64" width="66" height="94" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6" />
+            <text x="53" y="90" text-anchor="middle" fill="#4c1d95" font-size="9" font-weight="bold">RACK SERV.</text>
+            <text x="53" y="105" text-anchor="middle" fill="#0369a1" font-size="8.5">Comp. 15HP</text>
+            <text x="53" y="120" text-anchor="middle" fill="#92400e" font-size="8.5">+ Isotanque</text>
+            <rect x="188" y="46" width="116" height="112" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6" />
+            <polygon points="198,64 222,64 222,76 210,92 198,76" fill="#fef3c7" stroke="#b45309" stroke-width="1.4" />
+            <text x="210" y="103" text-anchor="middle" fill="#78350f" font-size="8.5" font-weight="bold">Cono Aceite</text>
+            <text x="266" y="84" text-anchor="middle" fill="#0c4a6e" font-size="9.5" font-weight="bold">MEZCL.</text>
+            <text x="266" y="97" text-anchor="middle" fill="#92400e" font-size="8.5" font-weight="bold">+ Flauta</text>
+            <text x="266" y="114" text-anchor="middle" fill="#047857" font-size="8.5" font-weight="bold">+ Filtro ZFM</text>
+            <line x1="82" y1="30" x2="205" y2="30" stroke="#dc2626" stroke-width="2.5" />
+            <line x1="82" y1="38" x2="205" y2="38" stroke="#d97706" stroke-width="2.5" />
+            <line x1="82" y1="46" x2="205" y2="46" stroke="#0284c7" stroke-width="2.5" />
+            <text x="142" y="21" text-anchor="middle" fill="#312e81" font-size="9.5" font-weight="bold">PUENTE AÉREO (+4.60 m)</text>
+          </svg>
+          <p class="text-xs text-slate-700">
+            <strong>Reuso del tablero actual con mejoras:</strong> Pesaje de aceite en <strong>tanque cónico junto al tablero</strong> impulsado por aire a la flauta de la mezcladora, sensor de compuerta, aspiración de polvo (<code>ZFM</code>) y generador en 1er piso.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- LÁMINA 5: CRONOGRAMA GANTT EN ALTA LEGIBILIDAD (HTML NATIVO GRANDE)   -->
+    <!-- ===================================================================== -->
+    <section class="lamina bg-white rounded-2xl p-6 shadow-lg space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-slate-200 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-700">Lámina 5 de 5 — Cronograma de Trabajo y Entrega de San Isidro</span>
+          <h2 class="text-xl font-bold text-slate-900">Cronograma Gantt por Semanas (L–V: 5 Días Hábiles / Semana)</h2>
+        </div>
+
+        <!-- Botones para alternar entre Vista Ejecutiva Grande y Detalle 19 Actividades -->
+        <div class="no-print flex flex-wrap gap-2">
+          <button onclick="cambiarVistaGantt('resumen')" id="btn-gantt-resumen" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer">
+            📊 Vista Ejecutiva Grande (8 Fases)
+          </button>
+          <button onclick="cambiarVistaGantt('detalle')" id="btn-gantt-detalle" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+            📋 Ver Detalle Completo (19 Actividades)
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- VISTA A: GANTT EJECUTIVO DE ALTA LEGIBILIDAD (POR DEFECTO)        -->
+      <!-- ================================================================= -->
+      <div id="gantt-resumen" class="overflow-x-auto">
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="bg-slate-900 text-white text-xs uppercase">
+              <th class="py-3 px-4 font-bold w-[34%] rounded-tl-xl">Etapa / Actividad Principal</th>
+              <th class="py-3 px-2 font-bold text-center w-[9%]">Duración</th>
+              <th class="py-3 px-1 font-bold text-center bg-emerald-900/60">S1</th>
+              <th class="py-3 px-1 font-bold text-center bg-emerald-900/60">S2</th>
+              <th class="py-3 px-1 font-bold text-center bg-emerald-900/60">S3</th>
+              <th class="py-3 px-1 font-bold text-center">S4</th>
+              <th class="py-3 px-1 font-bold text-center">S5</th>
+              <th class="py-3 px-1 font-bold text-center">S6</th>
+              <th class="py-3 px-1 font-bold text-center">S7</th>
+              <th class="py-3 px-1 font-bold text-center bg-purple-900/70">S8</th>
+              <th class="py-3 px-1 font-bold text-center">S9</th>
+              <th class="py-3 px-1 font-bold text-center">S10</th>
+              <th class="py-3 px-1 font-bold text-center bg-sky-900/70">S11</th>
+              <th class="py-3 px-1 font-bold text-center bg-emerald-900/80 rounded-tr-xl">S12+</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-sm">
+            <!-- Fase 1 -->
+            <tr class="hover:bg-slate-50">
+              <td class="py-3.5 px-4">
+                <div class="font-bold text-slate-900">1. Cierre Cotización e Ingeniería Big Bag</div>
+                <div class="text-xs text-emerald-700 font-semibold">✔ San Isidro sigue produciendo normal</div>
+              </td>
+              <td class="py-3.5 px-2 text-center font-bold text-slate-700 text-xs">10 días<br/><span class="text-[11px] font-normal text-slate-500">(D1–D10)</span></td>
+              <td colspan="2" class="p-1.5">
+                <div class="bg-sky-500 text-white text-xs font-bold py-2 px-2 rounded-lg text-center shadow-sm">
+                  Ingeniería (2 Sem)
+                </div>
+              </td>
+              <td colspan="10" class="bg-slate-50/50"></td>
+            </tr>
+
+            <!-- Fase 2 -->
+            <tr class="hover:bg-slate-50">
+              <td class="py-3.5 px-4">
+                <div class="font-bold text-slate-900">2. Fabricación Equipo Big Bag (Proveedor)</div>
+                <div class="text-xs text-slate-500">16 semanas (80 días hábiles) en taller del proveedor (sin parar planta)</div>
+              </td>
+              <td class="py-3.5 px-2 text-center font-bold text-slate-700 text-xs">16 Semanas<br/><span class="text-[11px] font-normal text-slate-500">(80 días hábiles)</span></td>
+              <td colspan="2" class="bg-slate-50/50"></td>
+              <td colspan="4" class="p-1.5">
+                <div class="bg-blue-600 text-white text-xs font-bold py-2 px-2 rounded-lg text-center shadow-sm">
+                  Fabricación Sistema Big Bags (16 Semanas / 80 días hábiles previo a obra)
+                </div>
+              </td>
+              <td colspan="6" class="bg-slate-50/50"></td>
+            </tr>
+
+            <!-- Fase 3 -->
+            <tr class="hover:bg-slate-50">
+              <td class="py-3.5 px-4">
+                <div class="font-bold text-slate-900">3. Desmonte San Isidro + Traslado a Cota</div>
+                <div class="text-xs text-amber-800 font-semibold">Máquinas, estanterías, eléctrico, aire y torre</div>
+              </td>
+              <td class="py-3.5 px-2 text-center font-bold text-slate-700 text-xs">15 días<br/><span class="text-[11px] font-normal text-slate-500">(D16–D32)</span></td>
+              <td colspan="3" class="bg-slate-50/50"></td>
+              <td colspan="4" class="p-1.5">
+                <div class="bg-amber-500 text-slate-950 text-xs font-bold py-2 px-2 rounded-lg text-center shadow-sm">
+                  Desmonte Total (15 d) + Traslado Grúa
+                </div>
+              </td>
+              <td colspan="5" class="bg-slate-50/50"></td>
+            </tr>
+
+            <!-- Fase 4 -->
+            <tr class="hover:bg-slate-50">
+              <td class="py-3.5 px-4">
+                <div class="font-bold text-slate-900">4. Mantenimiento Externo de Máquinas</div>
+                <div class="text-xs text-slate-500">Salen de San Isidro directo a taller externo</div>
+              </td>
+              <td class="py-3.5 px-2 text-center font-bold text-slate-700 text-xs">8 días<br/><span class="text-[11px] font-normal text-slate-500">(D18–D25)</span></td>
+              <td colspan="3" class="bg-slate-50/50"></td>
+              <td colspan="2" class="p-1.5">
+                <div class="bg-orange-600 text-white text-xs font-bold py-2 px-2 rounded-lg text-center shadow-sm">
+                  Mtto. (8 d)
+                </div>
+              </td>
+              <td colspan="7" class="bg-slate-50/50"></td>
+            </tr>
+
+            <!-- Fase 5: Entrega San Isidro y Oficinas Cota -->
+            <tr class="bg-purple-50/40 hover:bg-purple-50/70">
+              <td class="py-3.5 px-4">
+                <div class="font-bold text-purple-950">5. Pintura y Entrega San Isidro → Oficinas Cota</div>
+                <div class="text-xs text-purple-800 font-semibold">15 d resane/pintura San Isidro + 13 d Oficinas 2° Piso Cota</div>
+              </td>
+              <td class="py-3.5 px-2 text-center font-bold text-purple-900 text-xs">15d + 13d<br/><span class="text-[11px] font-normal text-purple-700">(D23–D50)</span></td>
+              <td colspan="4" class="bg-slate-50/50"></td>
+              <td colspan="4" class="p-1.5">
+                <div class="bg-purple-700 text-white text-xs font-bold py-2 px-2 rounded-lg text-center shadow-sm">
+                  Pintura + Piso + ENTREGA (S8)
+                </div>
+              </td>
+              <td colspan="2" class="p-1.5">
+                <div class="bg-purple-300 text-purple-950 text-xs font-bold py-2 px-2 rounded-lg text-center border border-purple-400">
+                  Oficinas Cota
+                </div>
+              </td>
+              <td colspan="2" class="bg-slate-50/50"></td>
+            </tr>
+
+            <!-- Fase 6: Montaje Mecánico en Cota -->
+            <tr class="hover:bg-slate-50">
+              <td class="py-3.5 px-4">
+                <div class="font-bold text-slate-900">6. Montaje Mecánico en Cota + Racks + Big Bag</div>
+                <div class="text-xs text-slate-500">Torre y mezcladoras (8–10 d) + Big Bag (5 d) + Ensacadora (Op.1)</div>
+              </td>
+              <td class="py-3.5 px-2 text-center font-bold text-slate-700 text-xs">10 a 13 d<br/><span class="text-[11px] font-normal text-slate-500">(D33–D47)</span></td>
+              <td colspan="6" class="bg-slate-50/50"></td>
+              <td colspan="4" class="p-1.5">
+                <div class="bg-emerald-600 text-white text-xs font-bold py-2 px-2 rounded-lg text-center shadow-sm">
+                  Montaje Torre + 17 Racks + Big Bag (5d)
+                </div>
+              </td>
+              <td colspan="2" class="bg-slate-50/50"></td>
+            </tr>
+
+            <!-- Fase 7: Montaje Eléctrico, Neumático y Aceite -->
+            <tr class="hover:bg-slate-50">
+              <td class="py-3.5 px-4">
+                <div class="font-bold text-slate-900">7. Conexiones Eléctricas (10d) + Aire y Aceite (8d)</div>
+                <div class="text-xs text-slate-500">Tablero actual + sensores + puente aéreo + tanque cónico aceite</div>
+              </td>
+              <td class="py-3.5 px-2 text-center font-bold text-slate-700 text-xs">10 días<br/><span class="text-[11px] font-normal text-slate-500">(En paralelo)</span></td>
+              <td colspan="8" class="bg-slate-50/50"></td>
+              <td colspan="3" class="p-1.5">
+                <div class="bg-teal-600 text-white text-xs font-bold py-2 px-2 rounded-lg text-center shadow-sm">
+                  Eléctrico (10d) + Aire (4d) + Aceite (4d)
+                </div>
+              </td>
+              <td class="bg-slate-50/50"></td>
+            </tr>
+
+            <!-- Fase 8A: Puesta en Marcha OPCIÓN 2 (54 días) -->
+            <tr class="bg-sky-50/70">
+              <td class="py-3.5 px-4">
+                <div class="font-bold text-sky-950">8A. Puesta en Marcha OPCIÓN 2 (Solo Big Bag)</div>
+                <div class="text-xs text-sky-800 font-bold">★ Termina en Día 54 (Semana 11 — Ahorra 7 días hábiles)</div>
+              </td>
+              <td class="py-3.5 px-2 text-center font-bold text-sky-900 text-xs">2 días<br/><span class="text-[11px] font-bold text-sky-700">FIN DÍA 54</span></td>
+              <td colspan="10" class="bg-slate-50/40"></td>
+              <td class="p-1.5">
+                <div class="bg-sky-600 text-white text-xs font-bold py-2 px-1 rounded-lg text-center shadow-sm">
+                  FIN D54
+                </div>
+              </td>
+              <td class="bg-slate-50/40"></td>
+            </tr>
+
+            <!-- Fase 8B: Puesta en Marcha OPCIÓN 1 (61 días) -->
+            <tr class="bg-emerald-50/70">
+              <td class="py-3.5 px-4">
+                <div class="font-bold text-emerald-950">8B. Puesta en Marcha OPCIÓN 1 (Pesa Pack + Big Bag)</div>
+                <div class="text-xs text-emerald-800 font-bold">4 días Pesa Pack ($9.5M) + 2 días Big Bag → Termina Día 61</div>
+              </td>
+              <td class="py-3.5 px-2 text-center font-bold text-emerald-900 text-xs">6 días<br/><span class="text-[11px] font-bold text-emerald-700">FIN DÍA 61</span></td>
+              <td colspan="11" class="bg-slate-50/40"></td>
+              <td class="p-1.5">
+                <div class="bg-emerald-700 text-white text-xs font-bold py-2 px-1 rounded-lg text-center shadow-sm">
+                  FIN D61
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- VISTA B: TABLA DETALLADA DE LAS 19 ACTIVIDADES (DESPLEGABLE)      -->
+      <!-- ================================================================= -->
+      <div id="gantt-detalle" class="hidden overflow-x-auto">
+        <table class="w-full border-collapse text-left text-xs">
+          <thead>
+            <tr class="bg-slate-800 text-white">
+              <th class="py-2.5 px-3 font-bold">#</th>
+              <th class="py-2.5 px-3 font-bold">Actividad Detallada (Secuencia 0 a 18)</th>
+              <th class="py-2.5 px-3 font-bold text-center bg-emerald-900/60">Días Opción 1 (61 d)</th>
+              <th class="py-2.5 px-3 font-bold text-center bg-sky-900/60">Días Opción 2 (54 d)</th>
+              <th class="py-2.5 px-3 font-bold">Observación Clave</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr><td class="py-2 px-3 font-bold">0–1</td><td class="py-2 px-3 font-semibold">Cotización/Ingeniería Big Bag + Fabricación proveedor (16 semanas = 80d)</td><td class="py-2 px-3 text-center font-bold bg-emerald-50">16 Semanas (80d)</td><td class="py-2 px-3 text-center font-bold bg-sky-50">16 Semanas (80d)</td><td class="py-2 px-3">San Isidro sigue produciendo normal durante las 16 semanas de fabricación.</td></tr>
+            <tr><td class="py-2 px-3 font-bold">2</td><td class="py-2 px-3 font-semibold">Desmonte cuarto de herramientas actual en San Isidro</td><td class="py-2 px-3 text-center font-bold bg-emerald-50">D15 (1d)</td><td class="py-2 px-3 text-center font-bold bg-sky-50">D15 (1d)</td><td class="py-2 px-3">Libera el último rack antes de parar planta.</td></tr>
+            <tr><td class="py-2 px-3 font-bold">3</td><td class="py-2 px-3 font-semibold">Desmonte de máquinas (2d) + Mantenimiento externo (8d)</td><td class="py-2 px-3 text-center font-bold bg-emerald-50">D16 a D25 (10d)</td><td class="py-2 px-3 text-center font-bold bg-sky-50">D16 a D25 (10d)</td><td class="py-2 px-3">Salen de San Isidro a taller y se entregan directo en Cota.</td></tr>
+            <tr><td class="py-2 px-3 font-bold">4</td><td class="py-2 px-3 font-semibold">Desmonte línea ensacadora (2d) y traslado a Cota (1d)</td><td class="py-2 px-3 text-center font-bold bg-emerald-50">D16 a D18 (3d)</td><td class="py-2 px-3 text-center text-slate-400 bg-sky-50">Retiro simple</td><td class="py-2 px-3">En Opción 2 no se reinstala en la nueva bodega.</td></tr>
+            <tr><td class="py-2 px-3 font-bold">5</td><td class="py-2 px-3 font-semibold">Desmonte y traslado de las 17 secciones de estantería</td><td class="py-2 px-3 text-center font-bold bg-emerald-50">D18 a D19 (2d)</td><td class="py-2 px-3 text-center font-bold bg-sky-50">D18 a D19 (2d)</td><td class="py-2 px-3">1 día desmonte + 1 día transporte a Cota.</td></tr>
+            <tr><td class="py-2 px-3 font-bold">6–9</td><td class="py-2 px-3 font-semibold">Desmonte neumático, eléctrico, aceite y generador en San Isidro</td><td class="py-2 px-3 text-center font-bold bg-emerald-50">D16 a D24 (9d)</td><td class="py-2 px-3 text-center font-bold bg-sky-50">D16 a D24 (9d)</td><td class="py-2 px-3">Dentro de la ventana de 15 días de desmonte en San Isidro.</td></tr>
+            <tr><td class="py-2 px-3 font-bold">10</td><td class="py-2 px-3 font-semibold">Desmonte Torre Mezclado + traslado en grúa/cama baja</td><td class="py-2 px-3 text-center font-bold bg-emerald-50">D25 a D32 (8d)</td><td class="py-2 px-3 text-center font-bold bg-sky-50">D25 a D33 (9d)</td><td class="py-2 px-3">En Opción 2 incluye +2 días de corte lateral a 4.40 m.</td></tr>
+            <tr class="bg-purple-50"><td class="py-2 px-3 font-bold text-purple-900">16–17</td><td class="py-2 px-3 font-bold text-purple-900">Trasteo oficinas (2d) + Pintura total oficinas, piso y ENTREGA SAN ISIDRO (15d)</td><td class="py-2 px-3 text-center font-bold text-purple-900">D21 a D37 (Sem 8)</td><td class="py-2 px-3 text-center font-bold text-purple-900">D21 a D37 (Sem 8)</td><td class="py-2 px-3 font-semibold text-purple-900">San Isidro se entrega pintado y resanado en la Semana 8.</td></tr>
+            <tr><td class="py-2 px-3 font-bold">11</td><td class="py-2 px-3 font-semibold">Montaje mecánico en Cota (Torre + Máquinas + 17 Racks + Ensacadora Op.1)</td><td class="py-2 px-3 text-center font-bold bg-emerald-50">D33 a D45 (13d)</td><td class="py-2 px-3 text-center font-bold bg-sky-50">D34 a D41 (8d)</td><td class="py-2 px-3">Opción 1 incluye 2d bajantes ($5M) + 1d ensacadora ($25M).</td></tr>
+            <tr><td class="py-2 px-3 font-bold">12</td><td class="py-2 px-3 font-semibold">Instalación mecánica en sitio del nuevo Sistema Big Bag</td><td class="py-2 px-3 text-center font-bold bg-emerald-50">D43 a D47 (5d)</td><td class="py-2 px-3 text-center font-bold bg-sky-50">D42 a D46 (5d)</td><td class="py-2 px-3">2 tornillos bajo tolva + estación adelantada de 2.77 m.</td></tr>
+            <tr><td class="py-2 px-3 font-bold">13–14</td><td class="py-2 px-3 font-semibold">Montaje Eléctrico (10d) + Neumático (4d) y Aceite (4d) en Cota</td><td class="py-2 px-3 text-center font-bold bg-emerald-50">D46 a D55 (10d)</td><td class="py-2 px-3 text-center font-bold bg-sky-50">D43 a D52 (10d)</td><td class="py-2 px-3">Mano de obra técnicos electricidad/neumática: $7.0M + IVA.</td></tr>
+            <tr class="bg-purple-50/60"><td class="py-2 px-3 font-bold text-purple-900">18</td><td class="py-2 px-3 font-semibold text-purple-900">Adecuación (8d), redes (3d) y muebles (2d) Oficinas 2° Piso Cota</td><td class="py-2 px-3 text-center font-bold text-purple-900">D38 a D50 (13d)</td><td class="py-2 px-3 text-center font-bold text-purple-900">D38 a D50 (13d)</td><td class="py-2 px-3">Mismo equipo locativo tras entregar San Isidro en Día 37.</td></tr>
+            <tr class="font-bold"><td class="py-2.5 px-3">15</td><td class="py-2.5 px-3">Pruebas y Puesta en Marcha Final</td><td class="py-2.5 px-3 text-center bg-emerald-200 text-emerald-950">D56 a D61 (6d)<br/>FIN DÍA 61</td><td class="py-2.5 px-3 text-center bg-sky-200 text-sky-950">D53 a D54 (2d)<br/>FIN DÍA 54</td><td class="py-2.5 px-3">Op. 1: 4d Pesa Pack ($9.5M) + 2d Big Bag | Op. 2: Solo 2d Big Bag.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Explicación Breve Inferior -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200">
+        <div><strong>1. Fabricación Big Bags (16 semanas sin parar planta):</strong> San Isidro sigue produciendo mientras avanza la fabricación de 16 semanas (80 días hábiles) del equipo de Big Bags.</div>
+        <div><strong>2. Entrega de San Isidro en Semana 8:</strong> La cuadrilla de oficinas pinta el 100% de las paredes de oficinas, resana grietas menores del piso y entrega la bodega actual en el <strong>Día 37</strong>.</div>
+        <div><strong>3. Arranque en Parcelas de Cota:</strong> Con <strong>Opción 2</strong> arrancamos en <strong>54 días hábiles (Semana 11)</strong>; con <strong>Opción 1</strong> en <strong>61 días hábiles (Semana 12.2)</strong>.</div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    let modoActual = 'todas';
+    let indiceLamina = 0;
+
+    function actualizarVistaLaminas() {
+      const laminas = document.querySelectorAll('.lamina');
+      const indicador = document.getElementById('indicador-lamina');
+      if (modoActual === 'todas') {
+        laminas.forEach(l => l.classList.remove('hidden'));
+        indicador.textContent = 'Viendo todas las láminas (1 a 5) — Lista para desplazarse o guardar en PDF';
+      } else {
+        laminas.forEach((l, idx) => {
+          if (idx === indiceLamina) l.classList.remove('hidden');
+          else l.classList.add('hidden');
+        });
+        indicador.textContent = 'Proyectando Lámina ' + (indiceLamina + 1) + ' de ' + laminas.length + ' (Usa las flechas ← → del teclado)';
+      }
+    }
+
+    function cambiarModoVista(modo) {
+      modoActual = modo;
+      const btnSlide = document.getElementById('btn-modo-slide');
+      const btnAll = document.getElementById('btn-modo-all');
+      const nav = document.getElementById('controles-nav');
+      if (modo === 'diapositiva') {
+        btnSlide.classList.add('hidden');
+        btnAll.classList.remove('hidden');
+        nav.classList.remove('hidden');
+        nav.classList.add('flex');
+      } else {
+        btnSlide.classList.remove('hidden');
+        btnAll.classList.add('hidden');
+        nav.classList.add('hidden');
+        nav.classList.remove('flex');
+      }
+      actualizarVistaLaminas();
+    }
+
+    function irLamina(delta) {
+      const total = document.querySelectorAll('.lamina').length;
+      indiceLamina = (indiceLamina + delta + total) % total;
+      actualizarVistaLaminas();
+    }
+
+    function cambiarVistaGantt(vista) {
+      const r = document.getElementById('gantt-resumen');
+      const d = document.getElementById('gantt-detalle');
+      const br = document.getElementById('btn-gantt-resumen');
+      const bd = document.getElementById('btn-gantt-detalle');
+      if (vista === 'resumen') {
+        r.classList.remove('hidden');
+        d.classList.add('hidden');
+        br.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer';
+        bd.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer';
+      } else {
+        d.classList.remove('hidden');
+        r.classList.add('hidden');
+        bd.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer';
+        br.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (modoActual !== 'diapositiva') return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') irLamina(1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') irLamina(-1);
+    });
+
+    function toggleCorreo() {
+      document.getElementById('caja-correo').classList.toggle('hidden');
+    }
+
+    function copiarTextoCorreo() {
+      const txt = document.getElementById('texto-correo-corto').innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        const b = document.getElementById('btn-copy');
+        b.textContent = '✔ Copiado';
+        setTimeout(() => { b.textContent = 'Copiar texto'; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

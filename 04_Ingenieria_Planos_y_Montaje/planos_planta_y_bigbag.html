@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comparador Limpio: Opción 1 (Guardada) vs Opción 2 (Mueble Cortado Centrado — Solo Big Bags)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    svg text { font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 p-4 md:p-6">
+
+  <div class="max-w-6xl mx-auto space-y-5">
+    <!-- Barra Superior de Selector entre Opción 1 (Guardada) y Opción 2 (Nueva) -->
+    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-wide text-slate-500">Modelos Separados y Respaldados</div>
+        <h1 class="text-lg md:text-xl font-bold text-slate-900">Evaluación de Ubicación en Bodega (30.00 m × 10.00 m)</h1>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="btn-op2" onclick="mostrarOpcion(2)" class="px-4 py-2 rounded-lg text-xs font-bold border-2 border-sky-600 bg-sky-600 text-white shadow-sm transition">
+          OPCIÓN 2 (NUEVA): Mueble Cortado Centrado — Solo Big Bags
+        </button>
+        <button id="btn-op1" onclick="mostrarOpcion(1)" class="px-4 py-2 rounded-lg text-xs font-bold border-2 border-emerald-600 bg-white text-emerald-700 hover:bg-emerald-50 transition">
+          OPCIÓN 1 (GUARDADA INTACTA): Mueble Completo a la Derecha
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENEDOR OPCIÓN 2 (ACTIVO POR DEFECTO)                              -->
+    <!-- ===================================================================== -->
+    <div id="vista-op2" class="space-y-6">
+      <div class="bg-white border-2 border-sky-300 rounded-xl p-4 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">OPCIÓN 2 DE UBICACIÓN — FÁBRICA EXCLUSIVA PARA BIG BAGS</span>
+            <h2 class="text-lg font-bold text-slate-900 mt-1">Mueble Cortado a lo Ancho (4.40 × 5.30 m) Centrado + Verificación de Racks a Ambos Costados</h2>
+          </div>
+          <div class="text-xs text-slate-700 bg-sky-50 px-3 py-2 rounded-lg border border-sky-200">
+            <div>• <strong>Corte del Mueble:</strong> De 6.30 m → <strong>4.40 m ancho × 5.30 m fondo</strong> (se quitan 1.90 m de Tolva Cónica).</div>
+            <div>• <strong>Racks ambos costados:</strong> <strong>6 Izq. + 6 Der.</strong> (pasillo 8.00 m) + <strong>1 Cuarto/Aceite</strong> + <strong>4 Fondo</strong> = <strong>17 secciones</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIBUJO 1 OPCIÓN 2: PLANTA GENERAL -->
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <h3 class="text-base font-bold text-slate-800 mb-1">1. Planta General — Opción 2 (Mueble Cortado Centrado en Eje Y = 5.00 m)</h3>
+        <p class="text-xs text-slate-600 mb-3">
+          • <strong>Antes del Mueble (X = 5.10 a 19.50 m):</strong> Caben <strong>6 secciones a la Izquierda (R-01..R-06) y 6 secciones simétricas a la Derecha (R-07..R-12)</strong> con <strong>8.00 m libres</strong>.<br/>
+          • <strong>Al lado del Mueble Centrado (quedan 2.80 m a cada pared):</strong> Si hubiera racks de estibas en ambos muros junto al mueble, solo quedarían <strong>1.80 m (&lt; 3.50 m: no gira el montacargas para estibar)</strong>. Por eso a la derecha va <strong>R-13 (Cuarto Herramientas + Aceite + Compresor, acceso manual)</strong> y a la izquierda queda el <strong>canal limpio de 2.80 m</strong> para paso recto hacia el patio trasero (<strong>5.31 m libres a piso × 10.00 m</strong>).
+        </p>
+
+        <div class="w-full overflow-x-auto">
+          <svg viewBox="0 0 1280 555" class="w-full h-auto bg-slate-50 rounded-lg border border-slate-200">
+            <defs>
+              <marker id="op2-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+              </marker>
+              <marker id="op2-amber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+              </marker>
+              <marker id="op2-dark" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+              </marker>
+              <marker id="op2-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+              </marker>
+              <marker id="op2-sub" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8 4 L 0 6.8 z" fill="#475569" />
+              </marker>
+            </defs>
+
+            <rect x="60" y="60" width="1140" height="380" fill="#ffffff" stroke="#1e293b" stroke-width="3" />
+            <line x1="250" y1="250" x2="1155" y2="250" stroke="#0284c7" stroke-width="0.9" stroke-dasharray="8,5" opacity="0.55" />
+
+            <!-- Oficinas 5.00 m -->
+            <rect x="60" y="60" width="190" height="380" fill="#fef3c7" fill-opacity="0.45" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4" />
+            <text x="155" y="192" text-anchor="middle" fill="#92400e" font-size="11" font-weight="bold">PRIMEROS 5.00 m</text>
+            <text x="155" y="207" text-anchor="middle" fill="#92400e" font-size="10" font-weight="bold">2° PISO OFICINAS</text>
+            <text x="155" y="222" text-anchor="middle" fill="#b45309" font-size="9.5">(Sin estantería)</text>
+
+            <rect x="55" y="212" width="10" height="32" fill="#22c55e" />
+            <text x="45" y="228" text-anchor="middle" fill="#15803d" font-size="8.5" font-weight="bold" transform="rotate(-90 45 228)">PEATONAL</text>
+            <rect x="63" y="92" width="30" height="120" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
+            <text x="78" y="152" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="bold" transform="rotate(-90 78 152)">ESC. TRAMO 1</text>
+            <rect x="63" y="63" width="185" height="29" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
+            <rect x="100" y="63" width="80" height="33" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2" />
+            <text x="140" y="83" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="bold">BAÑO P1 / P2</text>
+            <rect x="218" y="92" width="30" height="145" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
+            <text x="233" y="164" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="bold" transform="rotate(-90 233 164)">ESC. TRAMO 2</text>
+            <circle cx="250" cy="250" r="7" fill="#ef4444" />
+            <text x="250" y="267" text-anchor="middle" fill="#dc2626" font-size="8.5" font-weight="bold">COL. CENTRAL</text>
+            <rect x="55" y="255" width="10" height="180" fill="#f59e0b" />
+            <text x="45" y="345" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="bold" transform="rotate(-90 45 345)">PORTÓN VEHICULAR (5.00 m)</text>
+
+            <!-- 6 Racks Izquierda -->
+            <g>
+              <rect x="253.8" y="64" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="299.4" y="87" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-01</text>
+              <rect x="345.0" y="64" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="390.6" y="87" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-02</text>
+              <rect x="436.2" y="64" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="481.8" y="87" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-03</text>
+              <rect x="527.4" y="64" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="573.0" y="87" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-04</text>
+              <rect x="618.6" y="64" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="664.2" y="87" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-05</text>
+              <rect x="709.8" y="64" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="755.4" y="87" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-06</text>
+              <text x="527" y="117" text-anchor="middle" fill="#c2410c" font-size="10" font-weight="bold">6 SECCIONES IZQUIERDA (R-01 A R-06 = 14.40 m)</text>
+            </g>
+
+            <!-- 6 Racks Derecha + R-13 Cuarto/Aceite -->
+            <g>
+              <rect x="253.8" y="398" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="299.4" y="421" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-07</text>
+              <rect x="345.0" y="398" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="390.6" y="421" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-08</text>
+              <rect x="436.2" y="398" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="481.8" y="421" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-09</text>
+              <rect x="527.4" y="398" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="573.0" y="421" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-10</text>
+              <rect x="618.6" y="398" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="664.2" y="421" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-11</text>
+              <rect x="709.8" y="398" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="755.4" y="421" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-12</text>
+              <text x="527" y="388" text-anchor="middle" fill="#c2410c" font-size="10" font-weight="bold">6 SECCIONES DERECHA SIMÉTRICAS (R-07 A R-12 = 14.40 m)</text>
+
+              <rect x="860.0" y="398" width="91.2" height="38" fill="#e9d5ff" stroke="#7e22ce" stroke-width="2.5" />
+              <text x="905.6" y="412" text-anchor="middle" fill="#581c87" font-size="8.2" font-weight="bold">R-13: CUARTO HERR.</text>
+              <text x="905.6" y="423" text-anchor="middle" fill="#854d0e" font-size="7.8" font-weight="bold">+ ACEITE + COMPR.</text>
+              <text x="905.6" y="432" text-anchor="middle" fill="#581c87" font-size="7.2">(Acceso manual 1.80m)</text>
+            </g>
+
+            <!-- Verificación lateral -->
+            <rect x="828" y="64" width="132" height="38" fill="rgba(254, 226, 226, 0.35)" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="4,3" />
+            <text x="894" y="79" text-anchor="middle" fill="#b91c1c" font-size="7.8" font-weight="bold">SIN RACK AQUÍ (Si se pone,</text>
+            <text x="894" y="90" text-anchor="middle" fill="#b91c1c" font-size="7.6">quedan 1.80 m &lt; 3.50 m giro)</text>
+
+            <line x1="842" y1="62" x2="842" y2="166.4" stroke="#16a34a" stroke-width="1.4" marker-start="url(#op2-green)" marker-end="url(#op2-green)" />
+            <rect x="786" y="122" width="108" height="19" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="0.9" />
+            <text x="840" y="135" text-anchor="middle" fill="#166534" font-size="8.5" font-weight="bold">Paso recto: 2.80 m</text>
+
+            <line x1="905.6" y1="333.6" x2="905.6" y2="398" stroke="#dc2626" stroke-width="1.1" marker-start="url(#op2-red)" marker-end="url(#op2-red)" />
+            <text x="905.6" y="369" text-anchor="middle" fill="#991b1b" font-size="8" font-weight="bold">1.80 m (peatonal/taller)</text>
+
+            <!-- 4 Secciones al Fondo -->
+            <g>
+              <rect x="1158" y="67.6" width="38" height="91.2" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="1177" y="113.2" text-anchor="middle" fill="#9a3412" font-size="9.5" font-weight="bold" transform="rotate(-90 1177 113.2)">R-14 (2.40m)</text>
+              <rect x="1158" y="158.8" width="38" height="91.2" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="1177" y="204.4" text-anchor="middle" fill="#9a3412" font-size="9.5" font-weight="bold" transform="rotate(-90 1177 204.4)">R-15 (2.40m)</text>
+              <rect x="1158" y="250.0" width="38" height="91.2" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="1177" y="295.6" text-anchor="middle" fill="#9a3412" font-size="9.5" font-weight="bold" transform="rotate(-90 1177 295.6)">R-16 (2.40m)</text>
+              <rect x="1158" y="341.2" width="38" height="91.2" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="1177" y="386.8" text-anchor="middle" fill="#9a3412" font-size="9.5" font-weight="bold" transform="rotate(-90 1177 386.8)">R-17 (2.40m)</text>
+              <text x="1147" y="250" text-anchor="middle" fill="#c2410c" font-size="9" font-weight="bold" transform="rotate(-90 1147 250)">4 SECCIONES AL FONDO (9.60 m)</text>
+            </g>
+
+            <!-- Mueble Cortado Centrado (4.40 m x 5.30 m) -->
+            <g>
+              <rect x="823.8" y="166.4" width="201.4" height="167.2" fill="rgba(224, 242, 254, 0.80)" stroke="#0284c7" stroke-width="2.3" stroke-dasharray="6,3" />
+              <line x1="823.8" y1="166.4" x2="1025.2" y2="166.4" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="4,2" />
+              <text x="924.5" y="160" text-anchor="middle" fill="#be123c" font-size="7.6" font-weight="bold">✂ BORDE CORTADO (Se eliminaron 1.90 m de Tolva Cónica)</text>
+
+              <rect x="861.4" y="171.5" width="7.6" height="7.6" fill="#dc2626" opacity="0.88" />
+              <rect x="952.6" y="171.5" width="7.6" height="7.6" fill="#dc2626" opacity="0.88" />
+              <rect x="861.4" y="320.5" width="7.6" height="7.6" fill="#dc2626" opacity="0.88" />
+              <rect x="952.6" y="320.5" width="7.6" height="7.6" fill="#dc2626" opacity="0.88" />
+
+              <rect x="875.1" y="189.2" width="47.5" height="110.2" fill="#bae6fd" stroke="#0369a1" stroke-width="2" />
+              <rect x="875.1" y="282.3" width="47.5" height="17.1" fill="#93c5fd" stroke="#0369a1" stroke-width="1.2" />
+              <text x="898.8" y="293.5" text-anchor="middle" fill="#1e3a8a" font-size="6.8" font-weight="bold">MOTOR</text>
+              <text x="895" y="236" text-anchor="middle" fill="#0c4a6e" font-size="8.2" font-weight="bold" transform="rotate(-90 895 236)">MEZCL. GRANDE</text>
+              <text x="907" y="236" text-anchor="middle" fill="#0c4a6e" font-size="7.5" transform="rotate(-90 907 236)">2.90 × 1.25 m</text>
+
+              <rect x="788" y="229" width="87.1" height="14" fill="#34d399" stroke="#059669" stroke-width="1.6" />
+              <rect x="745" y="209.5" width="53.2" height="53.2" fill="#d1fae5" stroke="#059669" stroke-width="2.4" />
+              <text x="771.6" y="233" text-anchor="middle" fill="#065f46" font-size="9" font-weight="bold">BIG BAG</text>
+              <text x="771.6" y="245" text-anchor="middle" fill="#065f46" font-size="7.8">+ TORNILLO</text>
+              <text x="771.6" y="275" text-anchor="middle" fill="#047857" font-size="8" font-weight="bold">(Única línea activa)</text>
+
+              <rect x="925.5" y="189.2" width="96.5" height="110.2" fill="rgba(34, 197, 94, 0.16)" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,3" />
+              <text x="973.8" y="238" text-anchor="middle" fill="#166534" font-size="8.5" font-weight="bold">RECEPCIÓN MP</text>
+              <text x="973.8" y="250" text-anchor="middle" fill="#15803d" font-size="8" font-weight="bold">(2.70 m libres)</text>
+
+              <line x1="935" y1="166.4" x2="935" y2="189.2" stroke="#475569" stroke-width="0.9" marker-start="url(#op2-sub)" marker-end="url(#op2-sub)" />
+              <text x="952" y="180" text-anchor="middle" fill="#334155" font-size="7.2" font-weight="600">0.60m</text>
+              <line x1="935" y1="299.4" x2="935" y2="333.6" stroke="#475569" stroke-width="0.9" marker-start="url(#op2-sub)" marker-end="url(#op2-sub)" />
+              <text x="952" y="319" text-anchor="middle" fill="#334155" font-size="7.2" font-weight="600">0.90m</text>
+            </g>
+
+            <circle cx="1078" cy="245" r="66.5" fill="rgba(22, 163, 74, 0.11)" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5,4" />
+            <text x="1078" y="233" text-anchor="middle" fill="#15803d" font-size="9" font-weight="bold">GIRO TRASERO Ø 3.50m</text>
+            <text x="1078" y="245" text-anchor="middle" fill="#15803d" font-size="8.2">(3.60m tras plataforma /</text>
+            <text x="1078" y="257" text-anchor="middle" fill="#166534" font-size="8.2" font-weight="bold">5.31m a piso tras cols.)</text>
+
+            <circle cx="527" cy="250" r="85" fill="rgba(37, 99, 235, 0.07)" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,4" />
+            <text x="527" y="243" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="bold">PASILLO CENTRAL SIMÉTRICO</text>
+            <text x="527" y="258" text-anchor="middle" fill="#1d4ed8" font-size="9.5" font-weight="bold">(8.00 m libres entre racks Izq. y Der.)</text>
+
+            <path d="M 90 250 L 738 236" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#op2-sub)" />
+            <text x="645" y="225" text-anchor="middle" fill="#0369a1" font-size="8.5" font-weight="bold">Retiro frontal Big Bag →</text>
+
+            <path d="M 380 250 L 650 116 L 1078 116 L 1078 245 L 1026 245" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-dasharray="8,5" marker-end="url(#op2-green)" />
+
+            <line x1="60" y1="472" x2="250" y2="472" stroke="#d97706" stroke-width="2" marker-start="url(#op2-amber)" marker-end="url(#op2-amber)" />
+            <text x="155" y="490" text-anchor="middle" fill="#b45309" font-size="11" font-weight="bold">5.00 m (OFICINAS 2° PISO)</text>
+
+            <line x1="250" y1="472" x2="1200" y2="472" stroke="#16a34a" stroke-width="2" marker-start="url(#op2-green)" marker-end="url(#op2-green)" />
+            <text x="725" y="490" text-anchor="middle" fill="#15803d" font-size="11.5" font-weight="bold">25.00 m LIBRES DE BODEGAJE (6 IZQ. + 6 DER. + 1 CUARTO/ACEITE + 4 FONDO = 17 SECCIONES)</text>
+
+            <line x1="60" y1="514" x2="1200" y2="514" stroke="#334155" stroke-width="1.5" marker-start="url(#op2-dark)" marker-end="url(#op2-dark)" />
+            <text x="630" y="533" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="bold">LARGO TOTAL: 30.00 m × 10.00 m (OPCIÓN 2: MUEBLE CORTADO CENTRADO — SOLO BIG BAGS)</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- DIBUJO 2 OPCIÓN 2: ZOOM AL CORTE DEL MUEBLE -->
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <h3 class="text-base font-bold text-slate-800 mb-1">2. Detalle del Corte del Mueble a lo Ancho (De 6.30 m → 4.40 m × 5.30 m) y Dictamen de Racks</h3>
+        <div class="w-full overflow-x-auto">
+          <svg viewBox="0 0 1180 560" class="w-full h-auto bg-slate-50 rounded-lg border border-slate-200">
+            <defs>
+              <marker id="op2-dslate" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8 4 L 0 6.8 z" fill="#475569" />
+              </marker>
+              <marker id="op2-dsky" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8 4 L 0 6.8 z" fill="#0369a1" />
+              </marker>
+              <marker id="op2-drose" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8 4 L 0 6.8 z" fill="#e11d48" />
+              </marker>
+            </defs>
+
+            <rect x="160" y="70" width="360.4" height="129.2" fill="#fff1f2" fill-opacity="0.65" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="5,4" />
+            <rect x="266.1" y="110.8" width="146.9" height="68.0" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.3" stroke-dasharray="4,3" />
+            <text x="339.5" y="142" text-anchor="middle" fill="#be123c" font-size="9.5" font-weight="bold">SECCIÓN RETIRADA (1.90 m)</text>
+            <text x="339.5" y="156" text-anchor="middle" fill="#e11d48" font-size="8.5">Tolva Cónica / Ensacadora eliminada</text>
+
+            <line x1="138" y1="199.2" x2="545" y2="199.2" stroke="#e11d48" stroke-width="2.4" stroke-dasharray="7,4" />
+            <text x="552" y="203" fill="#be123c" font-size="9.5" font-weight="bold">✂ LÍNEA DE CORTE A LO ANCHO</text>
+
+            <rect x="160" y="199.2" width="360.4" height="299.2" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.4" />
+
+            <g fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2">
+              <rect x="227.3" y="207" width="13.6" height="13.6" />
+              <rect x="390.5" y="207" width="13.6" height="13.6" />
+              <rect x="227.3" y="476" width="13.6" height="13.6" />
+              <rect x="390.5" y="476" width="13.6" height="13.6" />
+            </g>
+
+            <rect x="251.8" y="240.0" width="85.0" height="197.2" rx="2" fill="#bae6fd" stroke="#0369a1" stroke-width="2" />
+            <rect x="251.8" y="406.6" width="85.0" height="30.6" fill="#93c5fd" stroke="#0369a1" stroke-width="1.4" />
+            <text x="294.3" y="425" text-anchor="middle" fill="#1e3a8a" font-size="8.8" font-weight="bold">MOTOR</text>
+            <text x="285" y="325" text-anchor="middle" fill="#0c4a6e" font-size="10.5" font-weight="bold" transform="rotate(-90 285 325)">MEZCLADORA GRANDE</text>
+            <text x="300" y="325" text-anchor="middle" fill="#075985" font-size="9.2" font-weight="600" transform="rotate(-90 300 325)">2.90 m × 1.25 m (+ Big Bag)</text>
+
+            <rect x="342" y="240.0" width="173" height="197.2" rx="3" fill="rgba(34, 197, 94, 0.12)" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="5,3" />
+            <text x="428.5" y="334" text-anchor="middle" fill="#166534" font-size="9.8" font-weight="bold">RECEPCIÓN PALLETS MP</text>
+            <text x="428.5" y="349" text-anchor="middle" fill="#15803d" font-size="9" font-weight="600">2.70 m libres al fondo</text>
+
+            <line x1="122" y1="70" x2="122" y2="199.2" stroke="#e11d48" stroke-width="1.2" marker-start="url(#op2-drose)" marker-end="url(#op2-drose)" />
+            <text x="116" y="138" text-anchor="end" fill="#be123c" font-size="9" font-weight="bold">-1.90 m</text>
+            <line x1="122" y1="199.2" x2="122" y2="240.0" stroke="#475569" stroke-width="1.1" marker-start="url(#op2-dslate)" marker-end="url(#op2-dslate)" />
+            <text x="116" y="223" text-anchor="end" fill="#334155" font-size="9" font-weight="600">0.60 m</text>
+            <line x1="122" y1="240.0" x2="122" y2="437.2" stroke="#0369a1" stroke-width="1.2" marker-start="url(#op2-dsky)" marker-end="url(#op2-dsky)" />
+            <text x="116" y="342" text-anchor="end" fill="#0c4a6e" font-size="9.5" font-weight="bold">2.90 m</text>
+            <line x1="122" y1="437.2" x2="122" y2="498.4" stroke="#475569" stroke-width="1.1" marker-start="url(#op2-dslate)" marker-end="url(#op2-dslate)" />
+            <text x="116" y="471" text-anchor="end" fill="#334155" font-size="9" font-weight="600">0.90 m</text>
+
+            <line x1="70" y1="199.2" x2="70" y2="498.4" stroke="#0369a1" stroke-width="1.5" marker-start="url(#op2-dsky)" marker-end="url(#op2-dsky)" />
+            <text x="55" y="348.8" text-anchor="middle" fill="#0c4a6e" font-size="10.5" font-weight="bold" transform="rotate(-90 55 348.8)">NUEVO ANCHO CORTADO: 4.40 m</text>
+
+            <line x1="160" y1="524" x2="251.8" y2="524" stroke="#475569" stroke-width="1.1" marker-start="url(#op2-dslate)" marker-end="url(#op2-dslate)" />
+            <text x="205.9" y="540" text-anchor="middle" fill="#334155" font-size="9" font-weight="600">1.35 m frente</text>
+            <line x1="251.8" y1="524" x2="336.8" y2="524" stroke="#0369a1" stroke-width="1.2" marker-start="url(#op2-dsky)" marker-end="url(#op2-dsky)" />
+            <text x="294.3" y="540" text-anchor="middle" fill="#0c4a6e" font-size="9.5" font-weight="bold">1.25 m ancho</text>
+            <line x1="336.8" y1="524" x2="520.4" y2="524" stroke="#475569" stroke-width="1.1" marker-start="url(#op2-dslate)" marker-end="url(#op2-dslate)" />
+            <text x="428.6" y="540" text-anchor="middle" fill="#166534" font-size="9.5" font-weight="bold">2.70 m al fondo (MP)</text>
+
+            <g transform="translate(625, 65)">
+              <rect x="0" y="0" width="525" height="445" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+              <text x="18" y="28" fill="#0f172a" font-size="11.5" font-weight="bold">Dictamen de Verificación — Opción 2 (Mueble Centrado + Racks)</text>
+
+              <rect x="16" y="44" width="493" height="92" rx="6" fill="#f0fdf4" stroke="#bbf7d0" />
+              <text x="26" y="63" fill="#166534" font-size="9.8" font-weight="bold">1. Antes del Mueble (X = 5.10 m a 19.50 m) → ¡SÍ ES 100% VIABLE!</text>
+              <text x="26" y="80" fill="#334155" font-size="9">• Sin las bandas de la ensacadora, quedan <tspan font-weight="bold">14.40 m libres</tspan> delante del mueble.</text>
+              <text x="26" y="96" fill="#334155" font-size="9">• Caben <tspan font-weight="bold">6 secciones a la Izquierda (R-01..R-06)</tspan> y <tspan font-weight="bold">6 secciones a la Derecha (R-07..R-12)</tspan></text>
+              <text x="26" y="112" fill="#15803d" font-size="9" font-weight="bold">  con pasillo central libre de 8.00 m (&gt;&gt; 3.50 m requeridos por el montacargas).</text>
+
+              <rect x="16" y="148" width="493" height="132" rx="6" fill="#fffbeb" stroke="#fde68a" />
+              <text x="26" y="167" fill="#92400e" font-size="9.8" font-weight="bold">2. Justo al Lado del Mueble Centrado (10.00 m ancho total):</text>
+              <text x="26" y="184" fill="#334155" font-size="9">• Cierre transversal: <tspan font-weight="bold">2.80 m (izq.) + 4.40 m (Mueble Cortado) + 2.80 m (der.) = 10.00 m</tspan>.</text>
+              <text x="26" y="201" fill="#334155" font-size="9">• Con racks de estibas (1.00 m) a ambos lados del mueble, el pasillo baja a <tspan font-weight="bold" fill="#b91c1c">1.80 m</tspan>,</text>
+              <text x="26" y="217" fill="#334155" font-size="9">  donde el montacargas <tspan font-weight="bold">no puede girar 90° (requiere 3.50 m)</tspan> para meter/sacar estibas.</text>
+              <text x="26" y="236" fill="#0369a1" font-size="9" font-weight="bold">• Solución limpia verificada:</text>
+              <text x="26" y="252" fill="#334155" font-size="8.8">  – Derecha junto al motor: <tspan font-weight="bold">R-13 (Cuarto Herramientas + Aceite + Compresor)</tspan> manual.</text>
+              <text x="26" y="267" fill="#334155" font-size="8.8">  – Izquierda sin rack (5.30 m): <tspan font-weight="bold" fill="#15803d">Canal libre de 2.80 m</tspan> para paso recto hacia atrás.</text>
+
+              <rect x="16" y="292" width="493" height="135" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+              <text x="26" y="311" fill="#0c4a6e" font-size="9.8" font-weight="bold">3. Patio Trasero y Muro de Fondo (4 Secciones R-14 a R-17):</text>
+              <text x="26" y="328" fill="#334155" font-size="9">• Al fondo a lo ancho caben <tspan font-weight="bold">4 secciones completas (4 × 2.40 m = 9.60 m)</tspan>.</text>
+              <text x="26" y="345" fill="#334155" font-size="9">• Quedan <tspan font-weight="bold">3.60 m libres tras plataforma (+4.44 m)</tspan> y <tspan font-weight="bold" fill="#15803d">5.31 m libres a nivel de piso</tspan></text>
+              <text x="26" y="361" fill="#334155" font-size="9">  detrás de las columnas × 10.00 m de ancho para girar 360° e izar las estibas de MP.</text>
+              <text x="26" y="384" fill="#0f172a" font-size="9.5" font-weight="bold">✔ Balance Total Opción 2: 17 Secciones (igual capacidad que Opción 1, 100% Big Bags).</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENEDOR OPCIÓN 1 (GUARDADA INTACTA — OCULTO HASTA HACER CLIC)      -->
+    <!-- ===================================================================== -->
+    <div id="vista-op1" class="hidden space-y-6">
+      <div class="bg-white border-2 border-emerald-300 rounded-xl p-4 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">OPCIÓN 1 DE UBICACIÓN (GUARDADA INTACTA EN opcion_1_ubicacion.html)</span>
+            <h2 class="text-lg font-bold text-slate-900 mt-1">Mueble Completo (6.30 × 5.30 m) Pegado a la Derecha — Ensacadora + Big Bags</h2>
+          </div>
+          <div class="text-xs text-slate-700 bg-emerald-50 px-3 py-2 rounded-lg border border-emerald-200">
+            <div>• <strong>Cierre Ancho Mueble:</strong> 0.60 + 1.00 + 0.90 + 2.90 + 0.90 = <strong>6.30 m</strong></div>
+            <div>• <strong>Racks Opción 1:</strong> <strong>10 Izq. + 4 Der. + 3 Fondo = 17 secciones</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <h3 class="text-base font-bold text-slate-800 mb-2">Planta General Guardada — Opción 1 (30.00 m × 10.00 m)</h3>
+        <div class="w-full overflow-x-auto">
+          <svg viewBox="0 0 1280 545" class="w-full h-auto bg-slate-50 rounded-lg border border-slate-200">
+            <defs>
+              <marker id="op1-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a" />
+              </marker>
+              <marker id="op1-amber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+              </marker>
+              <marker id="op1-dark" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+              </marker>
+              <marker id="op1-sub" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+                <path d="M 0 1.2 L 8 4 L 0 6.8 z" fill="#475569" />
+              </marker>
+            </defs>
+
+            <rect x="60" y="60" width="1140" height="380" fill="#ffffff" stroke="#1e293b" stroke-width="3" />
+            <rect x="60" y="60" width="190" height="380" fill="#fef3c7" fill-opacity="0.45" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4" />
+            <text x="155" y="192" text-anchor="middle" fill="#92400e" font-size="11" font-weight="bold">PRIMEROS 5.00 m</text>
+            <text x="155" y="207" text-anchor="middle" fill="#92400e" font-size="10" font-weight="bold">2° PISO OFICINAS</text>
+            <text x="155" y="222" text-anchor="middle" fill="#b45309" font-size="9.5">(Sin estantería)</text>
+
+            <rect x="55" y="212" width="10" height="32" fill="#22c55e" />
+            <rect x="63" y="92" width="30" height="120" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
+            <rect x="63" y="63" width="185" height="29" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
+            <rect x="100" y="63" width="80" height="33" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2" />
+            <text x="140" y="83" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="bold">BAÑO P1 / P2</text>
+            <rect x="218" y="92" width="30" height="145" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2" />
+            <circle cx="250" cy="250" r="7" fill="#ef4444" />
+            <rect x="55" y="255" width="10" height="180" fill="#f59e0b" />
+            <text x="45" y="345" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="bold" transform="rotate(-90 45 345)">PORTÓN VEHICULAR (5.00 m)</text>
+
+            <g>
+              <rect x="254.0" y="64" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="299.6" y="87" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-01</text>
+              <rect x="345.2" y="64" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="390.8" y="87" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-02</text>
+              <rect x="436.4" y="64" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="482.0" y="87" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-03</text>
+              <rect x="527.6" y="64" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="573.2" y="87" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-04</text>
+              <rect x="618.8" y="64" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="664.4" y="87" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-05</text>
+              <rect x="710.0" y="64" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="755.6" y="87" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-06</text>
+              <rect x="801.2" y="64" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="846.8" y="87" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-07</text>
+              <rect x="892.4" y="64" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="938.0" y="87" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-08</text>
+              <rect x="983.6" y="64" width="91.2" height="38" fill="#e9d5ff" stroke="#7e22ce" stroke-width="2.5" />
+              <text x="1029.2" y="79" text-anchor="middle" fill="#581c87" font-size="8.5" font-weight="bold">R-09: CUARTO HERR.</text>
+              <text x="1029.2" y="90" text-anchor="middle" fill="#854d0e" font-size="8" font-weight="bold">+ ACEITE + COMPR.</text>
+              <rect x="1074.8" y="64" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="1120.4" y="87" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-10</text>
+            </g>
+
+            <g>
+              <rect x="1158" y="145.0" width="38" height="91.2" fill="#fed7aa" stroke="#ea580c" stroke-width="2" stroke-dasharray="4,2" />
+              <text x="1177" y="190.6" text-anchor="middle" fill="#9a3412" font-size="9.5" font-weight="bold" transform="rotate(-90 1177 190.6)">R-15 (2.40m)</text>
+              <rect x="1158" y="236.2" width="38" height="91.2" fill="#fed7aa" stroke="#ea580c" stroke-width="2" stroke-dasharray="4,2" />
+              <text x="1177" y="281.8" text-anchor="middle" fill="#9a3412" font-size="9.5" font-weight="bold" transform="rotate(-90 1177 281.8)">R-16 (2.40m)</text>
+              <rect x="1158" y="327.4" width="38" height="91.2" fill="#fed7aa" stroke="#ea580c" stroke-width="2" stroke-dasharray="4,2" />
+              <text x="1177" y="373.0" text-anchor="middle" fill="#9a3412" font-size="9.5" font-weight="bold" transform="rotate(-90 1177 373.0)">R-17 (2.40m)</text>
+            </g>
+
+            <g>
+              <rect x="254.0" y="398" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="299.6" y="421" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-11</text>
+              <rect x="345.2" y="398" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="390.8" y="421" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-12</text>
+              <rect x="436.4" y="398" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="482.0" y="421" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-13</text>
+              <rect x="527.6" y="398" width="91.2" height="38" fill="#fed7aa" stroke="#ea580c" stroke-width="2" />
+              <text x="573.2" y="421" text-anchor="middle" fill="#9a3412" font-size="10.5" font-weight="bold">R-14</text>
+            </g>
+
+            <g>
+              <rect x="850.6" y="200.6" width="201.4" height="239.4" fill="rgba(224, 242, 254, 0.72)" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="6,3" />
+              <rect x="888.2" y="206.3" width="7.6" height="7.6" fill="#dc2626" />
+              <rect x="979.4" y="206.3" width="7.6" height="7.6" fill="#dc2626" />
+              <rect x="888.2" y="426.7" width="7.6" height="7.6" fill="#dc2626" />
+              <rect x="979.4" y="426.7" width="7.6" height="7.6" fill="#dc2626" />
+
+              <rect x="909.9" y="223.4" width="82.1" height="38.0" fill="#a7f3d0" stroke="#059669" stroke-width="1.8" />
+              <text x="951.0" y="240" text-anchor="middle" fill="#065f46" font-size="8" font-weight="bold">MEZCL. 2</text>
+              <text x="951.0" y="250" text-anchor="middle" fill="#065f46" font-size="7.5">2.16 × 1.00m</text>
+
+              <rect x="695" y="232" width="214.9" height="21" fill="#fde047" stroke="#ca8a04" stroke-width="1.8" />
+              <text x="772" y="246" text-anchor="middle" fill="#713f12" font-size="8.5" font-weight="bold">← ENSACADORA + BANDAS</text>
+
+              <rect x="901.9" y="295.6" width="47.5" height="110.2" fill="#bae6fd" stroke="#0369a1" stroke-width="1.8" />
+              <rect x="901.9" y="388.7" width="47.5" height="17.1" fill="#93c5fd" stroke="#0369a1" stroke-width="1.2" />
+              <text x="925.6" y="399.5" text-anchor="middle" fill="#1e3a8a" font-size="6.8" font-weight="bold">MOTOR</text>
+              <text x="922" y="343" text-anchor="middle" fill="#0c4a6e" font-size="8" font-weight="bold" transform="rotate(-90 922 343)">MEZCL. GRANDE</text>
+
+              <rect x="815" y="344" width="86.9" height="14" fill="#34d399" stroke="#059669" stroke-width="1.5" />
+              <rect x="774" y="325" width="53" height="53" fill="#d1fae5" stroke="#059669" stroke-width="2.2" />
+              <text x="800.5" y="349" text-anchor="middle" fill="#065f46" font-size="9" font-weight="bold">BIG BAG</text>
+
+              <rect x="952" y="295.6" width="97" height="110.2" fill="rgba(34, 197, 94, 0.14)" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="4,3" />
+              <text x="1000.5" y="348" text-anchor="middle" fill="#166534" font-size="8.5" font-weight="bold">RECEPCIÓN MP (2.70m)</text>
+            </g>
+
+            <path d="M 90 320 L 480 320 L 680 168 L 1085 168 L 1085 345 L 1052 345" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-dasharray="8,5" marker-end="url(#op1-green)" />
+
+            <line x1="60" y1="512" x2="1200" y2="512" stroke="#334155" stroke-width="1.5" marker-start="url(#op1-dark)" marker-end="url(#op1-dark)" />
+            <text x="630" y="530" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="bold">OPCIÓN 1 GUARDADA: 30.00 m × 10.00 m (Ver detalle completo en opcion_1_ubicacion.html)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function mostrarOpcion(num) {
+      const v1 = document.getElementById('vista-op1');
+      const v2 = document.getElementById('vista-op2');
+      const b1 = document.getElementById('btn-op1');
+      const b2 = document.getElementById('btn-op2');
+      if (num === 2) {
+        v2.classList.remove('hidden');
+        v1.classList.add('hidden');
+        b2.className = 'px-4 py-2 rounded-lg text-xs font-bold border-2 border-sky-600 bg-sky-600 text-white shadow-sm transition';
+        b1.className = 'px-4 py-2 rounded-lg text-xs font-bold border-2 border-emerald-600 bg-white text-emerald-700 hover:bg-emerald-50 transition';
+      } else {
+        v1.classList.remove('hidden');
+        v2.classList.add('hidden');
+        b1.className = 'px-4 py-2 rounded-lg text-xs font-bold border-2 border-emerald-600 bg-emerald-600 text-white shadow-sm transition';
+        b2.className = 'px-4 py-2 rounded-lg text-xs font-bold border-2 border-sky-600 bg-white text-sky-700 hover:bg-sky-50 transition';
+      }
+    }
+  </script>
+</body>
+</html>

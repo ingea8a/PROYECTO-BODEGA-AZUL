@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trazado de Redes Industriales: Energía, Tanque Cónico de Aceite y Neumática (30.0 × 10.0 m) — Novamix</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    svg text { font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 p-4 md:p-6">
+
+  <div class="max-w-6xl mx-auto space-y-5">
+    <!-- Encabezado y Controles Interactivos -->
+    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">TRAZADO LONGITUDINAL CON TANQUE CÓNICO PESADOR DE ACEITE JUNTO AL TABLERO T-MZ</span>
+          <h1 class="text-xl font-bold text-slate-900 mt-1">Conexiones a lo Largo de la Bodega: Eléctrica, Hidráulica (Aceite) y Neumática</h1>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-red-op1" onclick="cambiarLayoutRedes(1)" class="px-3.5 py-2 rounded-lg text-xs font-bold border-2 border-emerald-600 bg-emerald-600 text-white shadow-sm transition cursor-pointer">
+            Ver Redes en OPCIÓN 1 (Mueble Completo Der.)
+          </button>
+          <button id="btn-red-op2" onclick="cambiarLayoutRedes(2)" class="px-3.5 py-2 rounded-lg text-xs font-bold border-2 border-sky-600 bg-white text-sky-700 hover:bg-sky-50 transition cursor-pointer">
+            Ver Redes en OPCIÓN 2 (Mueble Cortado Centrado)
+          </button>
+        </div>
+      </div>
+
+      <!-- Interruptores de Capas -->
+      <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100 text-xs">
+        <span class="font-bold text-slate-600">Filtrar redes visibles:</span>
+        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-50 border border-red-200 text-red-800 font-bold cursor-pointer">
+          <input type="checkbox" checked onchange="toggleCapa('capa-energia', this.checked)" class="accent-red-600" />
+          ⚡ Eléctrica + Generador 1er Piso + Sensores + Turbina ZFM
+        </label>
+        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-300 text-amber-900 font-bold cursor-pointer">
+          <input type="checkbox" checked onchange="toggleCapa('capa-aceite', this.checked)" class="accent-amber-600" />
+          🛢️ Aceite: Isotanque → Tanque Cónico en Báscula (junto a T-MZ) → Flauta
+        </label>
+        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-50 border border-sky-300 text-sky-900 font-bold cursor-pointer">
+          <input type="checkbox" checked onchange="toggleCapa('capa-neumatica', this.checked)" class="accent-sky-600" />
+          💨 Neumática: Compresor 15 HP (Admisión Exterior) → Impulsión Aceite y Compuertas
+        </label>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1A. TRAZADO DE LAS 3 REDES EN OPCIÓN 1 (ACTIVO POR DEFECTO)           -->
+    <!-- ===================================================================== -->
+    <div id="redes-op1" class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+      <h2 class="text-base font-bold text-slate-800 mb-1">1. Trazado Longitudinal en Bodega (30.00 × 10.00 m) — Modelo Opción 1</h2>
+      <p class="text-xs text-slate-600 mb-3">
+        El <strong>Isotanque con la masa de aceite</strong> está en <strong>R-09</strong> y bombea el aceite por el <strong>Puente Aéreo (+4.60 m)</strong> hasta el <strong>Tanque Pequeño Cilindrocónico en Báscula</strong> ubicado arriba en la plataforma justo al lado del <strong>Tablero de Mando (<code>T-MZ</code>)</strong>; allí el <strong>aire comprimido</strong> impulsa el aceite por la <strong>línea hidráulica</strong> hacia la <strong>flauta de aspersión interna</strong> de la mezcladora.
+      </p>
+
+      <div class="w-full overflow-x-auto">
+        <svg viewBox="0 0 1280 545" class="w-full h-auto bg-slate-50 rounded-lg border border-slate-200">
+          <defs>
+            <marker id="el-arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+            </marker>
+            <marker id="oil-arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+            </marker>
+            <marker id="air-arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+            </marker>
+          </defs>
+
+          <rect x="60" y="60" width="1140" height="380" fill="#ffffff" stroke="#334155" stroke-width="2.5" />
+          <rect x="60" y="60" width="190" height="380" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4" />
+          <text x="155" y="122" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="bold">PRIMEROS 5.0 m (1ER PISO LIBRE)</text>
+
+          <g fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.3">
+            <rect x="436.4" y="64" width="547.2" height="38" />
+            <rect x="1074.8" y="64" width="91.2" height="38" />
+            <rect x="254" y="398" width="547.2" height="38" />
+            <rect x="1158" y="145" width="38" height="273.6" />
+          </g>
+          <text x="710" y="87" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="bold">ESTANTERÍA IZQ. DESDE X=10m (R-01 A R-06)</text>
+          <text x="527" y="421" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="bold">6 RACKS DERECHA (R-09 A R-14)</text>
+
+          <!-- NODO R-07: COMPRESOR 15HP + ISOTANQUE DE MASA DE ACEITE -->
+          <rect x="983.6" y="64" width="91.2" height="46" fill="#ede9fe" stroke="#6d28d9" stroke-width="2.5" />
+          <text x="1029.2" y="78" text-anchor="middle" fill="#4c1d95" font-size="8.2" font-weight="bold">NODO R-07</text>
+          <text x="1029.2" y="89" text-anchor="middle" fill="#0369a1" font-size="7.5" font-weight="bold">COMPR. 15HP (PISTÓN)</text>
+          <text x="1029.2" y="100" text-anchor="middle" fill="#92400e" font-size="7.5" font-weight="bold">+ ISOTANQUE ACEITE</text>
+
+          <!-- MUEBLE Y LÍNEAS EN OPCIÓN 1 -->
+          <rect x="850.6" y="200.6" width="201.4" height="239.4" fill="#f0f9ff" stroke="#64748b" stroke-width="2" stroke-dasharray="5,3" />
+          <rect x="909.9" y="223.4" width="82.1" height="38" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" />
+          <text x="951" y="245" text-anchor="middle" fill="#334155" font-size="8" font-weight="bold">MEZCL. 2 (13 HP)</text>
+
+          <rect x="695" y="232" width="214.9" height="21" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.4" />
+          <text x="772" y="246" text-anchor="middle" fill="#854d0e" font-size="8" font-weight="bold">ENSACADORA PESAPACK</text>
+
+          <rect x="901.9" y="295.6" width="47.5" height="110.2" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5" />
+          <!-- Flauta interna de aspersión dibujada dentro de la Mezcladora Grande -->
+          <line x1="925" y1="302" x2="925" y2="398" stroke="#b45309" stroke-width="3" stroke-dasharray="5,2" />
+          <text x="916" y="350" text-anchor="middle" fill="#0c4a6e" font-size="7.8" font-weight="bold" transform="rotate(-90 916 350)">MEZCL. + FLAUTA</text>
+
+          <!-- Sistema Filtración Polvo ZFM en plataforma -->
+          <rect x="962" y="388" width="82" height="36" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="1.6" />
+          <text x="1003" y="404" text-anchor="middle" fill="#064e3b" font-size="7.8" font-weight="bold">FILTRACIÓN ZFM</text>
+          <text x="1003" y="415" text-anchor="middle" fill="#047857" font-size="7.2">Turbina + Filtros</text>
+
+          <rect x="774" y="325" width="53" height="53" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+          <rect x="827" y="344" width="75" height="14" fill="#d1fae5" stroke="#059669" stroke-width="1.3" />
+          <text x="800.5" y="352" text-anchor="middle" fill="#065f46" font-size="8.5" font-weight="bold">BIG BAG</text>
+
+          <!-- ZONA SOMBREADA DEL PUENTE AÉREO PORTASERVICIOS (+4.60 m) -->
+          <rect x="996" y="110" width="42" height="90" fill="rgba(99, 102, 241, 0.09)" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="3,2" />
+          <text x="1044" y="152" fill="#4338ca" font-size="8" font-weight="bold">PUENTE AÉREO (+4.60 m)</text>
+
+          <!-- =============================================================== -->
+          <!-- CAPA 1: ENERGÍA ELÉCTRICA + PLANTA 3.0m + GABINETE (X=5 A 10m)  -->
+          <!-- =============================================================== -->
+          <g class="capa-energia">
+            <!-- Primeros 3.00 m de bodega izquierda (X=5.0 a 8.0m -> x=250 a 364): Planta Eléctrica -->
+            <rect x="252" y="64" width="112" height="42" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+            <text x="308" y="81" text-anchor="middle" fill="#7f1d1d" font-size="8.2" font-weight="bold">PLANTA ELÉCTRICA</text>
+            <text x="308" y="94" text-anchor="middle" fill="#991b1b" font-size="7.5" font-weight="bold">Largo: 3.00 m (X=5–8m)</text>
+
+            <!-- Últimos 2.00 m de esos primeros 5 m (X=8.0 a 10.0m -> x=366 a 434): Gabinete Eléctrico + Transferencia -->
+            <rect x="366" y="64" width="68" height="42" rx="2" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8" />
+            <text x="400" y="81" text-anchor="middle" fill="#ffffff" font-size="7.8" font-weight="bold">GABINETE</text>
+            <text x="400" y="93" text-anchor="middle" fill="#fecaca" font-size="7.2" font-weight="bold">+ TRANSF.</text>
+            <path d="M 364,85 L 366,85" fill="none" stroke="#dc2626" stroke-width="2.5" />
+
+            <rect x="155" y="145" width="28" height="22" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+            <text x="169" y="159" text-anchor="middle" fill="#991b1b" font-size="7.5" font-weight="bold">T-OFI</text>
+            <path d="M 380,106 L 380,156 L 183,156" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#el-arr)" />
+
+            <path d="M 400,64 L 400,52 L 1004,52 L 1004,64" fill="none" stroke="#dc2626" stroke-width="3.2" marker-end="url(#el-arr)" />
+            <text x="700" y="45" text-anchor="middle" fill="#dc2626" font-size="9" font-weight="bold">⚡ BANDEJA PORTACABLES AÉREA DESDE GABINETE (X=9m → X=24.5m = ~15.5 m)</text>
+
+            <rect x="990" y="204" width="26" height="18" rx="2" fill="#dc2626" />
+            <text x="1003" y="216" text-anchor="middle" fill="#ffffff" font-size="7" font-weight="bold">T-MZ</text>
+            <path d="M 1003,110 L 1003,204" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#el-arr)" />
+
+            <circle cx="902" cy="332" r="5.5" fill="#16a34a" stroke="#052e16" stroke-width="1.3" />
+            <text x="862" y="318" fill="#15803d" font-size="7.6" font-weight="bold">Sensor Cierre Comp.</text>
+
+            <rect x="846" y="362" width="38" height="18" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+            <text x="865" y="374" text-anchor="middle" fill="#991b1b" font-size="7" font-weight="bold">3×50A BB</text>
+            <path d="M 902,350 L 865,362" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#el-arr)" />
+          </g>
+
+          <!-- =============================================================== -->
+          <!-- CAPA 2: TANQUE CÓNICO PESADOR DE ACEITE JUNTO AL TABLERO T-MZ   -->
+          <!-- =============================================================== -->
+          <g class="capa-aceite">
+            <!-- Tubería de envío desde Isotanque (R-09) hasta el Tanque Cónico junto al Tablero T-MZ -->
+            <path d="M 1018,110 L 1018,242" fill="none" stroke="#d97706" stroke-width="2.8" marker-end="url(#oil-arr)" />
+
+            <!-- TANQUE PEQUEÑO CÓNICO EN BÁSCULA JUSTO AL LADO DEL TABLERO T-MZ -->
+            <rect x="982" y="242" width="58" height="36" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+            <polygon points="996,246 1026,246 1026,258 1011,274 996,258" fill="#fde68a" stroke="#92400e" stroke-width="1.4" />
+            <text x="1044" y="256" fill="#78350f" font-size="7.8" font-weight="bold">← TANQUE CÓNICO</text>
+            <text x="1044" y="267" fill="#065f46" font-size="7.5" font-weight="bold">PESADOR (Junto a T-MZ)</text>
+
+            <!-- Línea hidráulica impulsada por aire desde el cono hasta la Flauta dentro de la Mezcladora -->
+            <path d="M 1011,278 L 1011,318 L 932,318" fill="none" stroke="#b45309" stroke-width="3.2" marker-end="url(#oil-arr)" />
+
+            <rect x="595" y="114" width="388" height="22" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1" />
+            <text x="789" y="128" text-anchor="middle" fill="#92400e" font-size="8" font-weight="bold">🛢️ Isotanque (R-09) → Tanque Cónico en Báscula junto a T-MZ → Aire empuja a Flauta →</text>
+          </g>
+
+          <!-- =============================================================== -->
+          <!-- CAPA 3: RED NEUMÁTICA + IMPULSIÓN AL TANQUE CÓNICO DE ACEITE    -->
+          <!-- =============================================================== -->
+          <g class="capa-neumatica">
+            <path d="M 1029,22 L 1029,64" fill="none" stroke="#0284c7" stroke-width="5" />
+            <polygon points="1019,22 1039,22 1029,12" fill="#0284c7" />
+            <text x="1029" y="10" text-anchor="middle" fill="#0c4a6e" font-size="8.2" font-weight="bold">↓ Ducto Aire Limpio Exterior (Compresor 15 HP)</text>
+
+            <!-- Aire hacia el Tanque Cónico de Aceite (para empujar el aceite) + Compuerta + Big Bag -->
+            <path d="M 1032,110 L 1032,242" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="6,3" marker-end="url(#air-arr)" />
+            <path d="M 1032,242 L 1032,376 L 827,376" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="7,3" marker-end="url(#air-arr)" />
+            <path d="M 925,376 L 925,362" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#air-arr)" />
+
+            <rect x="425" y="348" width="335" height="22" rx="4" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1" />
+            <text x="592" y="362" text-anchor="middle" fill="#0369a1" font-size="8" font-weight="bold">💨 Aire Comprimido inyecta al Tanque Cónico de Aceite + Compuertas y Big Bag</text>
+          </g>
+
+          <line x1="60" y1="478" x2="1200" y2="478" stroke="#334155" stroke-width="1.4" />
+          <text x="630" y="498" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">RECORRIDO LONGITUDINAL EN BODEGA: 30.00 m (Isotanque en R-09 → Tanque Cónico Pesador junto a T-MZ → Flauta)</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 1B. TRAZADO DE LAS 3 REDES EN OPCIÓN 2 (OCULTO HASTA HACER CLIC)      -->
+    <!-- ===================================================================== -->
+    <div id="redes-op2" class="hidden bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+      <h2 class="text-base font-bold text-slate-800 mb-1">1. Trazado Longitudinal en Bodega (30.00 × 10.00 m) — Modelo Opción 2 (Mueble Cortado Centrado — Solo Big Bags)</h2>
+      <p class="text-xs text-slate-600 mb-3">
+        En la <strong>Opción 2</strong>, el <strong>Isotanque</strong> está en <strong>R-13</strong> y envía el aceite al <strong>Tanque Pequeño Cilindrocónico en Báscula</strong> ubicado en la plataforma justo al lado del tablero <code>T-MZ</code>, desde donde el aire comprimido lo impulsa por la línea hidráulica a la flauta de aspersión dentro de la mezcladora.
+      </p>
+
+      <div class="w-full overflow-x-auto">
+        <svg viewBox="0 0 1280 545" class="w-full h-auto bg-slate-50 rounded-lg border border-slate-200">
+          <rect x="60" y="60" width="1140" height="380" fill="#ffffff" stroke="#334155" stroke-width="2.5" />
+          <rect x="60" y="60" width="190" height="380" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5,4" />
+          <text x="155" y="122" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="bold">PRIMEROS 5.0 m (1ER PISO LIBRE)</text>
+
+          <g fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.3">
+            <!-- Racks Izquierdos inician en X=10.00m (4 secciones = 9.60m) -->
+            <rect x="440" y="64" width="364.8" height="38" />
+            <!-- Racks Derechos (8 secciones = 19.20m) -->
+            <rect x="253.8" y="398" width="600" height="38" />
+            <rect x="1158" y="67.6" width="38" height="364.8" />
+          </g>
+          <text x="622" y="87" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="bold">4 SECCIONES IZQ. (DESDE X=10 m)</text>
+          <text x="554" y="421" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="bold">8 SECCIONES DER. (+2 REUBICADAS)</text>
+
+          <!-- NODO R-13: COMPRESOR 15HP + ISOTANQUE -->
+          <rect x="860" y="390" width="91.2" height="46" fill="#ede9fe" stroke="#6d28d9" stroke-width="2.5" />
+          <text x="905.6" y="404" text-anchor="middle" fill="#4c1d95" font-size="8.2" font-weight="bold">NODO R-13</text>
+          <text x="905.6" y="415" text-anchor="middle" fill="#0369a1" font-size="7.5" font-weight="bold">COMPR. 15HP (PISTÓN)</text>
+          <text x="905.6" y="426" text-anchor="middle" fill="#92400e" font-size="7.5" font-weight="bold">+ ISOTANQUE ACEITE</text>
+
+          <!-- MUEBLE CORTADO CENTRADO -->
+          <rect x="823.8" y="166.4" width="201.4" height="167.2" fill="#f0f9ff" stroke="#64748b" stroke-width="2" stroke-dasharray="5,3" />
+          <rect x="875.1" y="189.2" width="47.5" height="110.2" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6" />
+          <line x1="899" y1="196" x2="899" y2="292" stroke="#b45309" stroke-width="3" stroke-dasharray="5,2" />
+          <text x="890" y="244" text-anchor="middle" fill="#0c4a6e" font-size="7.8" font-weight="bold" transform="rotate(-90 890 244)">MEZCL. + FLAUTA</text>
+
+          <rect x="936" y="188" width="80" height="34" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="1.6" />
+          <text x="976" y="203" text-anchor="middle" fill="#064e3b" font-size="7.8" font-weight="bold">FILTRACIÓN ZFM</text>
+          <text x="976" y="214" text-anchor="middle" fill="#047857" font-size="7.2">Turbina + Filtros</text>
+
+          <rect x="745" y="209.5" width="53.2" height="53.2" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+          <rect x="798.2" y="229" width="77" height="14" fill="#d1fae5" stroke="#059669" stroke-width="1.3" />
+          <text x="771.6" y="238" text-anchor="middle" fill="#065f06" font-size="8.5" font-weight="bold">BIG BAG</text>
+
+          <rect x="882" y="333.6" width="46" height="56.4" fill="rgba(99, 102, 241, 0.12)" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="3,2" />
+
+          <!-- CAPA ENERGÍA OPCIÓN 2: ZONA ELÉCTRICA COSTADO IZQUIERDO (X=5.00 a 10.00 m) -->
+          <g class="capa-energia">
+            <!-- Planta Eléctrica (3.00 m largo, X=5.00 a 8.00 m) -->
+            <rect x="250" y="64" width="114" height="42" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+            <text x="307" y="81" text-anchor="middle" fill="#7f1d1d" font-size="8.2" font-weight="bold">PLANTA ELÉCTRICA (3.00 m)</text>
+            <text x="307" y="93" text-anchor="middle" fill="#991b1b" font-size="7.2" font-weight="bold">X = 5.0 a 8.0 m</text>
+
+            <!-- Gabinete Eléctrico + Transferencia (2.00 m, X=8.00 a 10.00 m) -->
+            <rect x="366" y="64" width="72" height="42" rx="2" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.8" />
+            <text x="402" y="80" text-anchor="middle" fill="#ffffff" font-size="7.8" font-weight="bold">GABINETE +</text>
+            <text x="402" y="92" text-anchor="middle" fill="#fde047" font-size="7.5" font-weight="bold">TRANSFERENCIA</text>
+            <path d="M 364,85 L 366,85" fill="none" stroke="#fde047" stroke-width="3" />
+
+            <rect x="155" y="145" width="28" height="22" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+            <text x="169" y="159" text-anchor="middle" fill="#991b1b" font-size="7.5" font-weight="bold">T-OFI</text>
+            <path d="M 366,106 L 169,106 L 169,145" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#el-arr)" />
+
+            <path d="M 402,106 L 402,48 L 892,48 L 892,390" fill="none" stroke="#dc2626" stroke-width="3.2" marker-end="url(#el-arr)" />
+            <text x="647" y="42" text-anchor="middle" fill="#dc2626" font-size="9" font-weight="bold">⚡ BANDEJA PORTACABLES AÉREA (+4.80 m desde X=9.0 m — 9 m más corta)</text>
+
+            <rect x="880" y="308" width="26" height="18" rx="2" fill="#dc2626" />
+            <text x="893" y="320" text-anchor="middle" fill="#ffffff" font-size="7" font-weight="bold">T-MZ</text>
+            <path d="M 892,390 L 892,326" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#el-arr)" />
+
+            <circle cx="875" cy="242" r="5.5" fill="#16a34a" stroke="#052e16" stroke-width="1.3" />
+            <rect x="826" y="256" width="38" height="18" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+            <text x="845" y="268" text-anchor="middle" fill="#991b1b" font-size="7" font-weight="bold">3×50A BB</text>
+            <path d="M 880,317 L 845,317 L 845,274" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#el-arr)" />
+          </g>
+
+          <!-- CAPA ACEITE OPCIÓN 2: TANQUE CÓNICO JUNTO AL TABLERO T-MZ -->
+          <g class="capa-aceite">
+            <path d="M 915,390 L 915,316" fill="none" stroke="#d97706" stroke-width="2.8" marker-end="url(#oil-arr)" />
+            <!-- Tanque pequeño cónico sobre báscula al lado del Tablero T-MZ -->
+            <rect x="912" y="282" width="54" height="34" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+            <polygon points="924,286 954,286 954,297 939,312 924,297" fill="#fde68a" stroke="#92400e" stroke-width="1.4" />
+            <text x="972" y="296" fill="#78350f" font-size="7.8" font-weight="bold">← TANQUE CÓNICO</text>
+            <text x="972" y="307" fill="#065f46" font-size="7.5" font-weight="bold">PESADOR (Junto a T-MZ)</text>
+
+            <!-- Línea hidráulica desde el tanque cónico hacia la Flauta dentro de la Mezcladora -->
+            <path d="M 939,282 L 939,252 L 905,252" fill="none" stroke="#b45309" stroke-width="3.2" marker-end="url(#oil-arr)" />
+
+            <rect x="475" y="345" width="380" height="22" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1" />
+            <text x="665" y="359" text-anchor="middle" fill="#92400e" font-size="8" font-weight="bold">🛢️ Isotanque (R-13) → Tanque Cónico en Báscula junto a T-MZ → Aire empuja a Flauta →</text>
+          </g>
+
+          <!-- CAPA NEUMÁTICA OPCIÓN 2 -->
+          <g class="capa-neumatica">
+            <path d="M 906,476 L 906,436" fill="none" stroke="#0284c7" stroke-width="5" />
+            <polygon points="896,476 916,476 906,486" fill="#0284c7" />
+            <text x="906" y="498" text-anchor="middle" fill="#0c4a6e" font-size="8.2" font-weight="bold">↑ Ducto Aire Limpio Exterior (Compresor 15 HP)</text>
+
+            <path d="M 928,390 L 928,316" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="6,3" marker-end="url(#air-arr)" />
+            <path d="M 928,282 L 928,236 L 798,236" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="7,3" marker-end="url(#air-arr)" />
+            <rect x="425" y="218" width="310" height="22" rx="4" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1" />
+            <text x="580" y="232" text-anchor="middle" fill="#0369a1" font-size="8" font-weight="bold">💨 Aire 90 PSI inyecta al Tanque Cónico de Aceite + Compuerta y Big Bag</text>
+          </g>
+
+          <line x1="60" y1="510" x2="1200" y2="510" stroke="#334155" stroke-width="1.4" />
+          <text x="630" y="528" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">OPCIÓN 2: Isotanque en R-13 → Tanque Cónico Pesador junto a T-MZ → Inyección por Aire a Flauta</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function cambiarLayoutRedes(op) {
+      const r1 = document.getElementById('redes-op1');
+      const r2 = document.getElementById('redes-op2');
+      const b1 = document.getElementById('btn-red-op1');
+      const b2 = document.getElementById('btn-red-op2');
+      if (op === 1) {
+        r1.classList.remove('hidden');
+        r2.classList.add('hidden');
+        b1.className = 'px-3.5 py-2 rounded-lg text-xs font-bold border-2 border-emerald-600 bg-emerald-600 text-white shadow-sm transition cursor-pointer';
+        b2.className = 'px-3.5 py-2 rounded-lg text-xs font-bold border-2 border-sky-600 bg-white text-sky-700 hover:bg-sky-50 transition cursor-pointer';
+      } else {
+        r2.classList.remove('hidden');
+        r1.classList.add('hidden');
+        b2.className = 'px-3.5 py-2 rounded-lg text-xs font-bold border-2 border-sky-600 bg-sky-600 text-white shadow-sm transition cursor-pointer';
+        b1.className = 'px-3.5 py-2 rounded-lg text-xs font-bold border-2 border-emerald-600 bg-white text-emerald-700 hover:bg-emerald-50 transition cursor-pointer';
+      }
+    }
+
+    function toggleCapa(clase, visible) {
+      document.querySelectorAll('.' + clase).forEach(el => {
+        el.style.display = visible ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

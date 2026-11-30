@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distribución 2° Piso de Oficinas (50.0 m²: Gerencia + 5 Puestos) — Novamix</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    svg text { font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 p-4 md:p-6">
+
+  <div class="max-w-6xl mx-auto space-y-6">
+    <!-- Encabezado -->
+    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">DISTRIBUCIÓN DEFINITIVA 2° PISO — ESCALERA Y BAÑO EXISTENTES</span>
+          <h1 class="text-xl font-bold text-slate-900 mt-1">Distribución Área de Oficinas 2° Piso (10.00 m × 5.00 m = 50.0 m²): Gerencia + 5 Puestos</h1>
+          <p class="text-xs text-slate-600 mt-1">
+            Distribución arquitectónica del entrepiso: la <strong>llegada de la escalera</strong> se ubica arriba a la izquierda (junto a fachada) y el <strong>Baño P2</strong> en la esquina inferior-izquierda (contra el muro interior de la bodega), organizando los 5 puestos operativos y la Oficina Gerencial.
+          </p>
+        </div>
+        <div class="text-xs bg-emerald-50 border border-emerald-200 rounded-lg px-3.5 py-2.5 space-y-1 shrink-0">
+          <div>• <strong>Oficina Gerencial:</strong> <strong>3.60 × 5.00 m (18.0 m²)</strong> + Mesa juntas 4 p.</div>
+          <div>• <strong>Área Operativa:</strong> <strong>5 Puestos ergonómicos</strong> (isla de 4 + 1 puesto)</div>
+          <div>• <strong>Servicios:</strong> Escalera de acceso + Baño P2 existente + Estación de Café</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLANO ARQUITECTÓNICO A ESCALA (1.00 m = 95 px -> 10.00 m = 950 px, 5.00 m = 475 px) -->
+    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+      <h2 class="text-base font-bold text-slate-800 mb-2">Planta Amoblada a Escala del 2° Piso (10.00 m Ancho × 5.00 m Fondo)</h2>
+
+      <div class="w-full overflow-x-auto">
+        <!-- Origen losa 2° piso: x=115, y=85 | Ancho=950 (x=115..1065), Alto=475 (y=85..560) -->
+        <svg viewBox="0 0 1180 665" class="w-full h-auto bg-slate-50 rounded-lg border border-slate-200">
+          <defs>
+            <marker id="of-dim" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 8 4 L 0 6.8 z" fill="#475569" />
+            </marker>
+            <marker id="of-eye" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 8 4 L 0 6.8 z" fill="#0284c7" />
+            </marker>
+          </defs>
+
+          <!-- Orientación Exterior (Arriba) vs Interior Bodega (Abajo) -->
+          <text x="590" y="24" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="bold">↑ FACHADA FRONTAL EXTERIOR A CALLE (2 grandes ventanales de iluminación y ventilación natural)</text>
+          <text x="590" y="648" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="bold">↓ MURO DIVISORIO INTERIOR HACIA LA BODEGA DE PRODUCCIÓN (Ventana de supervisión y ventanita de Baño P2)</text>
+
+          <!-- Piso general losa 50.0 m² -->
+          <rect x="115" y="85" width="950" height="475" fill="#ffffff" stroke="#1e293b" stroke-width="4" />
+
+          <!-- Retícula sutil cada 1.00 m (95 px) -->
+          <g stroke="#f1f5f9" stroke-width="1">
+            <line x1="210" y1="85" x2="210" y2="560" /><line x1="305" y1="85" x2="305" y2="560" />
+            <line x1="400" y1="85" x2="400" y2="560" /><line x1="495" y1="85" x2="495" y2="560" />
+            <line x1="590" y1="85" x2="590" y2="560" /><line x1="685" y1="85" x2="685" y2="560" />
+            <line x1="780" y1="85" x2="780" y2="560" /><line x1="875" y1="85" x2="875" y2="560" />
+            <line x1="970" y1="85" x2="970" y2="560" />
+            <line x1="115" y1="180" x2="1065" y2="180" /><line x1="115" y1="275" x2="1065" y2="275" />
+            <line x1="115" y1="370" x2="1065" y2="370" /><line x1="115" y1="465" x2="1065" y2="465" />
+          </g>
+
+          <!-- VENTANALES REALES EN FACHADA EXTERIOR (y = 85) -->
+          <rect x="445" y="79" width="232" height="12" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8" />
+          <text x="561" y="72" text-anchor="middle" fill="#0369a1" font-size="9" font-weight="bold">VENTANAL EXTERIOR IZQ. (2.45 m)</text>
+
+          <rect x="770" y="79" width="238" height="12" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8" />
+          <text x="889" y="72" text-anchor="middle" fill="#0369a1" font-size="9" font-weight="bold">VENTANAL EXTERIOR DER. (2.50 m)</text>
+
+          <!-- VENTANAS EN MURO INTERIOR HACIA LA BODEGA (y = 560) -->
+          <!-- Ventanita alta real del Baño P2 hacia bodega (esquina inferior-izquierda, segundo 00:53 del video!) -->
+          <rect x="146" y="554" width="76" height="12" fill="#bae6fd" stroke="#0284c7" stroke-width="1.6" />
+          <text x="184" y="580" text-anchor="middle" fill="#0369a1" font-size="8.3" font-weight="bold">VENTANA BAÑO P2</text>
+
+          <!-- Ventana interior de supervisión hacia la bodega desde Oficina Gerencial -->
+          <rect x="815" y="554" width="145" height="12" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8" />
+          <text x="887.5" y="580" text-anchor="middle" fill="#0369a1" font-size="8.5" font-weight="bold">VENTANA A BODEGA (GERENCIA)</text>
+          <path d="M 887.5,568 L 887.5,612" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#of-eye)" />
+          <text x="887.5" y="625" text-anchor="middle" fill="#0c4a6e" font-size="8.2" font-weight="bold">Control visual directo de Planta y Portón</text>
+
+          <!-- =============================================================== -->
+          <!-- 1. HUECO Y LLEGADA DE ESCALERA (AHORA ARRIBA-IZQ EN ESPEJO!)     -->
+          <!-- Justo donde antes estaba dibujado el baño                        -->
+          <!-- =============================================================== -->
+          <rect x="118" y="88" width="318" height="96" fill="#e2e8f0" stroke="#475569" stroke-width="2" />
+          <!-- Peldaños -->
+          <g stroke="#94a3b8" stroke-width="1.2">
+            <line x1="184" y1="88" x2="184" y2="184" /><line x1="210" y1="88" x2="210" y2="184" />
+            <line x1="236" y1="88" x2="236" y2="184" /><line x1="262" y1="88" x2="262" y2="184" />
+            <line x1="288" y1="88" x2="288" y2="184" /><line x1="314" y1="88" x2="314" y2="184" />
+            <line x1="340" y1="88" x2="340" y2="184" /><line x1="366" y1="88" x2="366" y2="184" />
+            <line x1="392" y1="88" x2="392" y2="184" /><line x1="418" y1="88" x2="418" y2="184" />
+          </g>
+          <!-- Baranda roja de protección del vacío de escalera -->
+          <line x1="118" y1="187" x2="436" y2="187" stroke="#dc2626" stroke-width="3" />
+          <path d="M 195,136 L 424,136" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#of-dim)" />
+          <text x="306" y="126" text-anchor="middle" fill="#1e293b" font-size="9" font-weight="bold">SUBE ESCALERA →</text>
+          <text x="488" y="142" text-anchor="middle" fill="#15803d" font-size="9" font-weight="bold">LLEGADA</text>
+          <text x="488" y="154" text-anchor="middle" fill="#15803d" font-size="8.2">2° PISO</text>
+
+          <!-- =============================================================== -->
+          <!-- 2. BAÑO EXISTENTE P2 (AHORA ABAJO-IZQ EN ESPEJO: 1.45 × 1.80 m) -->
+          <!-- Justo donde antes estaban dibujadas las escaleras                -->
+          <!-- =============================================================== -->
+          <rect x="115" y="389" width="138" height="171" fill="#f0f9ff" stroke="#334155" stroke-width="3" />
+          <!-- Puerta baño (0.75 m) abriendo hacia adentro -->
+          <rect x="249" y="402" width="8" height="52" fill="#ffffff" />
+          <path d="M 253,402 L 205,402 A 48,48 0 0,0 253,450" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2" />
+          <!-- Sanitario y Lavamanos espejados -->
+          <ellipse cx="152" cy="520" rx="14" ry="20" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+          <rect x="138" y="538" width="28" height="11" rx="2" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+          <rect x="195" y="523" width="38" height="26" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+          <text x="184" y="468" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="bold">BAÑO P2</text>
+          <text x="184" y="481" text-anchor="middle" fill="#64748b" font-size="8.2">(Existente)</text>
+
+          <!-- Estación de Café / Agua adosada al muro húmedo del Baño P2 -->
+          <rect x="120" y="340" width="128" height="44" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+          <text x="184" y="360" text-anchor="middle" fill="#92400e" font-size="9" font-weight="bold">ESTACIÓN CAFÉ / AGUA</text>
+          <text x="184" y="373" text-anchor="middle" fill="#b45309" font-size="7.8">(Muro húmedo baño)</text>
+
+          <!-- Columna circular central en eje 5.0m (x=590, y=554) -->
+          <circle cx="590" cy="554" r="10" fill="#ef4444" stroke="#991b1b" stroke-width="1.5" />
+
+          <!-- =============================================================== -->
+          <!-- 3. ÁREA OPEN-SPACE EN ESPEJO: 5 PUESTOS DE TRABAJO              -->
+          <!-- =============================================================== -->
+          <!-- Isla Colaborativa de 4 Puestos (P1 a P4: x=345..591, y=286..414) -->
+          <!-- Puesto 1 (Arriba-Izq) -->
+          <rect x="345" y="286" width="123" height="64" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+          <rect x="385" y="293" width="42" height="10" rx="2" fill="#047857" />
+          <circle cx="406" cy="264" r="14" fill="#d1fae5" stroke="#059669" stroke-width="1.5" />
+          <text x="406" y="326" text-anchor="middle" fill="#064e3b" font-size="9.5" font-weight="bold">PUESTO 1</text>
+          <text x="406" y="338" text-anchor="middle" fill="#047857" font-size="7.8">(1.30 × 0.68 m)</text>
+
+          <!-- Puesto 2 (Arriba-Der) -->
+          <rect x="468" y="286" width="123" height="64" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+          <rect x="508" y="293" width="42" height="10" rx="2" fill="#047857" />
+          <circle cx="529" cy="264" r="14" fill="#d1fae5" stroke="#059669" stroke-width="1.5" />
+          <text x="529" y="326" text-anchor="middle" fill="#064e3b" font-size="9.5" font-weight="bold">PUESTO 2</text>
+          <text x="529" y="338" text-anchor="middle" fill="#047857" font-size="7.8">(1.30 × 0.68 m)</text>
+
+          <!-- Mampara divisoria central de isla -->
+          <line x1="343" y1="350" x2="593" y2="350" stroke="#065f46" stroke-width="3.5" />
+
+          <!-- Puesto 3 (Abajo-Izq) -->
+          <rect x="345" y="350" width="123" height="64" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+          <rect x="385" y="397" width="42" height="10" rx="2" fill="#047857" />
+          <circle cx="406" cy="436" r="14" fill="#d1fae5" stroke="#059669" stroke-width="1.5" />
+          <text x="406" y="377" text-anchor="middle" fill="#064e3b" font-size="9.5" font-weight="bold">PUESTO 3</text>
+          <text x="406" y="389" text-anchor="middle" fill="#047857" font-size="7.8">(1.30 × 0.68 m)</text>
+
+          <!-- Puesto 4 (Abajo-Der) -->
+          <rect x="468" y="350" width="123" height="64" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+          <rect x="508" y="397" width="42" height="10" rx="2" fill="#047857" />
+          <circle cx="529" cy="436" r="14" fill="#d1fae5" stroke="#059669" stroke-width="1.5" />
+          <text x="529" y="377" text-anchor="middle" fill="#064e3b" font-size="9.5" font-weight="bold">PUESTO 4</text>
+          <text x="529" y="389" text-anchor="middle" fill="#047857" font-size="7.8">(1.30 × 0.68 m)</text>
+
+          <!-- Puesto 5 — Coordinación / Calidad (Espejado en zona media-izquierda libre) -->
+          <rect x="145" y="232" width="133" height="64" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+          <rect x="190" y="239" width="44" height="10" rx="2" fill="#047857" />
+          <circle cx="211" cy="210" r="14" fill="#d1fae5" stroke="#059669" stroke-width="1.5" />
+          <text x="211" y="268" text-anchor="middle" fill="#064e3b" font-size="9.5" font-weight="bold">PUESTO 5 (PLANTA)</text>
+          <text x="211" y="281" text-anchor="middle" fill="#047857" font-size="7.8">(1.40 × 0.68 m)</text>
+
+          <!-- Centro de Impresión, Archivo General y Rack Datos/UPS (espejado abajo junto a división) -->
+          <rect x="668" y="350" width="48" height="190" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" />
+          <text x="692" y="445" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="bold" transform="rotate(-90 692 445)">ARCHIVO + IMPRESORA + RACK RED/UPS</text>
+
+          <!-- =============================================================== -->
+          <!-- 4. OFICINA GERENCIAL PRIVADA EN ESPEJO (3.60 m × 5.00 m = 18m²) -->
+          <!-- =============================================================== -->
+          <rect x="723" y="87" width="340" height="471" fill="#f8fafc" fill-opacity="0.6" />
+          <!-- División en Vidrio Templado Acústico 10 mm -->
+          <line x1="723" y1="85" x2="723" y2="180" stroke="#0284c7" stroke-width="4.5" />
+          <line x1="723" y1="270" x2="723" y2="560" stroke="#0284c7" stroke-width="4.5" />
+          <text x="735" y="415" text-anchor="middle" fill="#0369a1" font-size="8.2" font-weight="bold" transform="rotate(-90 735 415)">DIVISIÓN VIDRIO TEMPLADO ACÚSTICO</text>
+
+          <!-- Puerta de Gerencia espejada arriba (0.90 m = 85.5 px, entre y=180 y y=265.5) -->
+          <line x1="723" y1="266" x2="808" y2="266" stroke="#0369a1" stroke-width="2.5" />
+          <path d="M 808,266 A 85,85 0 0,0 723,181" fill="none" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4,2" />
+
+          <!-- Escritorio Gerencial Ejecutivo en L espejado arriba (junto a luz natural exterior) -->
+          <path d="M 855,270 L 1026,270 L 1026,120 L 972,120 L 972,207 L 855,207 Z" fill="#e0f2fe" stroke="#0369a1" stroke-width="2" />
+          <rect x="915" y="213" width="46" height="10" rx="2" fill="#0c4a6e" />
+          <circle cx="935" cy="173" r="18" fill="#bae6fd" stroke="#0369a1" stroke-width="1.8" />
+          <!-- 2 Sillas de visita -->
+          <circle cx="900" cy="297" r="13" fill="#f1f5f9" stroke="#475569" stroke-width="1.4" />
+          <circle cx="955" cy="297" r="13" fill="#f1f5f9" stroke="#475569" stroke-width="1.4" />
+          <text x="936" y="242" text-anchor="middle" fill="#0c4a6e" font-size="10" font-weight="bold">ESCRITORIO GERENCIAL</text>
+          <text x="936" y="255" text-anchor="middle" fill="#0369a1" font-size="8.2">(1.80 × 1.60 m en L)</text>
+
+          <!-- Credenza Gerencial espejada abajo-derecha -->
+          <rect x="1022" y="330" width="38" height="175" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" />
+          <text x="1041" y="417" text-anchor="middle" fill="#334155" font-size="8" font-weight="bold" transform="rotate(-90 1041 417)">CREDENZA GERENCIAL</text>
+
+          <!-- Mesa Redonda de Juntas (4 Personas) espejada abajo junto a ventana de supervisión a bodega -->
+          <circle cx="875" cy="435" r="50" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+          <circle cx="875" cy="368" r="13" fill="#fde68a" stroke="#b45309" stroke-width="1.4" />
+          <circle cx="875" cy="502" r="13" fill="#fde68a" stroke="#b45309" stroke-width="1.4" />
+          <circle cx="808" cy="435" r="13" fill="#fde68a" stroke="#b45309" stroke-width="1.4" />
+          <circle cx="942" cy="435" r="13" fill="#fde68a" stroke="#b45309" stroke-width="1.4" />
+          <text x="875" y="432" text-anchor="middle" fill="#78350f" font-size="9.5" font-weight="bold">MESA JUNTAS</text>
+          <text x="875" y="445" text-anchor="middle" fill="#92400e" font-size="8.2">(4 Personas)</text>
+
+          <text x="894" y="106" text-anchor="middle" fill="#0c4a6e" font-size="11" font-weight="bold">OFICINA GERENCIAL PRIVADA (18.0 m²)</text>
+
+          <!-- COTAS ARQUITECTÓNICAS PRINCIPALES -->
+          <line x1="78" y1="85" x2="78" y2="560" stroke="#475569" stroke-width="1.4" marker-start="url(#of-dim)" marker-end="url(#of-dim)" />
+          <text x="64" y="322" text-anchor="middle" fill="#1e293b" font-size="10.5" font-weight="bold" transform="rotate(-90 64 322)">FONDO TOTAL ENTREPISO: 5.00 m</text>
+
+          <line x1="115" y1="602" x2="723" y2="602" stroke="#059669" stroke-width="1.4" marker-start="url(#of-dim)" marker-end="url(#of-dim)" />
+          <text x="419" y="596" text-anchor="middle" fill="#065f46" font-size="10" font-weight="bold">6.40 m — ÁREA OPERATIVA (5 PUESTOS + ESCALERA + BAÑO P2 = 32.0 m²)</text>
+
+          <line x1="723" y1="602" x2="1065" y2="602" stroke="#0369a1" stroke-width="1.4" marker-start="url(#of-dim)" marker-end="url(#of-dim)" />
+          <text x="894" y="596" text-anchor="middle" fill="#0c4a6e" font-size="10" font-weight="bold">3.60 m — OFICINA GERENCIAL (18.0 m²)</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

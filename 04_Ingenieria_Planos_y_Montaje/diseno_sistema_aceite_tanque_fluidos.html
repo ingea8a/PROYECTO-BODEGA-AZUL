@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingeniería de Detalle — Sistema de Pesaje e Inyección de Aceite ("Tanque de Fluidos" Inox) | NOVAMIX</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    svg text { font-family: system-ui, -apple-system, sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 p-4 md:p-6">
+
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- ENCABEZADO -->
+    <div class="bg-white border-2 border-amber-400 rounded-2xl p-5 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900">ESQUEMA TÉCNICO DEFINITIVO — SISTEMA DE ACEITE</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">CAPACIDAD ÚTIL: 30 kg (30 L, ρ = 1.0) | PRESIÓN: 6 BAR (87 PSI)</span>
+        </div>
+        <h1 class="text-xl md:text-2xl font-bold text-slate-900 mt-1">
+          Sistema de Pesaje e Inyección Neumática de Aceite ("Tanque de Fluidos" Compacto 30 kg / 6 bar)
+        </h1>
+        <p class="text-xs text-slate-600 mt-1">
+          Recipiente compacto en acero inoxidable (<code>~48 L</code> geométricos para <code>30 kg</code> de aceite + colchón de aire a <code>6 bar</code>), montado sobre 4 celdas de carga junto a su tablero digital. Montaje eléctrico y calibración en <strong>3 días</strong> (<code>1d</code> eléctrico + <code>1d</code> programación + <code>1d</code> pesaje y calibración).
+        </p>
+      </div>
+      <div class="no-print shrink-0">
+        <button onclick="window.print()" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white shadow cursor-pointer">
+          🖨️ Imprimir / Guardar PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BLOQUE 1: FOTOS REALES DEL SISTEMA ("TANQUE DE FLUIDOS" + TABLERO)     -->
+    <!-- ===================================================================== -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+      <div class="border-b border-slate-200 pb-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-700">1. Referencia Real del Equipo a Instalar</span>
+        <h2 class="text-lg font-bold text-slate-900">Fotografías del "Tanque de Fluidos" en Inox y su Tablero de Control de Peso y Válvulas</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Foto 1: Tanque de Fluidos -->
+        <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 flex flex-col">
+          <div class="bg-slate-900 text-white px-4 py-2 text-xs font-bold flex items-center justify-between">
+            <span>A. Recipiente Cilindro-Cónico Inox ("TANQUE DE FLUIDOS")</span>
+            <span class="bg-amber-500 text-slate-950 px-2 py-0.5 rounded text-[10px] font-extrabold">4 Celdas de Peso</span>
+          </div>
+          <div class="p-3 flex-1 flex items-center justify-center bg-slate-900/5">
+            <img src=".user_uploaded/media_1793825873768_106a4216.jpg" alt="Tanque de Fluidos en Acero Inoxidable sobre 4 Celdas de Carga" class="max-h-[460px] w-auto rounded-lg shadow border border-slate-300 object-contain" />
+          </div>
+          <div class="p-3 text-xs text-slate-700 bg-white border-t border-slate-200 space-y-1">
+            <div>• <strong>Estructura de soporte:</strong> Base metálica amarilla/negra en voladizo donde apoyan las <strong>4 patas inox sobre sus 4 celdas de carga</strong>.</div>
+            <div>• <strong>Cabezal superior:</strong> Válvulas neumáticas (actuadores rojos) de carga de aceite, presurizado y despresurizado + presostato (azul), manómetro y válvula de seguridad.</div>
+            <div>• <strong>Cono inferior:</strong> Válvula neumática de descarga seguida de <strong>salida en "Y"</strong> (línea a flauta de mezcladora + línea de retorno con llave manual naranja).</div>
+          </div>
+        </div>
+
+        <!-- Foto 2: Tablero Eléctrico e Indicador de Peso -->
+        <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 flex flex-col">
+          <div class="bg-slate-900 text-white px-4 py-2 text-xs font-bold flex items-center justify-between">
+            <span>B. Tablero Eléctrico de Control de Válvulas e Indicador de Peso</span>
+            <span class="bg-sky-400 text-slate-950 px-2 py-0.5 rounded text-[10px] font-extrabold">Indicador Digital + Mandos</span>
+          </div>
+          <div class="p-3 flex-1 flex items-center justify-center bg-slate-900/5">
+            <img src=".user_uploaded/media_1793825873851_df6bc4d2.jpg" alt="Tablero Eléctrico del Tanque de Fluidos con Indicador de Peso" class="max-h-[460px] w-auto rounded-lg shadow border border-slate-300 object-contain" />
+          </div>
+          <div class="p-3 text-xs text-slate-700 bg-white border-t border-slate-200 space-y-1">
+            <div>• <strong>Indicador Digital (arriba):</strong> Recibe la señal de la caja sumadora de las <strong>4 celdas de peso</strong> y controla los puntos de corte del bache.</div>
+            <div>• <strong>Mandos en puerta (6 estaciones):</strong>
+              <code>Presurizado de Tanque</code> (Amarillo),
+              <code>Adición de Aceite a Mezcladora</code> (Verde + Selector Manual/Auto),
+              <code>Despresurizado de Tanque</code> (Rojo) y
+              <code>Adición de Aceite a Tanque</code> (Azul).
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BLOQUE 2: ESQUEMA P&ID VISUAL CON LOS 10 COMPONENTES NUMERADOS         -->
+    <!-- ===================================================================== -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+      <div class="border-b border-slate-200 pb-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">2. Esquema Técnico Numerado (1 al 10)</span>
+        <h2 class="text-lg font-bold text-slate-900">Arquitectura de los 10 Componentes del Sistema de Pesaje e Inyección de Aceite</h2>
+      </div>
+
+      <svg viewBox="0 0 1100 540" class="w-full h-auto bg-slate-50 rounded-xl border border-slate-200">
+        <defs>
+          <marker id="arr-oil" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+          </marker>
+          <marker id="arr-air" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+          </marker>
+          <marker id="arr-ret" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c" />
+          </marker>
+        </defs>
+
+        <!-- =============================================================== -->
+        <!-- [10] BANCO DE ISOTANQUES (EN RACK SERVICIOS A PISO)             -->
+        <!-- =============================================================== -->
+        <rect x="30" y="340" width="185" height="165" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+        <circle cx="52" cy="362" r="14" fill="#d97706" />
+        <text x="52" y="367" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">10</text>
+        <text x="128" y="366" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="bold">BANCO DE ISOTANQUES</text>
+        <!-- 2 Isotanques dibujados -->
+        <rect x="46" y="382" width="70" height="72" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.8" />
+        <text x="81" y="418" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="bold">ISOTANQUE 1</text>
+        <text x="81" y="432" text-anchor="middle" fill="#92400e" font-size="8.5">(1,000 L)</text>
+        <rect x="128" y="382" width="70" height="72" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.8" />
+        <text x="163" y="418" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="bold">ISOTANQUE 2</text>
+        <text x="163" y="432" text-anchor="middle" fill="#92400e" font-size="8.5">(Reserva)</text>
+        <!-- Bomba de trasiego -->
+        <circle cx="122" cy="480" r="14" fill="#b45309" stroke="#78350f" stroke-width="2" />
+        <text x="122" y="484" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="bold">BOMBA</text>
+
+        <!-- Línea de bombeo de aceite desde Banco de Isotanques hasta Válvula Superior [2] -->
+        <path d="M 136,480 L 240,480 L 240,95 L 620,95" fill="none" stroke="#d97706" stroke-width="4" marker-end="url(#arr-oil)" />
+        <text x="228" y="290" text-anchor="middle" fill="#b45309" font-size="10" font-weight="bold" transform="rotate(-90 228 290)">Línea de Carga de Aceite (Manguera / Tubería 1") →</text>
+
+        <!-- Red Superior de Aire Comprimido (90 PSI desde Compresor 15 HP) -->
+        <line x1="270" y1="36" x2="820" y2="36" stroke="#0284c7" stroke-width="4.5" />
+        <text x="415" y="25" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="bold">💨 RED DE AIRE COMPRIMIDO (90 PSI desde Compresor 15 HP + Unidad FRL)</text>
+        <path d="M 555,36 L 555,82" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arr-air)" />
+
+        <!-- =============================================================== -->
+        <!-- [7] TABLERO ELÉCTRICO CON INDICADOR DE PESO                     -->
+        <!-- =============================================================== -->
+        <rect x="275" y="135" width="160" height="175" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="2.5" />
+        <circle cx="297" cy="157" r="14" fill="#1e293b" />
+        <text x="297" y="162" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">7</text>
+        <text x="366" y="156" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="bold">TABLERO ELÉCTRICO</text>
+        <text x="366" y="169" text-anchor="middle" fill="#334155" font-size="9" font-weight="bold">CONTROL VÁLVULAS Y PESO</text>
+        <!-- Display Indicador de Peso -->
+        <rect x="310" y="180" width="90" height="28" rx="3" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.5" />
+        <text x="355" y="199" text-anchor="middle" fill="#93c5fd" font-family="monospace" font-size="13" font-weight="bold">030.0 kg</text>
+        <!-- 6 Botones/Pilotos como en la foto -->
+        <circle cx="318" cy="235" r="8" fill="#eab308" stroke="#713f12" stroke-width="1.2" />
+        <circle cx="355" cy="235" r="8" fill="#16a34a" stroke="#14532d" stroke-width="1.2" />
+        <circle cx="392" cy="235" r="8" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2" />
+        <circle cx="318" cy="268" r="8" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2" />
+        <circle cx="355" cy="268" r="8" fill="#1e293b" stroke="#0f172a" stroke-width="1.2" />
+        <circle cx="392" cy="268" r="8" fill="#22c55e" stroke="#14532d" stroke-width="1.2" />
+        <text x="355" y="295" text-anchor="middle" fill="#475569" font-size="8.5" font-weight="bold">Presuriz. | Adición | Despresuriz.</text>
+
+        <!-- Coraza liquid-tight desde Tablero [7] a Celdas [8] y Electroválvulas -->
+        <path d="M 435,200 L 485,200" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="5,3" />
+        <path d="M 355,310 L 355,365 L 478,365" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="5,3" />
+        <text x="415" y="357" text-anchor="middle" fill="#475569" font-size="8.5" font-weight="bold">Señal 4 Celdas Peso</text>
+
+        <!-- =============================================================== -->
+        <!-- CUERPO DEL "TANQUE DE FLUIDOS" EN ACERO INOXIDABLE              -->
+        <!-- =============================================================== -->
+        <!-- Domo + Cilindro superior + Cono inferior -->
+        <path d="M 490,155 Q 555,130 620,155 L 620,255 L 555,335 L 490,255 Z" fill="#e2e8f0" stroke="#475569" stroke-width="3" />
+        <text x="555" y="188" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="bold">TANQUE DE FLUIDOS</text>
+        <text x="555" y="206" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="bold">30 kg Aceite (30 L)</text>
+        <text x="555" y="222" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="bold">Presión: 6 bar (87 PSI)</text>
+        <text x="555" y="237" text-anchor="middle" fill="#475569" font-size="9" font-weight="bold">Inox Ø35×67 cm (48 L tot.)</text>
+
+        <!-- =============================================================== -->
+        <!-- [6] NIPLE EN "Y" PARA MANÓMETRO Y PRESOSTATO (ARRIBA IZQ.)      -->
+        <!-- =============================================================== -->
+        <path d="M 508,146 L 508,118 L 492,102 M 508,118 L 524,102" fill="none" stroke="#334155" stroke-width="3" />
+        <!-- Presostato (caja azul) -->
+        <rect x="472" y="80" width="28" height="22" rx="2" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5" />
+        <text x="486" y="94" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="bold">PRES.</text>
+        <!-- Manómetro -->
+        <circle cx="526" cy="90" r="11" fill="#ffffff" stroke="#1e293b" stroke-width="1.8" />
+        <line x1="526" y1="90" x2="532" y2="83" stroke="#dc2626" stroke-width="1.5" />
+        <circle cx="452" cy="90" r="13" fill="#2563eb" />
+        <text x="452" y="95" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="bold">6</text>
+        <text x="435" y="70" text-anchor="end" fill="#1e3a8a" font-size="9.5" font-weight="bold">Niple en "Y": Presostato + Manómetro</text>
+
+        <!-- =============================================================== -->
+        <!-- [4] VÁLVULA DE PRESURIZADO (ARRIBA CENTRO-IZQ.)                 -->
+        <!-- =============================================================== -->
+        <line x1="548" y1="140" x2="548" y2="85" stroke="#475569" stroke-width="3.5" />
+        <rect x="536" y="82" width="24" height="16" rx="2" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5" />
+        <circle cx="548" cy="62" r="13" fill="#0284c7" />
+        <text x="548" y="67" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="bold">4</text>
+        <text x="548" y="48" text-anchor="middle" fill="#0369a1" font-size="9" font-weight="bold">Válv. Presurizado</text>
+
+        <!-- =============================================================== -->
+        <!-- [3] VÁLVULA DE DESPRESURIZADO (ARRIBA CENTRO-DER.)              -->
+        <!-- =============================================================== -->
+        <line x1="572" y1="140" x2="572" y2="105" stroke="#475569" stroke-width="3.5" />
+        <rect x="562" y="92" width="22" height="15" rx="2" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5" />
+        <path d="M 572,92 L 592,68" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="3,2" />
+        <circle cx="602" cy="60" r="13" fill="#dc2626" />
+        <text x="602" y="65" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="bold">3</text>
+        <text x="668" y="63" text-anchor="start" fill="#991b1b" font-size="9.5" font-weight="bold">Válv. Despresurizado (Alivio Aire)</text>
+
+        <!-- =============================================================== -->
+        <!-- [2] VÁLVULA DE CARGA DE ACEITE (ARRIBA DERECHA)                 -->
+        <!-- =============================================================== -->
+        <path d="M 588,144 L 588,95 L 625,95" fill="none" stroke="#475569" stroke-width="4" />
+        <rect x="615" y="82" width="28" height="20" rx="3" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5" />
+        <circle cx="662" cy="92" r="13" fill="#d97706" />
+        <text x="662" y="97" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="bold">2</text>
+        <text x="682" y="96" text-anchor="start" fill="#92400e" font-size="10" font-weight="bold">Válvula Superior de Carga de Aceite (Actuada)</text>
+
+        <!-- =============================================================== -->
+        <!-- [5] NIPLE PARA VÁLVULA DE EMERGENCIA SOBREPRESIÓN               -->
+        <!-- =============================================================== -->
+        <path d="M 608,150 L 608,125 L 635,125" fill="none" stroke="#b45309" stroke-width="3" />
+        <rect x="635" y="116" width="18" height="18" rx="2" fill="#f59e0b" stroke="#78350f" stroke-width="1.5" />
+        <circle cx="672" cy="125" r="13" fill="#b45309" />
+        <text x="672" y="130" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="bold">5</text>
+        <text x="692" y="129" text-anchor="start" fill="#78350f" font-size="9.5" font-weight="bold">Niple + Válvula Emergencia Sobrepresión</text>
+
+        <!-- =============================================================== -->
+        <!-- [8] 4 PATAS QUE LLEGAN A SU RESPECTIVA CELDA DE PESO            -->
+        <!-- =============================================================== -->
+        <!-- Base Amarilla/Negra en Voladizo -->
+        <rect x="448" y="388" width="214" height="16" rx="2" fill="#eab308" stroke="#1e293b" stroke-width="2" />
+        <!-- 4 Patas Inox + 4 Celdas de Carga -->
+        <line x1="494" y1="250" x2="468" y2="376" stroke="#64748b" stroke-width="5" />
+        <line x1="525" y1="285" x2="510" y2="376" stroke="#94a3b8" stroke-width="4" />
+        <line x1="585" y1="285" x2="600" y2="376" stroke="#94a3b8" stroke-width="4" />
+        <line x1="616" y1="250" x2="642" y2="376" stroke="#64748b" stroke-width="5" />
+        <!-- 4 Celdas de Peso en la base -->
+        <rect x="456" y="376" width="24" height="12" fill="#10b981" stroke="#064e3b" stroke-width="1.5" />
+        <rect x="498" y="376" width="24" height="12" fill="#10b981" stroke="#064e3b" stroke-width="1.5" />
+        <rect x="588" y="376" width="24" height="12" fill="#10b981" stroke="#064e3b" stroke-width="1.5" />
+        <rect x="630" y="376" width="24" height="12" fill="#10b981" stroke="#064e3b" stroke-width="1.5" />
+        <circle cx="682" cy="382" r="13" fill="#059669" />
+        <text x="682" y="387" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="bold">8</text>
+        <text x="702" y="386" text-anchor="start" fill="#065f46" font-size="10" font-weight="bold">4 Patas Inox sobre sus 4 Celdas de Peso</text>
+
+        <!-- =============================================================== -->
+        <!-- [1] VÁLVULA INFERIOR DE SALIDA PARA ENTREGA DE ACEITE           -->
+        <!-- =============================================================== -->
+        <line x1="555" y1="335" x2="555" y2="418" stroke="#475569" stroke-width="4" />
+        <rect x="537" y="346" width="36" height="22" rx="3" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.6" />
+        <circle cx="515" cy="356" r="13" fill="#dc2626" />
+        <text x="515" y="361" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="bold">1</text>
+        <text x="555" y="360" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="bold">DESC.</text>
+
+        <!-- =============================================================== -->
+        <!-- [9] SALIDA EN "Y" DESPUÉS DE VÁLVULA DE DESCARGA                -->
+        <!-- (Rama 1: Entrega a Mezcladora | Rama 2: Retorno)                -->
+        <!-- =============================================================== -->
+        <path d="M 555,418 L 525,442 L 525,485" fill="none" stroke="#d97706" stroke-width="4.5" />
+        <path d="M 555,418 L 585,442 L 585,505" fill="none" stroke="#ea580c" stroke-width="4" />
+        <!-- Llave manual naranja en rama de retorno -->
+        <circle cx="585" cy="456" r="7" fill="#f97316" stroke="#9a3412" stroke-width="1.5" />
+
+        <circle cx="555" cy="452" r="13" fill="#7c2d12" />
+        <text x="555" y="457" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="bold">9</text>
+        <text x="605" y="458" text-anchor="start" fill="#7c2d12" font-size="10" font-weight="bold">Salida en "Y" bajo Descarga:</text>
+        <text x="605" y="472" text-anchor="start" fill="#b45309" font-size="9.5" font-weight="bold">• Rama 1: Entrega a Mezcladora (Flauta)</text>
+        <text x="605" y="486" text-anchor="start" fill="#ea580c" font-size="9.5" font-weight="bold">• Rama 2: Línea de Retorno al Isotanque</text>
+
+        <!-- Recorrido Rama 1 hacia la Flauta Interna de la Mezcladora -->
+        <path d="M 525,485 L 855,485 L 855,310" fill="none" stroke="#d97706" stroke-width="4.5" marker-end="url(#arr-oil)" />
+        <!-- Recorrido Rama 2 de Retorno hacia el Banco de Isotanques -->
+        <path d="M 585,505 L 165,505" fill="none" stroke="#ea580c" stroke-width="3" stroke-dasharray="7,4" marker-end="url(#arr-ret)" />
+        <text x="375" y="522" text-anchor="middle" fill="#c2410c" font-size="9.5" font-weight="bold">← Línea 2 de la "Y": Retorno de Aceite al Banco de Isotanques</text>
+
+        <!-- MEZCLADORA GRANDE CON FLAUTA DE ASPERSIÓN -->
+        <rect x="815" y="190" width="245" height="125" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5" />
+        <text x="937" y="218" text-anchor="middle" fill="#0c4a6e" font-size="12" font-weight="bold">MEZCLADORA GRANDE (1,600 kg)</text>
+        <!-- Flauta interna -->
+        <line x1="840" y1="252" x2="1035" y2="252" stroke="#b45309" stroke-width="5" />
+        <g stroke="#d97706" stroke-width="2" stroke-dasharray="3,2">
+          <line x1="860" y1="255" x2="852" y2="288" /><line x1="895" y1="255" x2="887" y2="288" />
+          <line x1="930" y1="255" x2="922" y2="288" /><line x1="965" y1="255" x2="957" y2="288" />
+          <line x1="1000" y1="255" x2="992" y2="288" /><line x1="1025" y1="255" x2="1017" y2="288" />
+        </g>
+        <text x="937" y="303" text-anchor="middle" fill="#92400e" font-size="10" font-weight="bold">Flauta Interna de Aspersión Homogénea</text>
+      </svg>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BLOQUE 3: DIMENSIONAMIENTO DEL TANQUE PEQUEÑO (30 kg / 6 BAR) Y LÍNEAS -->
+    <!-- ===================================================================== -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+      <div class="border-b border-slate-200 pb-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-700">3. Cálculo del Tanque Compacto (30 kg / 6 bar), Tiempos y Distancias</span>
+        <h2 class="text-lg font-bold text-slate-900">Dimensionamiento para 30 kg de Aceite (ρ = 1.0 kg/L) Presurizado a 6 bar (87 PSI)</h2>
+      </div>
+
+      <!-- Tarjetas de Dimensionamiento del Tanque Pequeño -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="border-2 border-emerald-200 rounded-xl p-4 bg-emerald-50/40 space-y-1.5">
+          <div class="font-bold text-emerald-950 text-sm">📐 1. Geometría del Tanque Pequeño (48 L)</div>
+          <div>• <strong>Masa / Volumen útil por bache:</strong> <code>30 kg</code> de aceite (<code>ρ = 1.0 kg/L</code> → <strong>30.0 Litros</strong> de aceite).</div>
+          <div>• <strong>Colchón superior de aire (6 bar):</strong> <code>+18.0 Litros</code> libres arriba → <strong>Volumen total = 48 Litros</strong>.</div>
+          <div>• <strong>Diámetro del cilindro (Ø):</strong> <strong>350 mm (35 cm)</strong>.</div>
+          <div>• <strong>Altura cilindro + cono:</strong> <code>380 mm</code> (cilindro) + <code>220 mm</code> (cono 60°) + <code>70 mm</code> (domo) = <strong>670 mm (67 cm) de cuerpo</strong> (<code>~1.15 m</code> alto total con patas y válvulas).</div>
+        </div>
+
+        <div class="border-2 border-sky-200 rounded-xl p-4 bg-sky-50/40 space-y-1.5">
+          <div class="font-bold text-sky-950 text-sm">💨 2. Presión de Trabajo (6 bar = 87 PSI)</div>
+          <div>• <strong>Presión de presurizado:</strong> <strong>6.0 bar (87 PSI)</strong> inyectados por la válvula superior [4].</div>
+          <div>• <strong>Espesor pared Inox AISI 304:</strong> Lámina de <strong>3.0 mm (Calibre 11 / 1/8")</strong> con cordón sanitario TIG.</div>
+          <div>• <strong>Seguridad en domo:</strong> Presostato [6] regulado a <code>6.0 bar</code> + Válvula de emergencia [5] tarada a <strong>7.0 bar (100 PSI)</strong>.</div>
+          <div>• <strong>Celdas de peso [8]:</strong> 4 celdas de <code>50 kg c/u</code> (capacidad bruta <code>200 kg</code> para <code>~25 kg</code> tara tanque + <code>30 kg</code> aceite).</div>
+        </div>
+
+        <div class="border-2 border-purple-200 rounded-xl p-4 bg-purple-50/40 space-y-1.5">
+          <div class="font-bold text-purple-950 text-sm">⏱️ 3. Tiempo de Intervención (3 Días)</div>
+          <div>• <strong>Día 1 (Eléctrico Tanque de Fluidos):</strong> Montaje del tablero propio [7], acometida desde <code>T-MZ</code> y conexión de las 4 válvulas y presostato.</div>
+          <div>• <strong>Día 2 (Programación):</strong> Configuración de lógica de llenado, corte por peso, presurizado a <code>6 bar</code>, descarga y despresurizado.</div>
+          <div>• <strong>Día 3 (Pesaje y Calibración):</strong> Ajuste de las 4 celdas de carga con masas patrón (<code>0 a 30 kg</code>) y prueba real de bache.</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2">
+          <div class="font-bold text-slate-900 text-sm border-b border-slate-200 pb-1.5">
+            🔩 Componentes del Tanque Inox (Puntos 1 al 8)
+          </div>
+          <ol class="list-decimal list-inside space-y-1.5 text-slate-700">
+            <li><strong>Válvula inferior de salida (entrega):</strong> Válvula inox con actuador neumático rojo bajo el cono para descarga rápida hacia la "Y".</li>
+            <li><strong>Válvula superior de carga de aceite:</strong> Válvula inox con actuador neumático rojo a la llegada de la línea de bombeo desde isotanques.</li>
+            <li><strong>Válvula superior de despresurizado:</strong> Actuador neumático que abre el desfogue de aire para permitir el llenado sin contrapresión y aliviar al final del ciclo.</li>
+            <li><strong>Válvula superior de presurizado:</strong> Inyecta el colchón de aire comprimido a <code>6 bar (87 PSI)</code> en la parte alta del tanque cerrado para empujar los <code>30 kg</code> de aceite.</li>
+            <li><strong>Niple para válvula de emergencia (sobrepresión):</strong> Válvula mecánica de alivio calibrada a <code>7 bar</code> por seguridad en el domo superior.</li>
+            <li><strong>Niple en "Y" para manómetro y presostato:</strong> Lectura visual de presión (<code>0–10 bar</code>) + corte/permisivo eléctrico por presostato (caja azul).</li>
+            <li><strong>Tablero eléctrico con indicador de peso:</strong> Alimentado a <code>110V AC</code> desde el tablero de la torre (<code>4 m</code> de cable <code>3×14 AWG</code>), comanda las electroválvulas y la bomba según el peso programado (<code>30 kg</code>).</li>
+            <li><strong>4 Patas sobre 4 Celdas de Peso:</strong> Apoyadas sobre la plataforma amarilla/negra en voladizo; van a la caja sumadora y de ahí al indicador digital del tablero (<code>3 m</code> de cable apantallado).</li>
+          </ol>
+        </div>
+
+        <div class="border border-amber-200 rounded-xl p-4 bg-amber-50/40 space-y-2.5">
+          <div class="font-bold text-amber-950 text-sm border-b border-amber-200 pb-1.5">
+            📏 Distancias de Tuberías y Cables (Puntos 9 y 10)
+          </div>
+          <ul class="space-y-2 text-slate-700">
+            <li>
+              <strong>9A. Salida en "Y" — Rama 1 (Entrega a Flauta de Mezcladora):</strong><br/>
+              Sale debajo de la válvula de descarga del cono y entra directo a la flauta de aspersión interna de la mezcladora grande → <strong>4.5 metros de línea hidráulica 1"</strong>.
+            </li>
+            <li>
+              <strong>9B. Salida en "Y" — Rama 2 (Retorno al Banco de Isotanques):</strong><br/>
+              Segunda salida de la "Y" (con válvula manual de paso) que regresa al banco de isotanques por el puente aéreo (<code>+4.60 m</code>) → <strong>10 metros en Opción 1</strong> / <strong>9 metros en Opción 2</strong>.
+            </li>
+            <li>
+              <strong>10. Banco de Isotanques + Bomba → Válvula Superior de Carga [2]:</strong><br/>
+              Sube desde el rack de servicios a piso (<code>R-07</code> en Op. 1 / <code>R-13</code> en Op. 2), cruza por el puente aéreo (<code>+4.60 m</code>) y entra a la válvula superior de carga del tanque → <strong>10 metros de línea de impulsión 1" en Opción 1</strong> (<strong>9 metros en Opción 2</strong>).
+            </li>
+            <li>
+              <strong>• Red Neumática al Cabezal de Válvulas [1, 2, 3 y 4]:</strong><br/>
+              Derivación de <code>1/2"</code> desde la bajante de aire comprimido en la plataforma hasta el manifold de electroválvulas y actuadores rojos → <strong>3 metros de tubería + 6 metros de manguera poliuretano Ø 8/10 mm</strong>.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

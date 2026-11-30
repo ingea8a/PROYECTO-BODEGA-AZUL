@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diseño del Sistema de Dosificación (Doble Tornillo) y Llenado de Big Bags — Novamix / Pesa Pack</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    svg text { font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 p-4 md:p-6">
+
+  <div class="max-w-6xl mx-auto space-y-6">
+    <!-- Encabezado General del Sistema Big Bag -->
+    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">CONCEPTO DEFINIDO EN REUNIÓN CON PROVEEDOR (ANDRÉS FELIPE BEDOYA — PESA PACK)</span>
+          <h1 class="text-xl font-bold text-slate-900 mt-1">Sistema de Llenado de Big Bags con Doble Tornillo Dosificador Adelantado</h1>
+          <p class="text-xs text-slate-600 mt-1">
+            Utiliza el <strong>mismo principio de doble tornillo dosificador (Grueso + Afinado) de las ensacadoras</strong> acoplado justo debajo de la <strong>Tolva Piramidal de 1,600 kg (+2,540 mm)</strong>, lo que <strong>adelanta la estación de llenado hacia el frente del mueble</strong> y elimina cualquier limitación de altura con la tolva o el techo.
+          </p>
+        </div>
+        <div class="text-xs bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 space-y-1 shrink-0">
+          <div>• <strong>Dosificación bajo tolva:</strong> <strong>2 Tornillos Dosificadores</strong> (Grueso + Fino) que adelantan la descarga</div>
+          <div>• <strong>Boca de llenado:</strong> <strong>Válvula Mariposa Bray Ø12"</strong> + Actuador Neumático + Manguilla Látex Ø12"</div>
+          <div>• <strong>Estación adelantada:</strong> Alto <strong>2,766 mm</strong> × Ancho <strong>2,500 mm</strong> (4 Resortes Goodyear + Mesa Vibrante)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- VISTA 1: CORTE LATERAL CONSTRUCTIVO A ESCALA REAL (0.085 px / mm)       -->
+    <!-- ======================================================================= -->
+    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+      <h2 class="text-base font-bold text-slate-800 mb-1">1. Corte Lateral Constructivo: Doble Tornillo Bajo Tolva (+2,540 mm) Adelantando la Estación Big Bag (2,766 mm)</h2>
+      <p class="text-xs text-slate-600 mb-3">
+        Al colocar el <strong>cabezal de 2 tornillos dosificadores justo debajo de la brida de la tolva (+2,540 mm)</strong> proyectado hacia adelante, la estación de llenado de Big Bags (que mide <strong>2,766 mm</strong> a los cilindros de ganchos más los <strong>825 mm</strong> del cuello con válvula <code>Bray Ø12"</code>) queda <strong>adelantada fuera de la tolva</strong>, aprovechando la altura libre de la bodega sin interferencias.
+      </p>
+
+      <div class="w-full overflow-x-auto">
+        <!-- Escala exacta: 1.00 m (1000 mm) = 85 px | Piso ±0.000 m en y = 535 -->
+        <svg viewBox="0 0 1180 610" class="w-full h-auto bg-slate-50 rounded-lg border border-slate-200">
+          <defs>
+            <marker id="bb-slate" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 8 4 L 0 6.8 z" fill="#475569" />
+            </marker>
+            <marker id="bb-sky" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 8 4 L 0 6.8 z" fill="#0369a1" />
+            </marker>
+            <marker id="bb-green" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1.2 L 8 4 L 0 6.8 z" fill="#059669" />
+            </marker>
+            <pattern id="floor-hatch" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="12" stroke="#cbd5e1" stroke-width="2" />
+            </pattern>
+          </defs>
+
+          <!-- PISO INDUSTRIAL DE CONCRETO (±0.000 m en y = 535) -->
+          <rect x="30" y="535" width="840" height="22" fill="url(#floor-hatch)" />
+          <line x1="30" y1="535" x2="870" y2="535" stroke="#1e293b" stroke-width="2.5" />
+          <text x="865" y="551" text-anchor="end" fill="#334155" font-size="9.5" font-weight="bold">N.P.T. ±0.000 m (Piso Bodega — Platinas Anclaje 140×130 mm, 2×Ø19 mm)</text>
+
+          <!-- =============================================================== -->
+          <!-- ESTRUCTURA EXISTENTE DEL MUEBLE Y MEZCLADORA GRANDE (IZQUIERDA) -->
+          <!-- =============================================================== -->
+          <!-- Suplemento inferior rojo 871 mm (74 px: y=461 a 535) -->
+          <rect x="78" y="461" width="17" height="74" fill="#dc2626" stroke="#991b1b" stroke-width="1.2" />
+          <rect x="282" y="461" width="17" height="74" fill="#dc2626" stroke="#991b1b" stroke-width="1.2" />
+          <!-- Fuste gris oscuro columnas -->
+          <rect x="78" y="165" width="17" height="296" fill="#475569" stroke="#1e293b" stroke-width="1.2" />
+          <rect x="282" y="165" width="17" height="296" fill="#475569" stroke="#1e293b" stroke-width="1.2" />
+
+          <!-- Travesaño estructural lateral a +3,440 mm (y=242.6) -->
+          <rect x="78" y="235" width="221" height="10" fill="#64748b" stroke="#334155" stroke-width="1" />
+          <!-- Pie de amigo frontal -->
+          <line x1="299" y1="238" x2="365" y2="165" stroke="#475569" stroke-width="4" />
+
+          <!-- Plataforma / Piso Mezzanine a +4,442 mm (y=157.4) -->
+          <rect x="50" y="157.4" width="320" height="10" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.4" />
+          <!-- Baranda amarilla frontal (+1,000 mm -> y=72.4 a 157.4) -->
+          <line x1="368" y1="72.4" x2="368" y2="157.4" stroke="#eab308" stroke-width="3.2" />
+          <line x1="52" y1="72.4" x2="368" y2="72.4" stroke="#eab308" stroke-width="2.5" />
+          <line x1="52" y1="115" x2="368" y2="115" stroke="#eab308" stroke-width="1.8" />
+
+          <!-- MEZCLADORA GRANDE ARRIBA EN PLATAFORMA -->
+          <rect x="196.9" y="72.4" width="106.2" height="85.0" rx="4" fill="#bae6fd" stroke="#0369a1" stroke-width="2" />
+          <circle cx="250.0" cy="130.2" r="7" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.5" />
+          <text x="250" y="92" text-anchor="middle" fill="#0c4a6e" font-size="9.5" font-weight="bold">MEZCLADORA 1,600 kg</text>
+          <text x="250" y="105" text-anchor="middle" fill="#075985" font-size="8.2">(Sobre Plataforma +4.44 m)</text>
+
+          <!-- TOLVA PULMÓN PIRAMIDAL EXISTENTE DE 1,600 kg (Altura 1,902 mm: de y=167.4 a y=319.1 [+2,540 mm]) -->
+          <polygon points="198,167.4 302,167.4 268,319.1 232,319.1" fill="#cbd5e1" stroke="#334155" stroke-width="2" />
+          <!-- Brida existente a +2,540 mm -->
+          <rect x="226" y="316.5" width="48" height="5" fill="#1e293b" />
+          <text x="250" y="218" text-anchor="middle" fill="#1e293b" font-size="9" font-weight="bold">TOLVA PULMÓN</text>
+          <text x="250" y="230" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="600">1,600 kg (Piramidal)</text>
+          <text x="250" y="298" text-anchor="middle" fill="#0f172a" font-size="7.8" font-weight="bold">Brida +2,540 mm</text>
+
+          <!-- =============================================================== -->
+          <!-- ① Y ② CABEZAL DE DOBLE TORNILLO DOSIFICADOR BAJO LA TOLVA       -->
+          <!-- (Mismo principio de las ensacadoras Pesa Pack: Grueso + Fino)   -->
+          <!-- =============================================================== -->
+          <!-- ① Caja de transición bridada bajo la tolva (+2,540 mm) -->
+          <polygon points="228,321.5 272,321.5 268,342 232,342" fill="#a7f3d0" stroke="#059669" stroke-width="1.6" />
+
+          <!-- ② Dos Tornillos Dosificadores Paralelos/Superpuestos (Grueso + Afinado) que adelantan el montaje -->
+          <g>
+            <!-- Tornillo Dosificador 1 (Grueso) + Tornillo Dosificador 2 (Afinado) proyectando hacia adelante (x=232 a x=458) -->
+            <polygon points="232,332 458,256 462,272 235,348" fill="#34d399" stroke="#047857" stroke-width="1.8" />
+            <polygon points="235,345 460,269 463,281 238,357" fill="#6ee7b7" stroke="#047857" stroke-width="1.5" />
+            <!-- Trazo de hélices -->
+            <path d="M 245,342 L 260,326 L 278,334 L 295,316 L 315,322 L 332,304 L 352,310 L 370,292 L 390,298 L 408,280 L 428,285 L 445,267" fill="none" stroke="#065f46" stroke-width="1.3" />
+            <!-- Motoreductores gemelos en la cola (bajo la tolva) -->
+            <rect x="190" y="328" width="42" height="16" rx="2" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.3" />
+            <rect x="194" y="346" width="38" height="14" rx="2" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.3" />
+            <text x="211" y="339" text-anchor="middle" fill="#ffffff" font-size="6.8" font-weight="bold">M1 GRUESO</text>
+            <text x="213" y="355" text-anchor="middle" fill="#ffffff" font-size="6.3" font-weight="bold">M2 AFINE</text>
+          </g>
+
+          <!-- =============================================================== -->
+          <!-- ESTACIÓN DE LLENADO BIG BAG ADELANTADA (SEGÚN PLANO BUENCAFÉ)   -->
+          <!-- Centro de llenado en x = 455 (totalmente adelante del mueble)   -->
+          <!-- =============================================================== -->
+
+          <!-- ③ y ④ Conjunto Boca de Llenado (825 mm alto total): Manguilla Látex Ø12" + Válvula Mariposa Bray Ø12" + Actuador Neumático -->
+          <!-- Manguilla Flexible Látex Blanco Ø12" (205 mm) -->
+          <rect x="442" y="275" width="26" height="17" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,1" />
+          <!-- Válvula Mariposa Bray Ø12" + Actuador Neumático lateral -->
+          <circle cx="455" cy="300" r="11" fill="#94a3b8" stroke="#334155" stroke-width="1.6" />
+          <rect x="466" y="294" width="24" height="12" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1.3" />
+          <!-- Cuello inferior Ø325 mm (termina a 1,603 mm sobre la mesa vibrante -> y = 390) + Toma lateral Ø102 mm con Soplador azul -->
+          <rect x="441" y="311" width="28" height="79" fill="#fde047" stroke="#ca8a04" stroke-width="1.5" />
+          <!-- Toma lateral Ø102 mm + Ducto azul hacia Soplador/Extractor superior -->
+          <path d="M 441,330 L 420,312 L 420,275 L 485,275" fill="none" stroke="#1d4ed8" stroke-width="3.5" />
+          <rect x="485" y="266" width="24" height="16" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.3" />
+          <text x="497" y="262" text-anchor="middle" fill="#1e3a8a" font-size="7" font-weight="bold">Soplador</text>
+
+          <!-- ⑤ y ⑥ Estructura en Acero al Carbono (Columnas verdes: 2,504 mm -> y=322 a 535; Altura total con cilindros ganchos: 2,766 mm -> y=300 a 535) -->
+          <!-- Ancho base 1,510 mm (128 px: de x=391 a x=519; interno libre 1,390 mm = 118 px) -->
+          <!-- Columna verde trasera (x=391) y delantera (x=511) -->
+          <rect x="391" y="322" width="8" height="213" fill="#22c55e" stroke="#15803d" stroke-width="1.3" />
+          <rect x="511" y="322" width="8" height="213" fill="#22c55e" stroke="#15803d" stroke-width="1.3" />
+          <!-- Marco superior café/beige hasta 2,766 mm (y=300) -->
+          <rect x="389" y="300" width="132" height="7" fill="#d6d3d1" stroke="#57534e" stroke-width="1.3" />
+
+          <!-- Travesaño soporte de ganchos a 2,359 mm (y=334.5) con regulación de altura 160 mm (Detalle B: 4 agujeros cada 40 mm) -->
+          <rect x="388" y="331" width="134" height="6" fill="#4d7c0f" stroke="#365314" stroke-width="1.2" />
+          <circle cx="395" cy="326" r="1.5" fill="#ffffff" />
+          <circle cx="395" cy="334" r="2.2" fill="#dc2626" />
+          <circle cx="395" cy="342" r="1.5" fill="#ffffff" />
+
+          <!-- 2 Cilindros Neumáticos superiores y ganchos articulados (separación 840 mm = 71.4 px -> x=419 a x=491) -->
+          <line x1="445" y1="318" x2="419" y2="328" stroke="#0284c7" stroke-width="3" />
+          <line x1="465" y1="318" x2="491" y2="328" stroke="#0284c7" stroke-width="3" />
+          <!-- Ganchos porta-asas (840 mm) -->
+          <path d="M 419,328 L 419,346 L 427,346" fill="none" stroke="#365314" stroke-width="2.5" />
+          <path d="M 491,328 L 491,346 L 483,346" fill="none" stroke="#365314" stroke-width="2.5" />
+
+          <!-- ⑦ Big Bag sobre Estiba del Cliente (Altura de Mesa Vibrante a Boca de Llenado = 1,603 mm -> de y=390 a y=514) -->
+          <line x1="422" y1="346" x2="420" y2="395" stroke="#0284c7" stroke-width="2" />
+          <line x1="488" y1="346" x2="490" y2="395" stroke="#0284c7" stroke-width="2" />
+          <rect x="415" y="390" width="80" height="114" rx="6" fill="#f5f5f4" stroke="#44403c" stroke-width="1.8" />
+          <text x="455" y="442" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="bold">BIG BAG</text>
+          <text x="455" y="455" text-anchor="middle" fill="#0369a1" font-size="8.5" font-weight="bold">500–1,000 kg</text>
+          <text x="455" y="468" text-anchor="middle" fill="#57534e" font-size="7.5">(Luz boca: 1,603 mm)</text>
+
+          <!-- Estiba por el Cliente (y=504 a 516) -->
+          <rect x="405" y="504" width="100" height="12" fill="#fed7aa" stroke="#c2410c" stroke-width="1.3" />
+          <text x="455" y="513" text-anchor="middle" fill="#7c2d12" font-size="7.2" font-weight="bold">ESTIBA CLIENTE</text>
+
+          <!-- ⑧ Mesa Vibrante + Motovibrador azul + Celdas de Carga + 4 Resortes Neumáticos Goodyear rojos -->
+          <!-- Mesa Vibrante (marco café en y=516 a 524) -->
+          <rect x="399" y="516" width="112" height="8" fill="#b45309" stroke="#78350f" stroke-width="1.3" />
+          <!-- Motovibrador azul central inferior -->
+          <rect x="441" y="523" width="28" height="10" rx="3" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.2" />
+          <!-- 4 Resortes Neumáticos Goodyear Rojos en las esquinas exteriores (ancho total 2,500 mm) -->
+          <ellipse cx="375" cy="524" rx="11" ry="8" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4" />
+          <ellipse cx="535" cy="524" rx="11" ry="8" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4" />
+          <!-- Base al piso + Celdas de carga -->
+          <rect x="364" y="531" width="182" height="4" fill="#4d7c0f" />
+
+          <!-- ⑨ Rampa Frontal (797 mm largo × 1,200 mm ancho -> 68 px desde x=535 hasta x=603) -->
+          <polygon points="535,522 603,535 535,535" fill="#334155" stroke="#0f172a" stroke-width="1.2" />
+          <text x="572" y="525" text-anchor="middle" fill="#1e293b" font-size="7.5" font-weight="bold">Rampa 797 mm</text>
+
+          <!-- ⑩ Tablero Neumático CR (70×50×25) + Caja Potencia Vibradores + Pulsador Inicio en costado derecho -->
+          <rect x="520" y="362" width="18" height="46" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1.3" />
+          <rect x="513" y="375" width="6" height="10" fill="#dc2626" />
+
+          <!-- =============================================================== -->
+          <!-- GLOBOS NUMERADOS DE DESPIECE (① A ⑩)                            -->
+          <!-- =============================================================== -->
+          <g font-size="8.5" font-weight="bold" text-anchor="middle">
+            <circle cx="175" cy="322" r="8.5" fill="#059669" /><text x="175" y="325" fill="#fff">1</text>
+            <circle cx="335" cy="285" r="8.5" fill="#047857" /><text x="335" y="288" fill="#fff">2</text>
+            <circle cx="425" cy="264" r="8.5" fill="#2563eb" /><text x="425" y="267" fill="#fff">3</text>
+            <circle cx="502" cy="300" r="8.5" fill="#475569" /><text x="502" y="303" fill="#fff">4</text>
+            <circle cx="375" cy="305" r="8.5" fill="#15803d" /><text x="375" y="308" fill="#fff">5</text>
+            <circle cx="375" cy="334" r="8.5" fill="#4d7c0f" /><text x="375" y="337" fill="#fff">6</text>
+            <circle cx="455" cy="412" r="8.5" fill="#0369a1" /><text x="455" y="415" fill="#fff">7</text>
+            <circle cx="354" cy="524" r="8.5" fill="#dc2626" /><text x="354" y="527" fill="#fff">8</text>
+            <circle cx="614" cy="530" r="8.5" fill="#334155" /><text x="614" y="533" fill="#fff">9</text>
+            <circle cx="549" cy="385" r="8.5" fill="#475569" /><text x="549" y="388" fill="#fff">10</text>
+          </g>
+
+          <!-- =============================================================== -->
+          <!-- COTAS REALES DEL PLANO DE REUNIÓN (ANDRÉS FELIPE BEDOYA)        -->
+          <!-- =============================================================== -->
+          <!-- Cota +4,442 mm plataforma -->
+          <line x1="42" y1="157.4" x2="42" y2="535" stroke="#0369a1" stroke-width="1.2" marker-start="url(#bb-sky)" marker-end="url(#bb-sky)" />
+          <text x="33" y="346" text-anchor="middle" fill="#0c4a6e" font-size="9.5" font-weight="bold" transform="rotate(-90 33 346)">Plataforma Mezclado: +4,442 mm</text>
+
+          <!-- Cota +2,540 mm brida tolva -->
+          <line x1="145" y1="319.1" x2="226" y2="319.1" stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="3,2" />
+          <line x1="152" y1="319.1" x2="152" y2="535" stroke="#475569" stroke-width="1.1" marker-start="url(#bb-slate)" marker-end="url(#bb-slate)" />
+          <text x="144" y="435" text-anchor="middle" fill="#334155" font-size="9" font-weight="bold" transform="rotate(-90 144 435)">Brida Tolva: +2,540 mm</text>
+
+          <!-- Cotas verticales reales de la Llenadora Big Bag (2,766 mm / 2,504 mm / 2,359 mm / 1,603 mm) -->
+          <line x1="650" y1="300" x2="650" y2="535" stroke="#059669" stroke-width="1.2" marker-start="url(#bb-green)" marker-end="url(#bb-green)" />
+          <line x1="521" y1="300" x2="655" y2="300" stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="2,2" />
+          <text x="658" y="415" fill="#065f46" font-size="9" font-weight="bold">2,766 mm (Estructura Ganchos)</text>
+          <text x="658" y="427" fill="#047857" font-size="8">2,504 mm (Columnas verdes)</text>
+          <text x="658" y="439" fill="#047857" font-size="8">2,359 mm (Soporte ganchos reg. 160 mm)</text>
+          <text x="658" y="451" fill="#0369a1" font-size="8" font-weight="bold">1,603 mm (Mesa vibrante a boca Ø325)</text>
+
+          <!-- Cota superior de adelanto por los 2 tornillos -->
+          <line x1="250" y1="44" x2="455" y2="44" stroke="#059669" stroke-width="1.4" marker-start="url(#bb-green)" marker-end="url(#bb-green)" />
+          <line x1="250" y1="40" x2="250" y2="70" stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="2,2" />
+          <line x1="455" y1="40" x2="455" y2="275" stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="2,2" />
+          <text x="352" y="36" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="bold">Adelanto mediante 2 Tornillos Dosificadores: ~2.30 m (Libera la altura de la tolva)</text>
+
+          <!-- =============================================================== -->
+          <!-- PANEL DERECHO: LEYENDA DE COMPONENTES ① A ⑩                     -->
+          <!-- =============================================================== -->
+          <g transform="translate(755, 20)">
+            <rect x="0" y="0" width="405" height="525" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="16" y="24" fill="#0f172a" font-size="10.8" font-weight="bold">Ingeniería Pesa Pack — Componentes ① a ⑩</text>
+
+            <g font-size="8.4" fill="#334155">
+              <text x="16" y="46"><tspan font-weight="bold" fill="#059669">① Transición Bajo Tolva (+2,540 mm):</tspan> Acople bridado a la</text>
+              <text x="28" y="57" fill="#64748b">boca de la tolva piramidal de 1,600 kg hacia los 2 tornillos.</text>
+
+              <text x="16" y="77"><tspan font-weight="bold" fill="#047857">② Doble Tornillo Dosificador (Grueso + Afinado):</tspan> Mismo</text>
+              <text x="28" y="88" fill="#64748b">principio de las ensacadoras Pesa Pack; va justo debajo de la</text>
+              <text x="28" y="99" fill="#64748b">tolva y proyecta el producto hacia adelante, logrando que</text>
+              <text x="28" y="110" fill="#64748b">la altura de la tolva/techo no sea ninguna desventaja.</text>
+
+              <text x="16" y="130"><tspan font-weight="bold" fill="#2563eb">③ Manguilla Látex Ø12" + Soplador Superior:</tspan> Acople</text>
+              <text x="28" y="141" fill="#64748b">flexible superior (205 mm) y toma Ø102 mm para inflado/polvo.</text>
+
+              <text x="16" y="161"><tspan font-weight="bold" fill="#475569">④ Válvula Mariposa Bray Ø12" + Actuador Neumático:</tspan></text>
+              <text x="28" y="172" fill="#64748b">Corte neumático instantáneo en la boca de llenado (825 mm</text>
+              <text x="28" y="183" fill="#64748b">alto total del conjunto de boca, salida inferior Ø325 mm).</text>
+
+              <text x="16" y="203"><tspan font-weight="bold" fill="#15803d">⑤ Estructura en Acero al Carbono (2,766 mm alto):</tspan></text>
+              <text x="28" y="214" fill="#64748b">Columnas de 2,504 mm, luz interna libre de 1,390 mm</text>
+              <text x="28" y="225" fill="#64748b">(1,510 mm base) y 2,500 mm ancho total con bombonas.</text>
+
+              <text x="16" y="245"><tspan font-weight="bold" fill="#4d7c0f">⑥ Soporte Ganchos Regulable (2,359 mm) + Cilindros:</tspan></text>
+              <text x="28" y="256" fill="#64748b">Regulación vertical de 160 mm (cada 40 mm, Detalle B) y</text>
+              <text x="28" y="267" fill="#64748b">2 cilindros neumáticos superiores para soltar asas (840 mm).</text>
+
+              <text x="16" y="287"><tspan font-weight="bold" fill="#0369a1">⑦ Zona de Big Bag sobre Estiba del Cliente:</tspan> Altura libre</text>
+              <text x="28" y="298" fill="#64748b">de 1,603 mm desde la mesa vibrante hasta la boca Ø325 mm.</text>
+
+              <text x="16" y="318"><tspan font-weight="bold" fill="#dc2626">⑧ Mesa Vibrante + Celdas de Carga + 4 Resortes Goodyear:</tspan></text>
+              <text x="28" y="329" fill="#64748b">Motovibrador central inferior y 4 resortes neumáticos rojos</text>
+              <text x="28" y="340" fill="#64748b">en las esquinas para compactar y aislar la vibración al pesar.</text>
+
+              <text x="16" y="360"><tspan font-weight="bold" fill="#334155">⑨ Rampa Frontal (1,200 × 797 mm) y Anclajes:</tspan> Platinas</text>
+              <text x="28" y="371" fill="#64748b">de anclaje de 140 × 130 mm con 2 pernos Ø19 mm (3/4").</text>
+
+              <text x="16" y="391"><tspan font-weight="bold" fill="#475569">⑩ Tablero Neumático CR (70×50×25) + Caja Vibradores:</tspan></text>
+              <text x="28" y="402" fill="#64748b">Montados en el costado derecho junto al Pulsador de Inicio.</text>
+            </g>
+
+            <rect x="14" y="422" width="377" height="88" rx="6" fill="#f0fdf4" stroke="#bbf7d0" />
+            <text x="24" y="440" fill="#166534" font-size="8.8" font-weight="bold">✔ Por qué el Doble Tornillo resuelve la altura:</text>
+            <text x="24" y="454" fill="#15803d" font-size="8.1">• La brida de la tolva está a +2,540 mm, mientras que la estación</text>
+            <text x="24" y="466" fill="#15803d" font-size="8.1">  Big Bag requiere 2,766 mm + 825 mm de válvula Bray Ø12".</text>
+            <text x="24" y="478" fill="#15803d" font-size="8.1">• Al salir con los 2 tornillos desde debajo de la tolva hacia</text>
+            <text x="24" y="490" fill="#15803d" font-size="8.1">  adelante, la estación queda fuera del mueble con altura libre total.</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- VISTA 2: PLANOS DE REFERENCIA PRESENTADOS POR ANDRÉS FELIPE BEDOYA      -->
+    <!-- ======================================================================= -->
+    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+      <h2 class="text-base font-bold text-slate-800 mb-1">2. Capturas Técnicas de la Reunión con Andrés Felipe Bedoya (Referencia Pesa Pack)</h2>
+      <p class="text-xs text-slate-600 mb-3">
+        Respaldo directo de las cotas de la estación de llenado (<code>Boca de Llenado Ø12"</code>, <code>Planta 2,500 × 2,355 mm con Rampa 1,200 × 797 mm</code> y <code>Alzado Frontal 2,766 mm / 1,603 mm</code>):
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="border border-slate-200 rounded-lg overflow-hidden bg-slate-100">
+          <img src=".user_uploaded/media_1793728278211_3e8f21e3.jpg" alt="Detalle Boca de Llenado Mariposa Bray 12 pulgadas y Vista 3D" class="w-full h-auto" />
+          <div class="p-2.5 text-xs bg-white">
+            <div class="font-bold text-slate-800">1. Boca de Llenado y Vista 3D</div>
+            <div class="text-slate-600">Manguilla flexible látex <code>Ø12"</code>, Válvula Mariposa Bray <code>Ø12"</code> con actuador neumático, Tablero Neumático <code>70×50×25</code> y Caja potencia vibradores.</div>
+          </div>
+        </div>
+        <div class="border border-slate-200 rounded-lg overflow-hidden bg-slate-100">
+          <img src=".user_uploaded/media_1793728278219_965cc1bd.jpg" alt="Vista en Planta 2500 mm y Huella de Anclaje" class="w-full h-auto" />
+          <div class="p-2.5 text-xs bg-white">
+            <div class="font-bold text-slate-800">2. Vista en Planta y Anclajes</div>
+            <div class="text-slate-600">Ancho exterior <code>2,500 mm</code> (<code>2,355 mm</code> ejes), Rampa <code>1,200 × 797 mm</code>, huella de anclaje <code>1,660–1,780 mm</code> y Detalle B (regulación ganchos <code>160 mm</code>).</div>
+          </div>
+        </div>
+        <div class="border border-slate-200 rounded-lg overflow-hidden bg-slate-100">
+          <img src=".user_uploaded/media_1793728278278_ad1d4943.jpg" alt="Alzado Frontal Cotas 2766 mm y 1603 mm" class="w-full h-auto" />
+          <div class="p-2.5 text-xs bg-white">
+            <div class="font-bold text-slate-800">3. Alzado Frontal y Alturas</div>
+            <div class="text-slate-600">Altura total <code>2,766 mm</code>, soporte ganchos <code>2,359 mm</code> (ancho <code>840 mm</code>), luz interior <code>1,390 mm</code> (base <code>1,510 mm</code>) y mesa vibrante con 4 resortes Goodyear.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
