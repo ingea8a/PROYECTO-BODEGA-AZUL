@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "06_App_Web_Traslado_San_Isidro/**"
+      - "04-APPS/traslado-san-isidro/**"
       - ".github/workflows/deploy-apps-script.yml"
   workflow_dispatch:
 
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: 06_App_Web_Traslado_San_Isidro
+        working-directory: 04-APPS/traslado-san-isidro
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
