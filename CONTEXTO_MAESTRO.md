@@ -63,11 +63,12 @@ Script generador: [`01_Visor_CAD_3D/scripts/build_faithful_cad.py`](./01_Visor_C
 
 ### Decisiones de Layout y Coordenadas Clave (`X`: 0→30m, `Z`: 0→10m, `Y`: altura)
 - **Mueble de Producción (Plataforma 2do Piso a `Y = +4,44 m`):**
+  - **Estructura de 4 Columnas Reales:** Solo 4 columnas estructurales (con pies de amigo diagonales para los voladizos): en el costado izquierdo/Norte (`Z = 3,99 m`) van pegadas al borde, y en el costado derecho/Sur (`Z = 9,15 m`) van **60 cm hacia adentro** respecto al borde de la plataforma (`Z = 9,75 m`).
   - **Mezcladora 1.600 kg (`Tolva B`):** Ubicada en `X = 23,35 m, Z = 7,25 m`. Orientación **horizontal transversal** (eje a lo largo de `Z`), artesa inferior empotrada dentro de `Tolva B` bajo la plataforma, con **exactamente `90 cm` expuestos** sobre el nivel de la plataforma (`+4,44 m` a `+5,34 m`). Sobre ella descansa la **Nueva Tolva de Dosis (`1,04 × 1,25 m`)** y el operario 3D de alimentación.
   - **Tolva A (`X = 23,85 m, Z = 4,75 m`):** Destinada a re-ensaque desde Big Bag. Incorpora **Mini-Tolva superior verde (`H = 90 cm`)** sobre la plataforma para dosificación al ensaque.
   - **Tablero de Potencia (`T-MZ`):** Ubicado al costado izquierdo/Norte del mueble en el segundo piso.
   - **Barandas / Rejas de Seguridad:** Perimetrales en plataforma P2 con compuertas de carga.
-  - **Escalera en Caracol:** Helicoidal de 18 pasos en la esquina Noreste del mueble (`X = 26,05 m, Z = 4,18 m`), dejando completamente libre el patio trasero (`X = 25,75..28,90 m`) para maniobra del montacargas.
+  - **Escalera en Caracol:** Helicoidal independiente de 18 pasos sobre su propia columna reubicada al **costado derecho (Sur) de la bodega** detrás del mueble (`X = 26,58 m, Z = 9,12 m`, 100% libre de las columnas del mueble), con pasarela de desembarco a `+4,44 m`, dejando completamente libre la esquina Noreste y el giro del montacargas hacia el patio trasero.
 - **Almacenamiento — Racks `R-01` a `R-17` (5 Niveles):**
   - Todos los racks tienen **`6,20 m` de altura** y **5 niveles completos de carga** (`+0,10 / +1,32 / +2,54 / +3,76 / +4,98 m`, etiquetas a `+6,35 m`).
   - Los racks del costado derecho (`R-09`–`R-14`) terminan en `X = 17,34 m`, mientras la estación de Big Bag está en `X = 19,95 m, Z = 6,95 m`, garantizando radio de giro y acceso libre para `R-13` y `R-14`.

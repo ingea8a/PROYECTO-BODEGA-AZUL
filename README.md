@@ -10,7 +10,8 @@ Librería y repositorio centralizado de ingeniería, presupuestos, planos, cotiz
 
 | Carpeta | Contenido |
 |---|---|
-| [`01_Visor_CAD_3D/`](./01_Visor_CAD_3D/) | Visor interactivo 3D offline (`Visor_CAD_3D_ENESVAL_NOVAMIX.html`), script generador portable (`scripts/build_faithful_cad.py`) y capturas de verificación WebGL. |
+| [`01_Visor_CAD_3D/`](./01_Visor_CAD_3D/) | Visores interactivos 3D offline (`Visor_CAD_3D_ENESVAL_NOVAMIX.html` y `Visor_CAD_3D_Montaje_EDT_NOVAMIX.html`), scripts generadores portables (`scripts/build_faithful_cad.py`, `scripts/build_edt_cad.py`) y capturas de verificación WebGL. |
+| [`index.html`](./index.html) | Portal web unificado con acceso directo a todos los visores 3D, planos HTML, presupuesto/EDT y presentaciones (compatible con GitHub Pages y servidor local). |
 | [`02_Presupuesto_y_EDT/`](./02_Presupuesto_y_EDT/) | EDT y Presupuesto Maestro conciliado en PDF, HTML y CSV (Excel). |
 | [`03_Presentaciones_y_Dossier/`](./03_Presentaciones_y_Dossier/) | Presentación Ejecutiva Sencilla, Dossier Maestro Conciliado (13 láminas), Lámina Render ENESVAL y guiones de envío. |
 | [`04_Ingenieria_Planos_y_Montaje/`](./04_Ingenieria_Planos_y_Montaje/) | Plan maestro de desmonte y 17 pasos de montaje, memoria de cálculo de cables y redes, oficinas 2do piso, sistema de aceite, Big Bags y láminas PNG. |
@@ -35,5 +36,9 @@ python 01_Visor_CAD_3D/scripts/build_faithful_cad.py
 El script actualiza `01_Visor_CAD_3D/Visor_CAD_3D_ENESVAL_NOVAMIX.html`, genera capturas de verificación en `01_Visor_CAD_3D/capturas_verificacion/` (si Chrome está instalado) y sincroniza automáticamente la copia en Google Drive si la carpeta está montada.
 
 ### 3. Iniciar una nueva sesión de trabajo con esta librería
-Abre esta carpeta (`PROYECTO BODEGA AZUL`) como workspace en Antigravity o indica en tu prompt:
-> *"Lee `CONTEXTO_MAESTRO.md` en `PROYECTO BODEGA AZUL` y con base en esa información ayúdame con..."*
+Abre esta carpeta (`PROYECTO BODEGA AZUL`) como workspace en Antigravity o indica en tu prompt a cualquier otra IA:
+> *"Clona o lee `https://github.com/ingea8a/PROYECTO-BODEGA-AZUL`, revisa primero `CONTEXTO_MAESTRO.md` y con base en esa información ayúdame con..."*
+
+### 4. Trabajo en paralelo con varias IAs y revisión de HTMLs
+- **Sincronización segura:** Antes de editar, ejecutar `git pull origin main`. Si dos IAs van a trabajar al mismo tiempo sobre archivos distintos, cada una puede crear una rama (`git checkout -b tarea/nombre`) y luego fusionar a `main` mediante Pull Request.
+- **Revisión directa de todos los HTML:** Abre [`index.html`](./index.html) en local (o activa **GitHub Pages** en *Settings → Pages → Branch: `main` / `/ (root)`* para visualizar todos los HTML y visores 3D en `https://ingea8a.github.io/PROYECTO-BODEGA-AZUL/`).

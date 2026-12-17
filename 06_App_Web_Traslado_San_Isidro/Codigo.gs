@@ -498,3 +498,45 @@ function cambiarEstadoNovedad(payload) {
   }
   throw new Error('No se encontró la novedad ' + payload.id);
 }
+
+function syncRepoData() {
+  var sheet = getLibro_().getSheetByName('Repo_Changes');
+  if (!sheet) {
+    sheet = getLibro_().insertSheet('Repo_Changes');
+    sheet.appendRow(['Path', 'Type', 'Size', 'SHA', 'URL']);
+  }
+  var repo = 'ingea8a/PROYECTO-BODEGA-AZUL';
+  var paths = [
+    '05_Cotizaciones_Renders_y_Fotos',
+    '02_Presupuesto_y_EDT',
+    '03_Presentaciones_y_Dossier'
+  ];
+  var token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN') || '';
+  var results = [];
+  paths.forEach(function(p) {
+    var url = 'https://api.github.com/repos/' + repo + '/contents/' + p;
+    var opts = { method: 'get', muteHttpExceptions: true };
+    if (token) opts.headers = { Authorization: 'token ' + token };
+    var response = UrlFetchApp.fetch(url, opts);
+    if (response.getResponseCode() === 200) {
+      var items = JSON.parse(response.getContentText());
+      items.forEach(function(it) {
+        results.push([it.path, it.type, it.size, it.sha, it.html_url]);
+      });
+    }
+  });
+  if (sheet.getLastRow() > 1) {
+    sheet.getRange(2, 1, sheet.getLastRow() - 1, 5).clearContent();
+  }
+  if (results.length) {
+    sheet.getRange(2, 1, results.length, 5).setValues(results);
+  }
+  return 'Repo sync completed, ' + results.length + ' items updated';
+}
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Proyecto Bodega Azul')
+    .addItem('Sincronizar Repo', 'syncRepoData')
+    .addItem('Crear Triggers Automáticos', 'initTriggers')
+    .addToUi();
+}

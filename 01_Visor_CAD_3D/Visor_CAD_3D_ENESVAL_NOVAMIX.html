@@ -1660,11 +1660,32 @@
     const xMC = (xM0 + xM1)/2, zMC = (zM0 + zM1)/2;
     const yPlat = 4.44;
 
-    for (let px of [xM0+0.12, xMC, xM1-0.12]) {
-      for (let pz of [zM0+0.12, zMC, zM1-0.12]) {
-        gMueble.add(box(0.24, 0.26, 0.24, M.redCab, px, 0.13, pz));
-        gMueble.add(box(0.16, yPlat, 0.16, M.darkSteel, px, yPlat/2, pz));
+    // 4 Columnas reales del mueble: costado Izquierdo (Norte) al borde, costado Derecho (Sur) 60 cm hacia adentro + pies de amigo
+    const colXs = [xM0 + 0.70, xM1 - 1.15];
+    const colZs = [zM0 + 0.14, zM1 - 0.60];
+    function addBrace(parent, x1, y1, z1, x2, y2, z2) {
+      const p1 = new THREE.Vector3(x1, y1, z1), p2 = new THREE.Vector3(x2, y2, z2);
+      const len = p1.distanceTo(p2);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.08, len, 0.08), M.darkSteel);
+      m.position.copy(p1).add(p2).multiplyScalar(0.5);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p2.clone().sub(p1).normalize());
+      m.castShadow = true;
+      parent.add(m);
+    }
+    for (let px of colXs) {
+      for (let pz of colZs) {
+        gMueble.add(box(0.34, 0.24, 0.34, M.redCab, px, 0.12, pz));
+        gMueble.add(box(0.20, yPlat, 0.20, M.darkSteel, px, yPlat/2, pz));
+        const targetX = (px === colXs[0]) ? (xM0 + 0.10) : (xM1 - 0.10);
+        addBrace(gMueble, px, yPlat - 1.05, pz, targetX, yPlat - 0.12, pz);
+        if (pz === colZs[1]) {
+          addBrace(gMueble, px, yPlat - 0.85, pz, px, yPlat - 0.12, zM1 - 0.08);
+        }
       }
+      gMueble.add(box(0.10, 0.10, colZs[1] - colZs[0], M.darkSteel, px, 2.35, (colZs[0] + colZs[1]) / 2));
+    }
+    for (let pz of colZs) {
+      gMueble.add(box(colXs[1] - colXs[0], 0.10, 0.10, M.darkSteel, (colXs[0] + colXs[1]) / 2, 2.35, pz));
     }
     // Piso plataforma (+4,44 m)
     gMueble.add(box(4.94, 0.20, 5.94, M.deckBlue, xMC, yPlat - 0.08, zMC));
@@ -1696,11 +1717,12 @@
     addRailingSegment(xM0+0.05, zM0+0.05, xM0+0.05, zM1-0.05);
     // Costado Sur (Z=9.70)
     addRailingSegment(xM0+0.05, zM1-0.05, xM1-0.05, zM1-0.05);
-    // Costado Norte (Z=3.90: dejando vano puerta Tolva A X=23.05..24.65 y llegada escalera caracol en esquina X=25.0..25.75)
+    // Costado Norte (Z=3.90: dejando solo vano puerta Tolva A X=23.05..24.65; esquina Noreste despejada para giro montacargas)
     addRailingSegment(xM0+0.05, zM0+0.05, 23.05, zM0+0.05);
-    // Costado Este / Posterior (X=25.70: dejando vano puerta carga Mezcladora con pantógrafo en Z=6.60..8.35 y llegada caracol Z=3.90..4.85)
-    addRailingSegment(xM1-0.05, 4.85, xM1-0.05, 6.60);
-    addRailingSegment(xM1-0.05, 8.35, xM1-0.05, zM1-0.05);
+    addRailingSegment(24.65, zM0+0.05, xM1-0.05, zM0+0.05);
+    // Costado Este / Posterior (X=25.70: cerrado en Norte, vano carga Mezcladora Z=6.60..8.35, vano caracol costado derecho Z=8.68..9.70)
+    addRailingSegment(xM1-0.05, zM0+0.05, xM1-0.05, 6.60);
+    addRailingSegment(xM1-0.05, 8.35, xM1-0.05, 8.68);
 
     // Puerta abatible Norte (para meter Big Bag a Tolva A)
     const gateNorth = new THREE.Group();
@@ -1721,34 +1743,37 @@
     scene.add(gMueble);
 
     // =========================================================================
-    // 3A. ESCALERA EN CARACOL EN LA ESQUINA DEL MUEBLE (PUNTO #6)
-    //     Esquina Noreste del mueble: X=25.95, Z=4.20 (radio 0,68 m)
+    // 3A. ESCALERA EN CARACOL INDEPENDIENTE EN COSTADO DERECHO (SUR) DE LA BODEGA (PUNTO #6)
+    //     Columna propia en X=26.58, Z=9.12 (radio 0,68 m -> despeja 100% el giro del montacargas!)
     // =========================================================================
     const gCaracol = new THREE.Group();
-    const cxSt = 26.05, czSt = 4.18, rSt = 0.68;
-    // Mástil central vertical del caracol
-    gCaracol.add(cyl(0.09, 0.09, yPlat + 1.15, M.darkSteel, cxSt, (yPlat + 1.15)/2, czSt));
-    gCaracol.add(cyl(rSt + 0.05, rSt + 0.05, 0.06, M.darkSteel, cxSt, 0.03, czSt)); // Placa base circular
+    const cxSt = 26.58, czSt = 9.12, rSt = 0.68;
+    // Mástil central vertical propio del caracol + placa base independiente
+    gCaracol.add(cyl(0.11, 0.11, yPlat + 1.15, M.darkSteel, cxSt, (yPlat + 1.15)/2, czSt));
+    gCaracol.add(cyl(0.32, 0.34, 0.08, M.redCab, cxSt, 0.04, czSt));
+    gCaracol.add(cyl(rSt + 0.05, rSt + 0.05, 0.04, M.darkSteel, cxSt, 0.02, czSt));
     const nSteps = 18;
     for (let s = 0; s < nSteps; s++) {
       const frac = (s + 1) / nSteps;
       const sy = frac * yPlat;
-      const ang = frac * Math.PI * 2.35 + 0.6;
+      // Termina en frac=1 con ang=Math.PI (-X), alineado con el ingreso en costado derecho del mueble
+      const ang = Math.PI - (1 - frac) * Math.PI * 2.25;
       const stepGrp = new THREE.Group();
       stepGrp.position.set(cxSt, sy, czSt);
       stepGrp.rotation.y = ang;
       // Peldaño metálico + balaustre vertical + tramo de pasamanos helicoidal amarillo
-      stepGrp.add(box(rSt, 0.04, 0.26, M.ral7035, rSt/2 + 0.05, 0, 0));
-      stepGrp.add(box(0.03, 0.95, 0.03, M.yellow, rSt + 0.04, 0.48, 0));
-      const handrailSeg = box(0.05, 0.05, 0.34, M.yellow, rSt + 0.04, 0.95, 0.12);
-      handrailSeg.rotation.x = -0.36;
+      stepGrp.add(box(rSt, 0.04, 0.28, M.ral7035, rSt/2 + 0.06, 0, 0));
+      stepGrp.add(box(0.03, 0.95, 0.03, M.yellow, rSt + 0.05, 0.48, 0));
+      const handrailSeg = box(0.05, 0.05, 0.34, M.yellow, rSt + 0.05, 0.95, 0.12);
+      handrailSeg.rotation.x = -0.34;
       stepGrp.add(handrailSeg);
       gCaracol.add(stepGrp);
     }
-    // Pasarela corta de desembarco en esquina a +4,44 m
-    gCaracol.add(box(0.75, 0.10, 0.75, M.deckBlue, 25.65, yPlat - 0.02, 4.35));
+    // Pasarela de desembarco conectando el último peldaño con el ingreso costado derecho (+4,44 m)
+    gCaracol.add(box(0.86, 0.10, 0.96, M.deckBlue, 26.14, yPlat - 0.03, 9.18));
+    addRailingSegment(25.72, 9.66, 26.55, 9.66);
     scene.add(gCaracol);
-    registerItem(gCaracol, 'caracol', 'Escalera en Caracol (Esquina del Mueble)', 'Acceso 2° Piso sin Estorbar', 'Escalera helicoidal instalada en la esquina Noreste del mueble (+4,44 m), dejando 100% libre el patio posterior para el ingreso del montacargas a la mezcladora.', [28.2, 6.2, 1.8], [cxSt, 2.5, czSt], '🌀 Escalera Caracol', 'torre');
+    registerItem(gCaracol, 'caracol', 'Escalera en Caracol (Costado Derecho de Bodega)', 'Gira sobre su propia columna · Paso Libre Montacargas', 'Escalera helicoidal con columna central propia pegada al costado derecho/Sur de la bodega (X=26,58 m, Z=9,12 m), liberando por completo el giro del montacargas desde el pasillo Norte.', [21.0, 8.6, 14.5], [cxSt, 2.8, czSt], '🌀 Escalera Caracol', 'torre');
 
     // =========================================================================
     // 3B. MEZCLADORA HORIZONTAL EMPOTRADA (SOLO 90 cm EXPUESTOS) + TOLVA B + OPERARIO (PUNTOS #1 y #7)

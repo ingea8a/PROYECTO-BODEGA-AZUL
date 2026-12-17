@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Maestro — PROYECTO BODEGA AZUL (NOVAMIX)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 28px 18px 48px;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #0b1f52, #1e3a8a);
+      border: 1px solid #38bdf8;
+      border-radius: 16px;
+      padding: 22px 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    .kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 24px; font-weight: 900; margin-bottom: 6px; }
+    header p { font-size: 13.5px; color: #cbd5e1; max-width: 820px; }
+    .meta-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(15,23,42,0.7); border: 1px solid #475569;
+      color: #fde047; text-decoration: none; font-size: 12px; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .pill:hover { border-color: #fde047; background: #1e293b; }
+
+    h2 {
+      font-size: 14px; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.6px; color: #38bdf8;
+      margin: 24px 0 12px; padding-bottom: 6px; border-bottom: 1px solid #334155;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #38bdf8; }
+    .card.featured { border-color: #10b981; background: linear-gradient(180deg, #132a2e, #1e293b); }
+    .tag {
+      display: inline-block; font-size: 10px; font-weight: 800;
+      text-transform: uppercase; padding: 2px 8px; border-radius: 999px;
+      background: #0f172a; color: #6ee7b7; border: 1px solid #065f46;
+      width: fit-content;
+    }
+    .card h3 { font-size: 15px; font-weight: 800; color: #ffffff; }
+    .card p { font-size: 12.2px; color: #cbd5e1; }
+    .open-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: #0284c7; color: #ffffff; text-decoration: none;
+      font-size: 12px; font-weight: 800; padding: 8px 12px; border-radius: 8px;
+    }
+    .open-btn:hover { background: #0369a1; }
+    .card.featured .open-btn { background: #059669; }
+    .card.featured .open-btn:hover { background: #047857; }
+    footer {
+      margin-top: 36px; text-align: center; font-size: 11.5px; color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">NOVAMIX Animal Nutrition S.A.S. · Traslado San Isidro → Bodega Azul Cota (30×10 m)</div>
+      <h1>Portal Maestro de Ingeniería, Simuladores 3D y Documentación HTML</h1>
+      <p>Acceso directo a todos los visores CAD 3D, presupuesto/EDT, planos de montaje y presentaciones del repositorio <strong>PROYECTO-BODEGA-AZUL</strong> para revisión y edición colaborativa.</p>
+      <div class="meta-links">
+        <a class="pill" href="CONTEXTO_MAESTRO.md">📘 CONTEXTO_MAESTRO.md</a>
+        <a class="pill" href="README.md">📄 README.md</a>
+        <a class="pill" href="https://script.google.com/macros/s/AKfycbwyZdOCmcqpEz4DlEgVeG6BVUpeYnM6aC5uZw9Smt24QxlTfQGwzqQOyM2fUZoJWsGH/exec" target="_blank">📊 App Web Gantt &amp; Cronograma (Live)</a>
+      </div>
+    </header>
+
+    <h2>1. Simuladores y Visores CAD 3D (Three.js Offline)</h2>
+    <div class="grid">
+      <div class="card featured">
+        <div>
+          <span class="tag">CAD 3D · EDT + Etapas</span>
+          <h3>Simulador de Montaje por EDT</h3>
+          <p>Simulación paso a paso por etapas constructivas con comparativo de opciones presupuestales (Op 1, Op 2, Op 3, Op 4A, Op 4B*) y panel EDT.</p>
+        </div>
+        <a class="open-btn" href="01_Visor_CAD_3D/Visor_CAD_3D_Montaje_EDT_NOVAMIX.html">🏗️ Abrir Simulador EDT 3D</a>
+      </div>
+      <div class="card featured">
+        <div>
+          <span class="tag">CAD 3D · Pesa Pack vs ENESVAL</span>
+          <h3>Visor CAD 3D — ENESVAL / NOVAMIX</h3>
+          <p>Comparativo 3D de las 3 propuestas (Pesa Pack, Solo Big Bag ENESVAL, Todo ENESVAL) con 2 simulaciones de montacargas con pantógrafo.</p>
+        </div>
+        <a class="open-btn" href="01_Visor_CAD_3D/Visor_CAD_3D_ENESVAL_NOVAMIX.html">📐 Abrir Visor ENESVAL / Pesa Pack</a>
+      </div>
+    </div>
+
+    <h2>2. Presupuesto, EDT y Presentaciones Ejecutivas</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="tag">Presupuesto y APUs</span>
+          <h3>EDT y Presupuesto Maestro Conciliado</h3>
+          <p>Desglose completo de Opciones 1, 2, 3, 4A y 4B*, KPIs financieros y análisis de precios unitarios.</p>
+        </div>
+        <a class="open-btn" href="02_Presupuesto_y_EDT/EDT_y_Presupuesto_Maestro_NOVAMIX.html">💰 Abrir EDT y Presupuesto</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">Dossier Completo</span>
+          <h3>Dossier Maestro Conciliado (13 Láminas)</h3>
+          <p>Presentación ejecutiva completa con layout, presupuestos, renders y comparativos.</p>
+        </div>
+        <a class="open-btn" href="03_Presentaciones_y_Dossier/Dossier_Maestro_Conciliado_NOVAMIX_Presentacion.html">📑 Abrir Dossier Maestro</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">Ejecutivo</span>
+          <h3>Presentación Ejecutiva Unificada</h3>
+          <p>Resumen ejecutivo con cronograma, hitos y comparativo para dirección.</p>
+        </div>
+        <a class="open-btn" href="03_Presentaciones_y_Dossier/presentacion_ejecutiva_unificada_correo.html">📊 Abrir Presentación Unificada</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">Resumen Sencillo</span>
+          <h3>Presentación Ejecutiva Sencilla</h3>
+          <p>Versión simplificada para revisión rápida de gerencia y stakeholders.</p>
+        </div>
+        <a class="open-btn" href="03_Presentaciones_y_Dossier/Presentacion_Ejecutiva_Sencilla_NOVAMIX.html">📝 Abrir Presentación Sencilla</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">Render Comparativo</span>
+          <h3>Lámina Render ENESVAL vs NOVAMIX</h3>
+          <p>Lámina visual comparativa de equipamiento y layout.</p>
+        </div>
+        <a class="open-btn" href="03_Presentaciones_y_Dossier/Lamina_Render_ENESVAL_NOVAMIX.html">🖼️ Abrir Lámina Render</a>
+      </div>
+    </div>
+
+    <h2>3. Ingeniería, Planos y Secuencia de Montaje</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="tag">Hoja de Ruta · 17 Pasos</span>
+          <h3>Plan Maestro de Desmonte y 17 Pasos de Montaje</h3>
+          <p>Protocolo oficial en San Isidro, logística con 2 montacargas y secuencia de 17 pasos en Cota con tiempos eléctricos.</p>
+        </div>
+        <a class="open-btn" href="04_Ingenieria_Planos_y_Montaje/plan_maestro_desmonte_y_17_pasos_montaje.html">🛠️ Abrir Plan de 17 Pasos</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">Etapas Técnicas</span>
+          <h3>Montaje Eléctrico e Hidráulico por Etapas</h3>
+          <p>Cronograma técnico por fases de obra eléctrica, hidráulica y puesta en marcha.</p>
+        </div>
+        <a class="open-btn" href="04_Ingenieria_Planos_y_Montaje/montaje_electrico_hidraulico_etapas.html">⚡ Abrir Montaje por Etapas</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">Planos Planta</span>
+          <h3>Planos de Planta y Estación Big Bag</h3>
+          <p>Distribución general de la bodega 30×10 m y zona de Big Bags.</p>
+        </div>
+        <a class="open-btn" href="04_Ingenieria_Planos_y_Montaje/planos_planta_y_bigbag.html">🗺️ Abrir Planos de Planta</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">Redes</span>
+          <h3>Redes de Energía, Aceite y Neumática</h3>
+          <p>Rutas aéreas de acometida eléctrica, aceite PVC 1" y aire comprimido 6 bar.</p>
+        </div>
+        <a class="open-btn" href="04_Ingenieria_Planos_y_Montaje/redes_energia_aceite_neumatica.html">🔌 Abrir Redes y Servicios</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">Cálculos</span>
+          <h3>Memoria de Cálculo de Cables y Redes</h3>
+          <p>Dimensionamiento de conductores, protecciones y distancias.</p>
+        </div>
+        <a class="open-btn" href="04_Ingenieria_Planos_y_Montaje/memoria_calculo_cables_y_redes.html">📐 Abrir Memoria de Cálculo</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">Fluidos</span>
+          <h3>Diseño Sistema de Aceite (Tanque 30 kg / 6 bar)</h3>
+          <p>Especificación del tanque de fluidos inox sobre celdas de carga y descarga en "Y".</p>
+        </div>
+        <a class="open-btn" href="04_Ingenieria_Planos_y_Montaje/diseno_sistema_aceite_tanque_fluidos.html">🛢️ Abrir Sistema de Aceite</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">Big Bags</span>
+          <h3>Diseño Sistema Big Bags</h3>
+          <p>Criterios técnicos y comparativos para estación de llenado y descarga.</p>
+        </div>
+        <a class="open-btn" href="04_Ingenieria_Planos_y_Montaje/diseno_sistema_bigbags.html">📦 Abrir Sistema Big Bags</a>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">Alternativas</span>
+          <h3>Opción 1 y Opción 2 de Ubicación</h3>
+          <p>Comparativo de implantación de racks, torre y Big Bags.</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <a class="open-btn" style="flex:1;" href="04_Ingenieria_Planos_y_Montaje/opcion_1_ubicacion.html">Opción 1</a>
+          <a class="open-btn" style="flex:1;" href="04_Ingenieria_Planos_y_Montaje/opcion_2_ubicacion_bigbags.html">Opción 2</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <span class="tag">Obra Civil</span>
+          <h3>Diseño Oficinas Segundo Piso (50 m²)</h3>
+          <p>Distribución de oficinas, cielo raso y zonas comunes.</p>
+        </div>
+        <a class="open-btn" href="04_Ingenieria_Planos_y_Montaje/diseno_oficinas_segundo_piso.html">🏢 Abrir Oficinas Piso 2</a>
+      </div>
+    </div>
+
+    <footer>
+      Repositorio GitHub: ingea8a/PROYECTO-BODEGA-AZUL · Actualizado para revisión y trabajo paralelo multi-IA
+    </footer>
+  </div>
+</body>
+</html>
