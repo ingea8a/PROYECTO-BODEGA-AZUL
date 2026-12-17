@@ -93,3 +93,11 @@ Script generador: [`01_Visor_CAD_3D/scripts/build_faithful_cad.py`](./01_Visor_C
   ```
 - **Sincronización con Google Drive:** La carpeta de entrega previa está en `G:\Mi unidad\Entrega_Final_Traslado_Planta_NOVAMIX` (no crear carpetas directamente en la raíz `G:\`).
 - **Web App Traslado San Isidro (`06_App_Web_Traslado_San_Isidro/`):** Migrada desde `AI-Factory-A8a/04-APPS/traslado-san-isidro` con su workflow `.github/workflows/deploy-apps-script.yml` (usa `clasp` y el secret `CLASPRC_JSON` en GitHub Actions, preservando el `scriptId` y `.webapp-deploy-id` originales).
+
+---
+
+## 6. Trabajo en Paralelo con Varias IAs
+
+- **Reglas completas:** [`FLUJO_DE_TRABAJO_IA.md`](./FLUJO_DE_TRABAJO_IA.md) (leerlo justo después de este documento).
+- **Regla corta:** antes de cada tarea `git pull origin main`; cada frente en su propia rama `tarea/nombre-corto`; se fusiona a `main` solo por Pull Request revisado por el usuario. Nadie edita `main` directamente.
+- **Portal en línea (GitHub Pages, rama `main`, carpeta raíz):** `https://ingea8a.github.io/PROYECTO-BODEGA-AZUL/`. Todo HTML nuevo debe enlazarse en `index.html`.

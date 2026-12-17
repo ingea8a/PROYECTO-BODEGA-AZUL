@@ -37,8 +37,9 @@ El script actualiza `01_Visor_CAD_3D/Visor_CAD_3D_ENESVAL_NOVAMIX.html`, genera 
 
 ### 3. Iniciar una nueva sesión de trabajo con esta librería
 Abre esta carpeta (`PROYECTO BODEGA AZUL`) como workspace en Antigravity o indica en tu prompt a cualquier otra IA:
-> *"Clona o lee `https://github.com/ingea8a/PROYECTO-BODEGA-AZUL`, revisa primero `CONTEXTO_MAESTRO.md` y con base en esa información ayúdame con..."*
+> *"Clona o lee `https://github.com/ingea8a/PROYECTO-BODEGA-AZUL`, revisa primero `CONTEXTO_MAESTRO.md` y luego `FLUJO_DE_TRABAJO_IA.md`, y con base en esa información ayúdame con..."*
 
 ### 4. Trabajo en paralelo con varias IAs y revisión de HTMLs
+Reglas completas en [`FLUJO_DE_TRABAJO_IA.md`](./FLUJO_DE_TRABAJO_IA.md).
 - **Sincronización segura:** Antes de editar, ejecutar `git pull origin main`. Si dos IAs van a trabajar al mismo tiempo sobre archivos distintos, cada una puede crear una rama (`git checkout -b tarea/nombre`) y luego fusionar a `main` mediante Pull Request.
 - **Revisión directa de todos los HTML:** Abre [`index.html`](./index.html) en local (o activa **GitHub Pages** en *Settings → Pages → Branch: `main` / `/ (root)`* para visualizar todos los HTML y visores 3D en `https://ingea8a.github.io/PROYECTO-BODEGA-AZUL/`).
