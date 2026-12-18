@@ -25,10 +25,15 @@ Todas las opciones incluyen de forma obligatoria el **`EDT 2.0 Entrega Bodega Sa
 | Opción | Descripción resumida | Total Base (COP) | Total c/IVA (COP) |
 |---|---|---:|---:|
 | **Opción 4B\*** | Traslado base mínimo / optimizado | `$37.770.000` | `$43.620.000` |
+| **Opción 5C (Nueva)** | Traslado mínimo (`4B*`) + Mezzanine recortado + **Tolva Única con Bypass Dual** | **`$44.570.000`** | **`$51.708.300`** |
 | **Opción 4A** | Traslado base ampliado | `$69.970.000` | `$81.930.000` |
+| **Opción 5B (Nueva)** | Base ampliado (`4A`) + Mezzanine recortado + **Tolva Única con Bypass Dual** | **`$76.770.000`** | **`$90.026.300`** |
 | **Opción 3** | Traslado intermedio con mejoras | `$81.700.000` | `$95.750.000` |
+| **Opción 5A (Nueva ★)** | Intermedio (`Op 3`) + Mezzanine recortado + **Tolva Única con Bypass Dual** *(ahorra `$19M` retrabajo Fase 2)* | **`$88.500.000`** | **`$103.838.700`** |
 | **Opción 2** | Mueble cortado + Sistema Big Bags (`600 kg`) | `$360.800.000` | `$427.880.000` |
 | **Opción 1** | Planta completa con automatización / Pesa Pack | `$394.000.000` | `$467.380.000` |
+
+> **Propuesta 5 (Tolva Única + Bypass Dual — [`diseno_tolva_unica_bypass.html`](./04_Ingenieria_Planos_y_Montaje/diseno_tolva_unica_bypass.html)):** Elimina Tolva A, recorta el mezzanine a `4,40 × 5,30 m` y modifica el fondo de la Tolva Pulmón (`1.600 kg`) a doble boca integrada en Inox 304 a `+2,540 mm` con 2 válvulas guillotina independientes (`EDT 4.6`: `$6,8M` Base). Boca #1 alimenta hoy los tornillos sinfines → *catch gate* de la ensacadora; Boca #2 queda en brida ciega con zona reservada en piso (`2,60 × 2,80 m`) para instalar Big Bag futuro sin mover la ensacadora (ahorro neto `$12,2M` Base + 0 días de parada).
 
 > **Regla de gobernanza:** Antes de regenerar los entregables de presupuesto/EDT (`02_Presupuesto_y_EDT/`) por cualquier cambio de alcance o precio, presentar el cálculo actualizado y confirmar con el usuario.
 
