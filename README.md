@@ -2,6 +2,8 @@
 
 Librería y repositorio centralizado de ingeniería, presupuestos, planos, cotizaciones y visor CAD 3D interactivo para el proyecto de traslado de la planta de **NOVAMIX Animal Nutrition S.A.S.** (`NIT 901074872`) desde **Bodega San Isidro** hacia **Bodega Parcelas de Cota (Bodega Azul)**.
 
+> **Portal en línea (todos los HTML y visores 3D):** https://ingea8a.github.io/PROYECTO-BODEGA-AZUL/
+
 > **Para otras sesiones de IA / Antigravity:** Lee primero [`CONTEXTO_MAESTRO.md`](./CONTEXTO_MAESTRO.md) antes de modificar planos, costos o el visor 3D. Contiene todas las especificaciones técnicas, cifras conciliadas y convenciones del proyecto.
 
 ---
