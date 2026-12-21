@@ -717,9 +717,15 @@
           <div class="slide-num">Lámina 3 · 5A vs 5B</div>
         </div>
 
-        <p class="lead" data-editable>
-          Las opciones <strong>5A</strong> y <strong>5B</strong> permiten arrancar hoy con una inversión moderada (~$88,5M–$98,7M Base) y dejar el espacio y la conexión listos para instalar la llenadora de Big Bag en Fase 2 <strong>sin mover la ensacadora ni parar producción</strong>.
-        </p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <p class="lead" data-editable style="margin-bottom:0;flex:1;min-width:280px;">
+            Las opciones <strong>5A</strong> y <strong>5B</strong> permiten arrancar hoy con una inversión moderada (~$88,5M–$98,7M Base) y dejar el espacio y la conexión listos para instalar la llenadora de Big Bag en Fase 2 <strong>sin mover la ensacadora ni parar producción</strong>.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="cbtn active" style="padding:10px 16px;font-size:0.95rem;border:2px solid #6ee7b7;box-shadow:0 4px 14px rgba(5,150,105,0.35);" onclick="openVideoModal()">🎬 Ver Video Explicativo 3D (54 s)</button>
+            <a class="cbtn blue" style="padding:10px 14px;font-size:0.9rem;" href="03_Presentaciones_y_Dossier/Video_Bypass_Opcion5_NOVAMIX.mp4" download>⬇️ Descargar MP4</a>
+          </div>
+        </div>
 
         <div class="grid-2">
           <!-- 5A -->
@@ -1020,6 +1026,26 @@
 
   </div>
 
+  <!-- MODAL REPRODUCTOR DE VIDEO 3D BYPASS -->
+  <div class="modal-bg" id="video-modal" onclick="if(event.target===this)closeVideoModal()">
+    <div class="modal-card" style="width:min(980px,96vw);background:#0f172a;color:#ffffff;border:2px solid #10b981;padding:18px 20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+        <div>
+          <h3 style="font-size:1.15rem;font-weight:900;color:#6ee7b7;">🎬 Video 3D Explicativo — Sistema Bypass (Opción 5A y 5B)</h3>
+          <p style="font-size:0.85rem;color:#cbd5e1;">HD 1280×720 · Narración en español colombiano · 54 segundos</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <a class="tbtn green" style="text-decoration:none;display:inline-flex;align-items:center;" href="03_Presentaciones_y_Dossier/Video_Bypass_Opcion5_NOVAMIX.mp4" download>⬇️ Descargar MP4</a>
+          <button class="tbtn" onclick="closeVideoModal()">✖ Cerrar</button>
+        </div>
+      </div>
+      <video id="bypass-video" controls preload="metadata" playsinline style="width:100%;max-height:68vh;border-radius:10px;background:#000;display:block;">
+        <source src="03_Presentaciones_y_Dossier/Video_Bypass_Opcion5_NOVAMIX.mp4" type="video/mp4" />
+        Tu navegador no soporta reproducción de video MP4.
+      </video>
+    </div>
+  </div>
+
   <!-- MODAL PARA ORGANIZAR / OCULTAR LÁMINAS -->
   <div class="modal-bg" id="org-modal">
     <div class="modal-card">
@@ -1242,6 +1268,17 @@
       if (!confirm('¿Restaurar todos los textos editados a su versión original?')) return;
       Object.keys(localStorage).forEach(k => { if (k.startsWith('novamix_ceo_edit_')) localStorage.removeItem(k); });
       location.reload();
+    }
+
+    function openVideoModal() {
+      document.getElementById('video-modal').classList.add('open');
+      const v = document.getElementById('bypass-video');
+      if (v) { v.play().catch(() => {}); }
+    }
+    function closeVideoModal() {
+      const v = document.getElementById('bypass-video');
+      if (v) { v.pause(); }
+      document.getElementById('video-modal').classList.remove('open');
     }
 
     function openOrganizer() {
