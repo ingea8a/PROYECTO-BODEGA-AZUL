@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación Ejecutiva CEO — Traslado Planta NOVAMIX (San Isidro → Bodega Azul Cota)</title>
+  <style>
+    :root {
+      --font-scale: 1;
+      --navy-950: #071330;
+      --navy-900: #0b1f52;
+      --navy-800: #1e3a8a;
+      --sky-600: #0284c7;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --amber-600: #d97706;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: #0f172a;
+      color: var(--slate-900);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* BARRA SUPERIOR DE CONTROL (SENCILLA Y CLARA) */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .topbar {
+      background: linear-gradient(90deg, var(--navy-950), var(--navy-900));
+      color: #ffffff;
+      border-bottom: 2px solid #38bdf8;
+      padding: 7px 16px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 8px 14px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+    @media (max-width: 1180px) {
+      .topbar { grid-template-columns: 1fr auto; }
+      .slide-tabs { grid-column: 1 / -1; }
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      background: var(--emerald-600);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 11.5px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      letter-spacing: 0.5px;
+    }
+    .brand-txt h1 {
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .brand-txt span {
+      font-size: 11px;
+      color: #93c5fd;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* PESTAÑAS DE LÁMINAS */
+    .slide-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .stab {
+      border: 1px solid #334155;
+      background: rgba(255,255,255,0.06);
+      color: #cbd5e1;
+      border-radius: 7px;
+      padding: 5.5px 9px;
+      font-size: 11.8px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .stab:hover { background: rgba(56, 189, 248, 0.2); color: #ffffff; border-color: #38bdf8; }
+    .stab.active { background: #0284c7; color: #ffffff; border-color: #7dd3fc; box-shadow: 0 0 10px rgba(56,189,248,0.4); }
+
+    /* HERRAMIENTAS DE LETRA Y AJUSTE */
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+    .tbtn {
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 7px;
+      padding: 5px 8.5px;
+      font-size: 11.8px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s;
+      white-space: nowrap;
+    }
+    .tbtn:hover { background: #334155; border-color: #38bdf8; }
+    .tbtn.on { background: #d97706; border-color: #fde047; color: #ffffff; }
+    .tbtn.green { background: #059669; border-color: #6ee7b7; }
+
+    /* ÁREA PRINCIPAL DE LA DIAPOSITIVA */
+    .stage {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 18px 14px 18px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1360px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px 26px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+      border: 1px solid #cbd5e1;
+      animation: fadeIn 0.22s ease;
+    }
+    .slide.active { display: block; }
+    .slide.cad-slide {
+      max-width: 1520px;
+      padding: 10px 14px;
+      height: calc(100vh - 122px);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .slide.cad-slide.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      border-bottom: 3px solid var(--navy-900);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .slide-kicker {
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--sky-600);
+      margin-bottom: 4px;
+    }
+    .slide-hdr h2 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--navy-950);
+      line-height: 1.18;
+    }
+    .slide-num {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1.5px solid #7dd3fc;
+      font-size: 0.85rem;
+      font-weight: 900;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* ELEMENTOS COMUNES DE LECTURA MUY CLARA */
+    .lead {
+      font-size: 1.08rem;
+      color: var(--slate-700);
+      margin-bottom: 18px;
+      max-width: 1080px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .kpi.blue { background: #f0f9ff; border-color: #38bdf8; }
+    .kpi.green { background: #ecfdf5; border-color: #10b981; }
+    .kpi.amber { background: #fffbeb; border-color: #f59e0b; }
+    .kpi.dark { background: var(--navy-900); border-color: #38bdf8; color: #ffffff; }
+    .kpi .klbl {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--slate-500);
+    }
+    .kpi.dark .klbl { color: #7dd3fc; }
+    .kpi .kval {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--navy-950);
+      margin: 4px 0 2px;
+      line-height: 1.15;
+    }
+    .kpi.dark .kval { color: #ffffff; }
+    .kpi .ksub {
+      font-size: 0.88rem;
+      color: var(--slate-700);
+      font-weight: 600;
+    }
+    .kpi.dark .ksub { color: #cbd5e1; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 960px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .slide { padding: 18px; }
+    }
+
+    .card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card.highlight-green { background: #ecfdf5; border-color: #059669; }
+    .card.highlight-blue { background: #f0f9ff; border-color: #0284c7; }
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--navy-950);
+    }
+    .card ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.98rem;
+      color: var(--slate-700);
+    }
+
+    /* CALCULADORA INTERACTIVA DE 7 CAMINOS */
+    .calc-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+    }
+    .calc-toggles {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .chk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .chk-pill input { width: 18px; height: 18px; accent-color: #059669; }
+
+    .path-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 1120px) { .path-cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .path-cards { grid-template-columns: 1fr; } }
+    .pcard {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .pcard:hover { border-color: #0284c7; transform: translateY(-2px); }
+    .pcard.selected {
+      border: 3px solid #059669;
+      background: #ecfdf5;
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.2);
+    }
+    .pcard .ptag {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #0369a1;
+    }
+    .pcard.rec .ptag { color: #047857; }
+    .pcard .pname {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--navy-950);
+    }
+    .pcard .pprice {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #0b1f52;
+    }
+    .pcard.selected .pprice { color: #065f46; }
+    .pcard .piva {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--slate-500);
+    }
+    .pcard .pnote {
+      font-size: 0.85rem;
+      color: var(--slate-700);
+    }
+
+    .calc-summary {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 13px 18px;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    @media (max-width: 900px) { .calc-summary { grid-template-columns: 1fr 1fr; } }
+    .cs-lbl { font-size: 0.78rem; text-transform: uppercase; color: #93c5fd; font-weight: 800; }
+    .cs-val { font-size: 1.5rem; font-weight: 900; color: #ffffff; margin-top: 2px; }
+    .cs-val.green { color: #6ee7b7; }
+    .cs-val.amber { color: #fde047; }
+
+    /* TABLAS CLARAS */
+    table.clean-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #cbd5e1;
+    }
+    table.clean-tbl th {
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 12px 14px;
+      text-align: left;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    table.clean-tbl td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      color: var(--slate-900);
+      vertical-align: top;
+    }
+    table.clean-tbl tr:nth-child(even) td { background: #f8fafc; }
+    table.clean-tbl tr.best td { background: #ecfdf5; font-weight: 700; }
+    table.clean-tbl td.num, table.clean-tbl th.num { text-align: right; white-space: nowrap; }
+
+    /* VISOR CAD 3D EMBEBIDO */
+    .cad-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 12px;
+    }
+    .cad-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cbtn {
+      border: 1.5px solid #475569;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cbtn:hover { background: #334155; border-color: #38bdf8; }
+    .cbtn.active { background: #059669; border-color: #6ee7b7; color: #ffffff; }
+    .cbtn.blue { background: #0284c7; border-color: #7dd3fc; }
+    .cad-frame-wrap {
+      flex: 1;
+      min-height: 460px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #0284c7;
+      background: #0b1120;
+      position: relative;
+    }
+    .cad-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* BARRA INFERIOR DE NAVEGACIÓN */
+    .bottombar {
+      background: #0b1120;
+      color: #e2e8f0;
+      border-top: 1px solid #334155;
+      padding: 7px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      border: 1.5px solid #38bdf8;
+      background: #0284c7;
+      color: #ffffff;
+      border-radius: 9px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: #0369a1; }
+    .nav-btn.sec { background: #1e293b; border-color: #475569; }
+    .nav-btn.sec:hover { background: #334155; border-color: #94a3b8; }
+    .progress-info { font-size: 13.5px; font-weight: 800; color: #93c5fd; }
+
+    /* MODO EDICIÓN EN VIVO Y ORGANIZADOR */
+    body.edit-mode [data-editable] {
+      outline: 2px dashed #f59e0b;
+      outline-offset: 4px;
+      background: rgba(254, 243, 199, 0.35);
+      border-radius: 6px;
+      cursor: text;
+    }
+    .edit-banner {
+      display: none;
+      background: #fef3c7;
+      color: #78350f;
+      border-bottom: 2px solid #f59e0b;
+      padding: 7px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+    }
+    body.edit-mode .edit-banner { display: block; }
+
+    /* MODAL ORGANIZAR AGENDA */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      width: min(560px, 100%);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .org-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .notes-area {
+      width: 100%;
+      min-height: 140px;
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--slate-900);
+      background: #fffbeb;
+    }
+
+    /* FAQ */
+    .faq-item {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      margin-bottom: 10px;
+    }
+    .faq-q { font-weight: 900; color: var(--navy-900); font-size: 1.03rem; margin-bottom: 4px; }
+    .faq-a { color: var(--slate-700); font-size: 0.96rem; }
+
+    @media print {
+      .topbar, .bottombar, .edit-banner, .cad-toolbar { display: none !important; }
+      .app-shell { height: auto; overflow: visible; }
+      .stage { overflow: visible; padding: 0; background: #ffffff; display: block; }
+      .slide { display: block !important; box-shadow: none; border: none; page-break-after: always; margin-bottom: 20px; }
+      .slide.cad-slide { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- BARRA SUPERIOR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">NOVAMIX</div>
+        <div class="brand-txt">
+          <h1>Traslado San Isidro → Bodega Azul (Cota)</h1>
+          <span>Presentación Interactiva para Revisión CEO</span>
+        </div>
+      </div>
+
+      <nav class="slide-tabs" id="slide-tabs"></nav>
+
+      <div class="tools">
+        <button class="tbtn" onclick="changeFont(-0.08)" title="Reducir tamaño de letra">A−</button>
+        <button class="tbtn" onclick="resetFont()" title="Letra normal">A</button>
+        <button class="tbtn" onclick="changeFont(0.08)" title="Agrandar letra">A+</button>
+        <button class="tbtn" id="btn-edit" onclick="toggleEditMode()" title="Editar textos y notas en vivo">✏️ Ajustar</button>
+        <button class="tbtn" onclick="openOrganizer()" title="Organizar u ocultar láminas">🗂️ Agenda</button>
+        <button class="tbtn green" onclick="window.print()" title="Imprimir o guardar en PDF">🖨️ PDF</button>
+      </div>
+    </header>
+
+    <div class="edit-banner">
+      ✏️ MODO AJUSTE ACTIVO: Haz clic sobre cualquier título, punto o nota para editarlo en vivo durante la reunión (se guarda automáticamente en este navegador).
+    </div>
+
+    <!-- CONTENEDOR DE LÁMINAS -->
+    <main class="stage">
+
+      <!-- LÁMINA 1: PORTADA Y CONTEXTO -->
+      <section class="slide active" data-slide-id="s1" data-title="1. Resumen">
+        <div class="slide-hdr">
+          <div>
+            <div class="slide-kicker">NOVAMIX Animal Nutrition S.A.S. · NIT 901074872</div>
+            <h2 data-editable>Traslado de Planta: San Isidro → Bodega Azul (Parcelas de Cota)</h2>
+          </div>
+          <div class="slide-num">Lámina 1 · Contexto</div>
+        </div>
+
+        <p class="lead" data-editable>
+          Presentación ejecutiva para definir el <strong>camino técnico y de inversión</strong> del traslado de planta. El presupuesto aproximado ya fue pre-revisado con <strong>Néstor</strong>; el objetivo hoy es alinear el <strong>visto bueno técnico y de dirección (CEO)</strong> para arrancar ejecución.
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi blue">
+            <div class="klbl">Nueva Bodega Cota</div>
+            <div class="kval">30 × 10 m</div>
+            <div class="ksub">Altura útil 7,35 m · 17 Racks de 5 niveles</div>
+          </div>
+          <div class="kpi green">
+            <div class="klbl">Rango de Inversión Fase 1</div>
+            <div class="kval">$37,8M – $394M</div>
+            <div class="ksub">7 caminos conciliados (Base sin IVA)</div>
+          </div>
+          <div class="kpi amber">
+            <div class="klbl">Recomendación Ingeniería</div>
+            <div class="kval">Opción 5B · $98,7M</div>
+            <div class="ksub">Lista para Big Bag futuro ($94,2M en carbono)</div>
+          </div>
+          <div class="kpi dark">
+            <div class="klbl">Entrega San Isidro (EDT 2.0)</div>
+            <div class="kval">Incluida ($2,75M)</div>
+            <div class="ksub">Contemplada obligatoriamente en las 7 rutas</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card highlight-blue">
+            <h3>🎯 Qué vamos a decidir en esta reunión</h3>
+            <ul data-editable>
+              <li><strong>Elegir el camino de Fase 1:</strong> ¿traslado económico, camino intermedio <em>Big Bag-Ready</em> (5A o 5B), o Big Bag desde el Día 1?</li>
+              <li><strong>Definir opcionales clave:</strong> inclusión del <strong>Tanque de Pesaje de Aceite (+$8,5M Base)</strong> que corrige merma &gt;10%.</li>
+              <li><strong>Validar distribución en 3D:</strong> recorrer juntos el <strong>Visor CAD 3D en vivo</strong> (Lámina 4) para resolver cualquier duda de espacio, racks o maniobra de montacargas.</li>
+            </ul>
+          </div>
+          <div class="card highlight-green">
+            <h3>✅ Puntos técnicos ya resueltos en ingeniería</h3>
+            <ul data-editable>
+              <li><strong>Mezcladora 1.600 kg empotrada (90 cm):</strong> orientada transversalmente con carga posterior segura mediante pantógrafo extensible.</li>
+              <li><strong>Escalera en caracol al fondo derecho:</strong> despeja 100% la esquina Norte y el giro del montacargas.</li>
+              <li><strong>Racks R-13 y R-14 despejados:</strong> más de 2,3 m de holgura libre frente a la zona reservada del Big Bag.</li>
+              <li><strong>Opción 5B desacoplada:</strong> permite crecer a Big Bag mañana con <strong>0 días de parada</strong> en la ensacadora.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- LÁMINA 2: LOS 7 CAMINOS Y CALCULADORA INTERACTIVA -->
+      <section class="slide" data-slide-id="s2" data-title="2. 7 Caminos y Precios">
+        <div class="slide-hdr">
+          <div>
+            <div class="slide-kicker">Presupuesto Maestro Conciliado (COP)</div>
+            <h2 data-editable>Comparativo Interactivo de los 7 Caminos Disponibles</h2>
+          </div>
+          <div class="slide-num">Lámina 2 · Presupuesto</div>
+        </div>
+
+        <div class="calc-controls">
+          <div style="font-weight:900;color:#0b1f52;">🎛️ Ajusta los parámetros en vivo (haz clic en cualquier camino):</div>
+          <div class="calc-toggles">
+            <label class="chk-pill">
+              <input type="checkbox" id="chk-oil" onchange="renderCalc()" />
+              🛢️ + Tanque Aceite Inox (+$8,5M Base)
+            </label>
+            <label class="chk-pill">
+              <input type="checkbox" id="chk-carbon" onchange="renderCalc()" />
+              ⚙️ Versión Acero al Carbono (-$4,5M en 5B / -$8M en Big Bag)
+            </label>
+          </div>
+        </div>
+
+        <div class="path-cards" id="path-cards"></div>
+
+        <div class="calc-summary" id="calc-summary">
+          <div>
+            <div class="cs-lbl">Camino Seleccionado</div>
+            <div class="cs-val" id="cs-name" style="font-size:1.25rem;">Opción 5B · Sinfín Traspaso</div>
+            <div id="cs-desc" style="font-size:0.88rem;color:#cbd5e1;margin-top:3px;"></div>
+          </div>
+          <div>
+            <div class="cs-lbl">Fase 1 Base (Sin IVA)</div>
+            <div class="cs-val green" id="cs-base">$98.700.000</div>
+          </div>
+          <div>
+            <div class="cs-lbl">Fase 1 Total (Con IVA)</div>
+            <div class="cs-val" id="cs-iva">$115.976.700</div>
+          </div>
+          <div>
+            <div class="cs-lbl">Fase 2 Futura Big Bag</div>
+            <div class="cs-val amber" id="cs-f2">$303,8M Base</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LÁMINA 3: DETALLE 5A vs 5B (BIG BAG-READY) -->
+      <section class="slide" data-slide-id="s3" data-title="3. Opciones 5A vs 5B">
+        <div class="slide-hdr">
+          <div>
+            <div class="slide-kicker">Ingeniería de Crecimiento sin Retrabajos</div>
+            <h2 data-editable>¿Cómo dejamos la planta lista hoy para conectar Big Bag mañana?</h2>
+          </div>
+          <div class="slide-num">Lámina 3 · 5A vs 5B</div>
+        </div>
+
+        <p class="lead" data-editable>
+          Las opciones <strong>5A</strong> y <strong>5B</strong> permiten arrancar hoy con una inversión moderada (~$88,5M–$98,7M Base) y dejar el espacio y la conexión listos para instalar la llenadora de Big Bag en Fase 2 <strong>sin mover la ensacadora ni parar producción</strong>.
+        </p>
+
+        <div class="grid-2">
+          <!-- 5A -->
+          <div class="card highlight-blue">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h3>🔀 Opción 5A: Tolva Única + Bypass Dual</h3>
+              <span style="background:#0284c7;color:#fff;padding:4px 10px;border-radius:999px;font-weight:900;font-size:0.85rem;">$88,5M Base</span>
+            </div>
+            <svg viewBox="0 0 500 155" style="width:100%;height:auto;background:#ffffff;border-radius:10px;border:1px solid #bae6fd;">
+              <rect x="14" y="45" width="106" height="62" rx="9" fill="#bae6fd" stroke="#0369a1" stroke-width="2.2"/>
+              <text x="67" y="72" text-anchor="middle" font-size="13" font-weight="900" fill="#0c4a6e">Mezcladora</text>
+              <text x="67" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">1.600 kg</text>
+              <line x1="122" y1="76" x2="152" y2="76" stroke="#0284c7" stroke-width="3"/>
+              <polygon points="152,70 164,76 152,82" fill="#0284c7"/>
+              <polygon points="166,36 286,36 264,110 234,110 226,86 218,110 188,110" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.2"/>
+              <text x="226" y="62" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0f172a">1 TOLVA</text>
+              <text x="226" y="78" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">Doble Boca "W"</text>
+              <rect x="186" y="112" width="34" height="11" rx="2" fill="#10b981" stroke="#065f46"/>
+              <rect x="232" y="112" width="34" height="11" rx="2" fill="#f59e0b" stroke="#92400e"/>
+              <path d="M 288,58 L 322,42 L 340,42" fill="none" stroke="#059669" stroke-width="3"/>
+              <polygon points="340,36 352,42 340,48" fill="#059669"/>
+              <rect x="354" y="14" width="134" height="56" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2.2"/>
+              <text x="421" y="38" text-anchor="middle" font-size="12.5" font-weight="900" fill="#064e3b">Ensacadora HOY</text>
+              <text x="421" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">Guillotina #1 Abierta</text>
+              <path d="M 288,92 L 322,110 L 340,110" fill="none" stroke="#0284c7" stroke-width="2.8" stroke-dasharray="6,3"/>
+              <polygon points="340,104 352,110 340,116" fill="#0284c7"/>
+              <rect x="354" y="82" width="134" height="56" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,3"/>
+              <text x="421" y="106" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0c4a6e">Big Bag MAÑANA</text>
+              <text x="421" y="123" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">Brida Ciega #2 Lista</text>
+            </svg>
+            <ul data-editable>
+              <li><strong>Ventaja principal:</strong> menor costo adicional hoy (<strong>+$6,8M Base</strong>) y recorte del mezzanine a 4,40 × 5,30 m.</li>
+              <li><strong>Limpieza:</strong> caída 100% por gravedad, cero retención de producto entre lotes.</li>
+              <li><strong>A tener en cuenta:</strong> ambas máquinas nacen del mismo punto físico bajo la tolva (espacio más ajustado).</li>
+              <li><strong>Ahorro Fase 2:</strong> ahorra <strong>$19,0M Base</strong> en retrabajos (sin reubicar ensacadora ni Tolva 90 cm).</li>
+            </ul>
+          </div>
+
+          <!-- 5B -->
+          <div class="card highlight-green">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h3>🔄 Opción 5B: Sinfín Traspaso Automático ★</h3>
+              <span style="background:#059669;color:#fff;padding:4px 10px;border-radius:999px;font-weight:900;font-size:0.85rem;">$98,7M Base</span>
+            </div>
+            <svg viewBox="0 0 500 155" style="width:100%;height:auto;background:#ffffff;border-radius:10px;border:1px solid #6ee7b7;">
+              <rect x="10" y="18" width="94" height="48" rx="8" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/>
+              <text x="57" y="39" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0c4a6e">Mezcladora</text>
+              <text x="57" y="54" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0369a1">1.600 kg</text>
+              <line x1="104" y1="42" x2="122" y2="42" stroke="#0369a1" stroke-width="2.5"/>
+              <polygon points="122,37 132,42 122,47" fill="#0369a1"/>
+              <polygon points="134,15 214,15 198,72 150,72" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+              <text x="174" y="40" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">TOLVA B</text>
+              <text x="174" y="54" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">1.600 kg</text>
+              <circle cx="206" cy="54" r="5.5" fill="#f59e0b" stroke="#92400e"/>
+              <line x1="174" y1="72" x2="174" y2="90" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="4,2"/>
+              <polygon points="169,90 174,99 179,90" fill="#0284c7"/>
+              <rect x="110" y="100" width="128" height="43" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" stroke-dasharray="5,3"/>
+              <text x="174" y="119" text-anchor="middle" font-size="11" font-weight="900" fill="#0c4a6e">Big Bag MAÑANA</text>
+              <text x="174" y="134" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0369a1">Boca Oeste Lista</text>
+              <rect x="216" y="31" width="124" height="22" rx="5" fill="#10b981" stroke="#065f46" stroke-width="2"/>
+              <text x="278" y="45.5" text-anchor="middle" font-size="10.2" font-weight="900" fill="#ffffff">SINFÍN Ø8" × 3,5m</text>
+              <text x="278" y="23" text-anchor="middle" font-size="9.2" font-weight="800" fill="#065f46">Auto · 3 Sensores Paleta</text>
+              <polygon points="340,36 352,42 340,48" fill="#065f46"/>
+              <polygon points="354,15 440,15 422,72 372,72" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+              <text x="397" y="40" text-anchor="middle" font-size="11" font-weight="900" fill="#064e3b">TOLVA A</text>
+              <text x="397" y="54" text-anchor="middle" font-size="9" font-weight="700" fill="#047857">Original</text>
+              <circle cx="432" cy="27" r="5" fill="#ef4444" stroke="#7f1d1d"/>
+              <circle cx="426" cy="57" r="5" fill="#10b981" stroke="#064e3b"/>
+              <text x="448" y="31" font-size="8.8" font-weight="800" fill="#991b1b">85%</text>
+              <text x="442" y="61" font-size="8.8" font-weight="800" fill="#065f46">30%</text>
+              <line x1="397" y1="72" x2="397" y2="90" stroke="#059669" stroke-width="2.8"/>
+              <polygon points="392,90 397,99 402,90" fill="#059669"/>
+              <rect x="322" y="100" width="150" height="43" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2.2"/>
+              <text x="397" y="119" text-anchor="middle" font-size="11" font-weight="900" fill="#064e3b">Ensacadora INTACTA</text>
+              <text x="397" y="134" text-anchor="middle" font-size="9.2" font-weight="700" fill="#047857">100% Desacoplada</text>
+            </svg>
+            <ul data-editable>
+              <li><strong>Ventaja operativa clave:</strong> la ensacadora sigue <strong>100% original e inundada</strong> bajo Tolva A (cero riesgo en el <em>catch gate</em>).</li>
+              <li><strong>Automatización:</strong> 3 sensores de paleta rotativa (<code>LSL-B</code>, <code>LSL-A</code>, <code>LSH-A</code>) en Tablero T-MZ con registro rápido de limpieza.</li>
+              <li><strong>Separación física ideal:</strong> Big Bag en Tolva B (Sur) y Ensacadora en Tolva A (Norte).</li>
+              <li><strong>Alternativa económica:</strong> en Acero al Carbono baja a <strong>$94,2M Base</strong> (-$4,5M). Ahorra <strong>$14,0M</strong> y 0 paradas en Fase 2.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- LÁMINA 4: VISOR CAD 3D INTERACTIVO EN VIVO -->
+      <section class="slide cad-slide" data-slide-id="s4" data-title="4. Visor CAD 3D">
+        <div class="cad-toolbar">
+          <div style="font-weight:900;font-size:0.95rem;color:#7dd3fc;">
+            📐 VISOR CAD 3D EN VIVO (Rota con clic izquierdo · Zoom con rueda)
+          </div>
+          <div class="cad-btns">
+            <button class="cbtn active" id="cad-b-5b" onclick="loadCad('01_Visor_CAD_3D/Visor_CAD_3D_Montaje_EDT_NOVAMIX.html?op=Op5B&step=6&view=traspaso', this)">🔄 Opción 5B (Sinfín Traspaso)</button>
+            <button class="cbtn" id="cad-b-5a" onclick="loadCad('01_Visor_CAD_3D/Visor_CAD_3D_Montaje_EDT_NOVAMIX.html?op=Op5A&step=6', this)">🔀 Opción 5A (Bypass)</button>
+            <button class="cbtn" id="cad-b-1" onclick="loadCad('01_Visor_CAD_3D/Visor_CAD_3D_Montaje_EDT_NOVAMIX.html?op=Op1&step=6', this)">🏭 Opción 1 (Completa)</button>
+            <button class="cbtn" id="cad-b-en" onclick="loadCad('01_Visor_CAD_3D/Visor_CAD_3D_ENESVAL_NOVAMIX.html', this)">🚜 ENESVAL + Pantógrafo</button>
+            <a class="cbtn blue" id="cad-open-ext" href="01_Visor_CAD_3D/Visor_CAD_3D_Montaje_EDT_NOVAMIX.html?op=Op5B&step=6&view=traspaso" target="_blank">⛶ Pantalla Completa</a>
+          </div>
+        </div>
+        <div class="cad-frame-wrap">
+          <iframe id="cad-iframe" title="Visor CAD 3D NOVAMIX" src="about:blank"></iframe>
+        </div>
+      </section>
+
+      <!-- LÁMINA 5: COMPARATIVO PROVEEDORES BIG BAG -->
+      <section class="slide" data-slide-id="s5" data-title="5. Pesa Pack vs ENESVAL">
+        <div class="slide-hdr">
+          <div>
+            <div class="slide-kicker">Análisis Tecnológico y Costo Puesto en Planta (Landed Cost)</div>
+            <h2 data-editable>Comparativo de Proveedores de Empaque: Pesa Pack vs. ENESVAL</h2>
+          </div>
+          <div class="slide-num">Lámina 5 · Proveedores</div>
+        </div>
+
+        <p class="lead" data-editable>
+          Comparativo directo puesto en Bodega Azul Cota (tasa de referencia europea <strong>1 € = $4.600 COP</strong>, importación <strong>+35%</strong> equipo puntual y <strong>+7%</strong> línea completa).
+        </p>
+
+        <table class="clean-tbl">
+          <thead>
+            <tr>
+              <th>Proveedor / Propuesta</th>
+              <th>Alcance Técnico</th>
+              <th class="num">Precio Base / EXW</th>
+              <th class="num">Factor Import.</th>
+              <th class="num">Puesto en Cota (Base COP)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="best">
+              <td><strong>Pesa Pack — Inox 304 ★</strong></td>
+              <td>Llenadora Big Bag 600 kg (±600 g) + Sistema Inflado y Aspiración + Doble Tornillo</td>
+              <td class="num">$292.500.000</td>
+              <td class="num">Nacional (Manizales)</td>
+              <td class="num" style="color:#065f46;font-size:1.1rem;">$292,5M COP</td>
+            </tr>
+            <tr>
+              <td><strong>Pesa Pack — Acero Carbono</strong></td>
+              <td>Misma solución técnica en acero al carbono (ahorro ~$8M)</td>
+              <td class="num">$284.500.000</td>
+              <td class="num">Nacional (Manizales)</td>
+              <td class="num">$284,5M COP</td>
+            </tr>
+            <tr>
+              <td><strong>ENESVAL (España) — Solo Big Bag</strong></td>
+              <td>Estación llenado Big Bag pesada neta (Oferta 3322026)</td>
+              <td class="num">48.000 € EXW</td>
+              <td class="num">+35% (vol. pequeño)</td>
+              <td class="num">~$298,1M COP</td>
+            </tr>
+            <tr>
+              <td><strong>ENESVAL — Línea Completa</strong></td>
+              <td>Big Bag + 2×BSB + Colocador + Fischbein + Paletizador PFT-900.1 + Enfardadora</td>
+              <td class="num">544.800 € EXW</td>
+              <td class="num">+7% (vol. grande)</td>
+              <td class="num">~$2.681,5M COP</td>
+            </tr>
+            <tr>
+              <td><strong>Tecnisol (Soporte Local)</strong></td>
+              <td>Desmonte, montaje mecánico/eléctrico de ensacadora actual</td>
+              <td class="num">$27.700.000</td>
+              <td class="num">Nacional</td>
+              <td class="num">$27,7M COP</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="grid-2" style="margin-top:18px;">
+          <div class="card highlight-green">
+            <h3>✅ Por qué Pesa Pack es la mejor base para Fase 2</h3>
+            <ul data-editable>
+              <li>Soporte técnico y repuestos locales en Colombia (Manizales) sin trámites aduaneros.</li>
+              <li>Acero Inox 304 puesto en Cota por <strong>~$5,6M menos</strong> que ENESVAL en acero al carbono.</li>
+              <li>Mismo principio de doble tornillo que la ensacadora actual de NOVAMIX.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>📌 Cuándo tendría sentido evaluar ENESVAL Completo</h3>
+            <ul data-editable>
+              <li>Solo en un escenario futuro de expansión de alto volumen que justifique robotizar paletizado y enfardado (~$2.681M).</li>
+              <li>El Visor CAD 3D (Lámina 4, botón <em>ENESVAL + Pantógrafo</em>) ya valida que el layout de Cota permite visualizar ese tren completo.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- LÁMINA 6: CRONOGRAMA MACRO Y 17 PASOS -->
+      <section class="slide" data-slide-id="s6" data-title="6. Cronograma">
+        <div class="slide-hdr">
+          <div>
+            <div class="slide-kicker">Hoja de Ruta de Ejecución (Con +30% de Margen de Seguridad)</div>
+            <h2 data-editable>Cronograma Macro de Traslado y Puesta en Marcha</h2>
+          </div>
+          <div class="slide-num">Lámina 6 · Tiempos</div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="card highlight-blue">
+            <h3>Fase A — Desmonte y Traslado (Semanas 1 a 5 · 23 días hábiles)</h3>
+            <ul data-editable>
+              <li>Soplado en alturas en San Isidro (4d) <strong>antes</strong> de retirar racks y montacargas.</li>
+              <li>Desmonte/traslado de 17 Racks por terceros + eléctrico/neumático (4d).</li>
+              <li>Desmonte y remanufactura de Ensacadora (2d) y Mezcladora/overhaul (6d).</li>
+              <li>Tumbar/alistar torre (4d) y traslado a Cota con <strong>2 montacargas simultáneos</strong> (3d).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Fase B — Entrega San Isidro (En paralelo: Semanas 5 a 12)</h3>
+            <ul data-editable>
+              <li>Corre en paralelo mientras se monta la planta en Cota.</li>
+              <li>Pintura directa sin resane y aseo profundo de oficinas (<code>EDT 2.0: $2,75M</code>).</li>
+              <li>Traslado de enseres al 2° piso de Cota y entrega formal del inmueble.</li>
+            </ul>
+          </div>
+          <div class="card highlight-green">
+            <h3>Fase C — Montaje en Serie en Cota (Semanas 5 a 14)</h3>
+            <ul data-editable>
+              <li><strong>Serie 1 (13d):</strong> Torre, tablero T-MZ, acometida eléctrica y máquinas (incluye Bypass/Sinfín).</li>
+              <li><strong>Serie 2 (13d):</strong> Redes hidráulica (aceite PVC 1") y neumática (Galv 3/4" a 6 bar).</li>
+              <li><strong>Serie 3 (13d):</strong> Automatización, control y 3 sensores de nivel en T-MZ.</li>
+              <li><strong>Serie 4 (5d):</strong> Montaje y puesta en marcha de Ensacadora → <strong>Planta operando en S14</strong>.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Fase D — Llegada e Instalación Big Bag (Cuando se apruebe OC)</h3>
+            <ul data-editable>
+              <li>Fabricación Pesa Pack: <strong>~21 semanas</strong> desde OC y aprobación de planos (16 sem + 30%).</li>
+              <li>Instalación y puesta en marcha en Cota: <strong>13 días hábiles</strong> (S22 a S24).</li>
+              <li>En <strong>Opción 5A / 5B</strong> se acopla directo a la boca prevista con <strong>0 días de parada</strong> en sacos.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="cbtn blue" href="04_Ingenieria_Planos_y_Montaje/plan_maestro_desmonte_y_17_pasos_montaje.html" target="_blank">🛠️ Abrir Plan Detallado de 17 Pasos</a>
+          <a class="cbtn" style="background:#0f172a;" href="04_Ingenieria_Planos_y_Montaje/diseno_sinfin_traspaso_automatico.html" target="_blank">🔄 Abrir Lámina Técnica Opción 5B</a>
+          <a class="cbtn" style="background:#0f172a;" href="04_Ingenieria_Planos_y_Montaje/diseno_tolva_unica_bypass.html" target="_blank">🔀 Abrir Lámina Técnica Opción 5A</a>
+          <a class="cbtn active" href="https://script.google.com/macros/s/AKfycbwyZdOCmcqpEz4DlEgVeG6BVUpeYnM6aC5uZw9Smt24QxlTfQGwzqQOyM2fUZoJWsGH/exec" target="_blank">📊 Abrir App Web Gantt (Live)</a>
+        </div>
+      </section>
+
+      <!-- LÁMINA 7: ACLARACIÓN DE DUDAS Y ACUERDOS DE REUNIÓN -->
+      <section class="slide" data-slide-id="s7" data-title="7. Dudas y Acuerdos">
+        <div class="slide-hdr">
+          <div>
+            <div class="slide-kicker">Cierre Ejecutivo y Próximos Pasos</div>
+            <h2 data-editable>Aclaración de Dudas Clave y Acuerdos de Dirección</h2>
+          </div>
+          <div class="slide-num">Lámina 7 · Decisión</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="faq-item">
+              <div class="faq-q">1. ¿Si arrancamos con 5B, la ensacadora pierde precisión de peso?</div>
+              <div class="faq-a" data-editable>No. La ensacadora queda 100% original debajo de Tolva A; el sinfín de traspaso solo rellena Tolva A por nivel (enciende al 30%, apaga al 85%), manteniendo los sinfines dosificadores siempre inundados.</div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">2. ¿Cómo se controla la contaminación cruzada en el sinfín de traspaso?</div>
+              <div class="faq-a" data-editable>El sinfín Ø 8" lleva compuerta de limpieza rápida con clamps en la cola inferior para vaciar los ~15–25 kg remanentes, además de rutina de purga con carbonato en cambios de fórmula crítica.</div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">3. ¿Vale la pena incluir el Tanque de Pesaje de Aceite (+$8,5M)?</div>
+              <div class="faq-a" data-editable>Sí: corrige mermas de aceite superiores al 10% mediante dosificación gravimétrica exacta (30 kg / 6 bar sobre 4 celdas de carga), recuperando la inversión en pocos meses.</div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">4. ¿Qué necesitamos aprobar hoy para arrancar en Semana 1?</div>
+              <div class="faq-a" data-editable>(1) Camino elegido (ej. 5B o 5A), (2) Confirmar opcional Tanque de Aceite, (3) Autorizar cotizaciones formales de taller Inox y agenda de liberación de San Isidro.</div>
+            </div>
+          </div>
+
+          <div class="card highlight-green">
+            <h3>📝 Notas y Acuerdos de la Reunión (Editable en vivo)</h3>
+            <p style="font-size:0.9rem;color:#065f46;">Anota aquí las decisiones acordadas con dirección. Se guardan automáticamente en tu navegador y salen al imprimir en PDF.</p>
+            <textarea class="notes-area" id="meeting-notes" placeholder="Ejemplo:
+- Camino aprobado por CEO: ...
+- Opcional Tanque de Aceite: Sí / No
+- Material sinfín (Inox 304 / Acero Carbono): ...
+- Fecha objetivo de inicio Semana 1: ...
+- Próxima revisión: ..."></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+              <button class="tbtn green" onclick="copyNotes()">📋 Copiar Acuerdos</button>
+              <button class="tbtn" onclick="resetEdits()">↺ Restaurar Textos</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BARRA INFERIOR DE NAVEGACIÓN -->
+    <footer class="bottombar">
+      <button class="nav-btn sec" onclick="prevSlide()">◀ Anterior</button>
+      <div class="progress-info" id="progress-info">Lámina 1 de 7 · Usa ← y → para navegar</div>
+      <button class="nav-btn" onclick="nextSlide()">Siguiente ▶</button>
+    </footer>
+
+  </div>
+
+  <!-- MODAL PARA ORGANIZAR / OCULTAR LÁMINAS -->
+  <div class="modal-bg" id="org-modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="font-size:1.15rem;font-weight:900;color:#0b1f52;">🗂️ Organizar Agenda de la Presentación</h3>
+        <button class="tbtn" onclick="closeOrganizer()">✖ Cerrar</button>
+      </div>
+      <p style="font-size:0.9rem;color:#475569;margin-bottom:12px;">Activa, desactiva o reordena las láminas para adaptar la reunión a lo que quieras presentar:</p>
+      <div id="org-list"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+        <button class="tbtn" onclick="resetOrder()">↺ Orden Original</button>
+        <button class="tbtn green" onclick="closeOrganizer()">✔ Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PATHS = [
+      {
+        id: 'Op4B', tag: 'Bloque 1 · Mínima', name: 'Opción 4B* · Traslado Mínimo',
+        base: 37770000, iva: 5846300, total: 43616300,
+        f2Base: 326300000, oilIncluded: false, carbonDelta: 0,
+        note: 'Ensacadora interno · Sin acabados oficinas/LED',
+        desc: 'Traslado esencial más económico. Incluye 17 racks, redes y entrega San Isidro. En Fase 2 requiere reubicar ensacadora.'
+      },
+      {
+        id: 'Op4A', tag: 'Bloque 1 · Base Amp.', name: 'Opción 4A · Soporte Tecnisol',
+        base: 69970000, iva: 11964300, total: 81934300,
+        f2Base: 326300000, oilIncluded: false, carbonDelta: 0,
+        note: 'Con Tecnisol + Puesta en marcha Pesa Pack',
+        desc: 'Incluye desmonte/montaje oficial con Tecnisol y arranque Pesa Pack. Sin oficinas PVC ni reflectores extra.'
+      },
+      {
+        id: 'Op3', tag: 'Bloque 1 · Intermedia', name: 'Opción 3 · Intermedia c/ Mejoras',
+        base: 81700000, iva: 14046700, total: 95746700,
+        f2Base: 317800000, oilIncluded: false, carbonDelta: 0,
+        note: 'Oficinas P2 + 11 LED + Overhaul mezcladora',
+        desc: 'Bodega completamente acondicionada operando con ensacadora actual. Sin previsión para Big Bag.'
+      },
+      {
+        id: 'Op5A', tag: '★ Bloque 2 · Big Bag-Ready', name: 'Opción 5A · Tolva Única + Bypass',
+        base: 88500000, iva: 15338700, total: 103838700,
+        f2Base: 298800000, oilIncluded: false, carbonDelta: 0, rec: true,
+        note: 'Mezzanine recortado + Doble boca ($44,6M en 5C)',
+        desc: 'Opción 3 + fondo doble boca Inox 304 con 2 guillotinas (+$6,8M). Ahorra $19,0M en retrabajos y 0 paradas en Fase 2.'
+      },
+      {
+        id: 'Op5B', tag: '★ Bloque 2 · RECOMENDADA', name: 'Opción 5B · Sinfín Traspaso Auto',
+        base: 98700000, iva: 17276700, total: 115976700,
+        f2Base: 303800000, oilIncluded: false, carbonDelta: -4500000, rec: true,
+        note: 'Ensacadora 100% intacta + 3 sensores en T-MZ',
+        desc: 'Opción 3 + sinfín inclinado Ø8" × 3,5 m (Tolva B→A) + 3 sensores de paleta. Ahorra $14,0M y 0 días de parada en Fase 2.'
+      },
+      {
+        id: 'Op2', tag: 'Bloque 3 · Big Bag Día 1', name: 'Opción 2 · Solo Big Bag 600 kg',
+        base: 360800000, iva: 67075700, total: 427875700,
+        f2Base: 0, oilIncluded: true, carbonDelta: -8000000,
+        note: 'Mueble cortado + Big Bag Pesa Pack (sin sacos)',
+        desc: 'Incluye Big Bag Pesa Pack 600 kg + Inflado ($292,5M) y Tanque Aceite ($8,5M). Omite línea de ensacadora 25 kg.'
+      },
+      {
+        id: 'Op1', tag: 'Bloque 3 · Llave en Mano', name: 'Opción 1 · Planta Completa Día 1',
+        base: 394000000, iva: 73383700, total: 467383700,
+        f2Base: 0, oilIncluded: true, carbonDelta: -8000000,
+        note: 'Big Bag + Ensacadora + Mini-Tolva 90 cm',
+        desc: 'Todo incluido desde Día 1: ambas líneas operando, Tanque Aceite, aspiración Ø6", oficinas P2 y entrega San Isidro.'
+      }
+    ];
+
+    let selectedPathId = 'Op5B';
+
+    function fmtCOP(v) { return '$' + Math.round(v).toLocaleString('es-CO'); }
+    function fmtM(v) { return '$' + (v / 1e6).toFixed(1).replace('.', ',') + 'M'; }
+
+    function calcPathNumbers(p) {
+      const addOil = document.getElementById('chk-oil').checked && !p.oilIncluded;
+      const useCarbon = document.getElementById('chk-carbon').checked;
+      const oilBase = addOil ? 8500000 : 0;
+      const oilIva = addOil ? 1615000 : 0;
+      const carbBase = useCarbon ? p.carbonDelta : 0;
+      const carbIva = Math.round(carbBase * 0.19);
+      const base = p.base + oilBase + carbBase;
+      const iva = p.iva + oilIva + carbIva;
+      const total = base + iva;
+      const f2Base = p.f2Base > 0 ? Math.max(0, p.f2Base - oilBase + (useCarbon && p.id !== 'Op5B' ? -8000000 : 0)) : 0;
+      return { base, iva, total, f2Base };
+    }
+
+    function renderCalc() {
+      const wrap = document.getElementById('path-cards');
+      wrap.innerHTML = PATHS.map(p => {
+        const c = calcPathNumbers(p);
+        const sel = p.id === selectedPathId ? ' selected' : '';
+        const rec = p.rec ? ' rec' : '';
+        return `<div class="pcard${sel}${rec}" onclick="selectPath('${p.id}')">
+          <div>
+            <div class="ptag">${p.tag}</div>
+            <div class="pname">${p.name}</div>
+          </div>
+          <div>
+            <div class="pprice">${fmtM(c.base)} <span style="font-size:0.75rem;font-weight:700;color:#475569;">Base</span></div>
+            <div class="piva">${fmtM(c.total)} c/IVA</div>
+          </div>
+          <div class="pnote">${p.note}</div>
+        </div>`;
+      }).join('');
+
+      const active = PATHS.find(p => p.id === selectedPathId) || PATHS[4];
+      const ac = calcPathNumbers(active);
+      document.getElementById('cs-name').textContent = active.name;
+      document.getElementById('cs-desc').textContent = active.desc;
+      document.getElementById('cs-base').textContent = fmtCOP(ac.base);
+      document.getElementById('cs-iva').textContent = fmtCOP(ac.total);
+      document.getElementById('cs-f2').textContent = ac.f2Base > 0 ? (fmtM(ac.f2Base) + ' Base') : '$0 (Todo en Fase 1)';
+    }
+
+    function selectPath(id) {
+      selectedPathId = id;
+      renderCalc();
+    }
+
+    const DEFAULT_ORDER = ['s1', 's2', 's3', 's4', 's5', 's6', 's7'];
+    let slideOrder = JSON.parse(localStorage.getItem('novamix_ceo_order') || 'null') || [...DEFAULT_ORDER];
+    let hiddenSlides = new Set(JSON.parse(localStorage.getItem('novamix_ceo_hidden') || '[]'));
+    let currentSlideId = 's1';
+    let cadLoaded = false;
+
+    function getVisibleSlides() {
+      return slideOrder.filter(id => !hiddenSlides.has(id));
+    }
+
+    function renderTabs() {
+      const nav = document.getElementById('slide-tabs');
+      nav.innerHTML = slideOrder.map(id => {
+        const el = document.querySelector(`section[data-slide-id="${id}"]`);
+        const title = el ? el.dataset.title : id;
+        if (hiddenSlides.has(id)) return '';
+        return `<button class="stab ${id === currentSlideId ? 'active' : ''}" onclick="goSlide('${id}')">${title}</button>`;
+      }).join('');
+    }
+
+    function goSlide(id) {
+      currentSlideId = id;
+      document.querySelectorAll('.slide').forEach(s => {
+        s.classList.toggle('active', s.dataset.slideId === id);
+      });
+      if (id === 's4' && !cadLoaded) {
+        cadLoaded = true;
+        document.getElementById('cad-iframe').src = '01_Visor_CAD_3D/Visor_CAD_3D_Montaje_EDT_NOVAMIX.html?op=Op5B&step=6&view=traspaso';
+      }
+      renderTabs();
+      const vis = getVisibleSlides();
+      const idx = vis.indexOf(id) + 1;
+      document.getElementById('progress-info').textContent = `Lámina ${idx} de ${vis.length} · Usa ← y → para navegar`;
+    }
+
+    function nextSlide() {
+      const vis = getVisibleSlides();
+      const i = vis.indexOf(currentSlideId);
+      if (i < vis.length - 1) goSlide(vis[i + 1]);
+    }
+    function prevSlide() {
+      const vis = getVisibleSlides();
+      const i = vis.indexOf(currentSlideId);
+      if (i > 0) goSlide(vis[i - 1]);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (document.body.classList.contains('edit-mode') || document.activeElement.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight') nextSlide();
+      else if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    function loadCad(url, btn) {
+      cadLoaded = true;
+      document.getElementById('cad-iframe').src = url;
+      document.getElementById('cad-open-ext').href = url;
+      document.querySelectorAll('.cad-btns .cbtn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    let fontScale = parseFloat(localStorage.getItem('novamix_ceo_font') || '1');
+    function applyFont() {
+      document.documentElement.style.setProperty('--font-scale', fontScale.toFixed(2));
+      localStorage.setItem('novamix_ceo_font', fontScale.toFixed(2));
+    }
+    function changeFont(delta) {
+      fontScale = Math.max(0.84, Math.min(1.32, fontScale + delta));
+      applyFont();
+    }
+    function resetFont() { fontScale = 1; applyFont(); }
+    applyFont();
+
+    function toggleEditMode() {
+      const on = document.body.classList.toggle('edit-mode');
+      document.getElementById('btn-edit').classList.toggle('on', on);
+      document.querySelectorAll('[data-editable]').forEach((el, idx) => {
+        el.contentEditable = on ? 'true' : 'false';
+        if (!el.dataset.ekey) el.dataset.ekey = 'edit_' + idx;
+        if (!on) localStorage.setItem('novamix_ceo_' + el.dataset.ekey, el.innerHTML);
+      });
+    }
+
+    document.querySelectorAll('[data-editable]').forEach((el, idx) => {
+      el.dataset.ekey = 'edit_' + idx;
+      const saved = localStorage.getItem('novamix_ceo_' + el.dataset.ekey);
+      if (saved) el.innerHTML = saved;
+    });
+    const notesEl = document.getElementById('meeting-notes');
+    notesEl.value = localStorage.getItem('novamix_ceo_notes') || '';
+    notesEl.addEventListener('input', () => localStorage.setItem('novamix_ceo_notes', notesEl.value));
+
+    function copyNotes() {
+      if (navigator.clipboard) navigator.clipboard.writeText(notesEl.value || 'Sin acuerdos anotados aún.');
+      const orig = document.getElementById('progress-info').textContent;
+      document.getElementById('progress-info').textContent = '✅ Acuerdos copiados al portapapeles';
+      setTimeout(() => { document.getElementById('progress-info').textContent = orig; }, 2200);
+    }
+    function resetEdits() {
+      if (!confirm('¿Restaurar todos los textos editados a su versión original?')) return;
+      Object.keys(localStorage).forEach(k => { if (k.startsWith('novamix_ceo_edit_')) localStorage.removeItem(k); });
+      location.reload();
+    }
+
+    function openOrganizer() {
+      renderOrgList();
+      document.getElementById('org-modal').classList.add('open');
+    }
+    function closeOrganizer() {
+      document.getElementById('org-modal').classList.remove('open');
+      const vis = getVisibleSlides();
+      if (!vis.includes(currentSlideId) && vis.length) goSlide(vis[0]);
+      else renderTabs();
+    }
+    function renderOrgList() {
+      const list = document.getElementById('org-list');
+      list.innerHTML = slideOrder.map((id, idx) => {
+        const el = document.querySelector(`section[data-slide-id="${id}"]`);
+        const title = el ? el.dataset.title : id;
+        const checked = !hiddenSlides.has(id) ? 'checked' : '';
+        return `<div class="org-row">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input type="checkbox" ${checked} onchange="toggleSlideVis('${id}', this.checked)" />
+            <span>${title}</span>
+          </label>
+          <div style="display:flex;gap:4px;">
+            <button class="tbtn" style="padding:3px 8px;" onclick="moveSlide(${idx}, -1)">↑</button>
+            <button class="tbtn" style="padding:3px 8px;" onclick="moveSlide(${idx}, 1)">↓</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    function toggleSlideVis(id, visible) {
+      if (visible) hiddenSlides.delete(id);
+      else if (getVisibleSlides().length > 1) hiddenSlides.add(id);
+      localStorage.setItem('novamix_ceo_hidden', JSON.stringify([...hiddenSlides]));
+      renderOrgList();
+    }
+    function moveSlide(idx, dir) {
+      const ni = idx + dir;
+      if (ni < 0 || ni >= slideOrder.length) return;
+      [slideOrder[idx], slideOrder[ni]] = [slideOrder[ni], slideOrder[idx]];
+      localStorage.setItem('novamix_ceo_order', JSON.stringify(slideOrder));
+      renderOrgList();
+    }
+    function resetOrder() {
+      slideOrder = [...DEFAULT_ORDER];
+      hiddenSlides.clear();
+      localStorage.removeItem('novamix_ceo_order');
+      localStorage.removeItem('novamix_ceo_hidden');
+      renderOrgList();
+    }
+
+    renderCalc();
+    const urlSlide = new URLSearchParams(window.location.search).get('slide');
+    goSlide(urlSlide && slideOrder.includes(urlSlide) ? urlSlide : getVisibleSlides()[0]);
+  </script>
+</body>
+</html>

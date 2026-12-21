@@ -14,6 +14,7 @@ Librería y repositorio centralizado de ingeniería, presupuestos, planos, cotiz
 |---|---|
 | [`01_Visor_CAD_3D/`](./01_Visor_CAD_3D/) | Visores interactivos 3D offline (`Visor_CAD_3D_ENESVAL_NOVAMIX.html` y `Visor_CAD_3D_Montaje_EDT_NOVAMIX.html`), scripts generadores portables (`scripts/build_faithful_cad.py`, `scripts/build_edt_cad.py`) y capturas de verificación WebGL. |
 | [`index.html`](./index.html) | Portal web unificado con acceso directo a todos los visores 3D, planos HTML, presupuesto/EDT y presentaciones (compatible con GitHub Pages y servidor local). |
+| [`presentacion_ceo.html`](./presentacion_ceo.html) | Presentación interactiva para revisión con CEO: 7 láminas claras con letra ajustable (`A−`/`A+`), calculadora en vivo, edición directa, organizador de agenda y Visor CAD 3D embebido. |
 | [`02_Presupuesto_y_EDT/`](./02_Presupuesto_y_EDT/) | EDT y Presupuesto Maestro conciliado en PDF, HTML y CSV (Excel). |
 | [`03_Presentaciones_y_Dossier/`](./03_Presentaciones_y_Dossier/) | Presentación Ejecutiva Sencilla, Dossier Maestro Conciliado (13 láminas), Lámina Render ENESVAL y guiones de envío. |
 | [`04_Ingenieria_Planos_y_Montaje/`](./04_Ingenieria_Planos_y_Montaje/) | Plan maestro de desmonte y 17 pasos de montaje, memoria de cálculo de cables y redes, oficinas 2do piso, sistema de aceite, Big Bags y láminas PNG. |
@@ -44,4 +45,4 @@ Abre esta carpeta (`PROYECTO BODEGA AZUL`) como workspace en Antigravity o indic
 ### 4. Trabajo en paralelo con varias IAs y revisión de HTMLs
 Reglas completas en [`FLUJO_DE_TRABAJO_IA.md`](./FLUJO_DE_TRABAJO_IA.md).
 - **Sincronización segura:** Antes de editar, ejecutar `git pull origin main`. Si dos IAs van a trabajar al mismo tiempo sobre archivos distintos, cada una puede crear una rama (`git checkout -b tarea/nombre`) y luego fusionar a `main` mediante Pull Request.
-- **Revisión directa de todos los HTML:** Abre [`index.html`](./index.html) en local (o activa **GitHub Pages** en *Settings → Pages → Branch: `main` / `/ (root)`* para visualizar todos los HTML y visores 3D en `https://ingea8a.github.io/PROYECTO-BODEGA-AZUL/`).
+- **Revisión directa de todos los HTML:** Abre [`index.html`](./index.html) o directamente [`presentacion_ceo.html`](./presentacion_ceo.html) en local, o activa **GitHub Pages** en *Settings → Pages → Branch: `main` / `/ (root)`* para usar la presentación en línea en `https://ingea8a.github.io/PROYECTO-BODEGA-AZUL/presentacion_ceo.html`.
