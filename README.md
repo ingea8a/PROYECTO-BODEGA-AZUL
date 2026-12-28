@@ -14,7 +14,7 @@ Librería y repositorio centralizado de ingeniería, presupuestos, planos, cotiz
 |---|---|
 | [`01_Visor_CAD_3D/`](./01_Visor_CAD_3D/) | Visores interactivos 3D offline (`Visor_CAD_3D_ENESVAL_NOVAMIX.html` y `Visor_CAD_3D_Montaje_EDT_NOVAMIX.html`), scripts generadores portables (`scripts/build_faithful_cad.py`, `scripts/build_edt_cad.py`) y capturas de verificación WebGL. |
 | [`index.html`](./index.html) | Portal web unificado con acceso directo a todos los visores 3D, planos HTML, presupuesto/EDT y presentaciones (compatible con GitHub Pages y servidor local). |
-| [`presentacion_ceo.html`](./presentacion_ceo.html) | Presentación interactiva para revisión con CEO: 7 láminas claras con letra ajustable (`A−`/`A+`), calculadora en vivo, edición directa, organizador de agenda y Visor CAD 3D embebido. |
+| [`presentacion_ceo.html`](./presentacion_ceo.html) | Presentación ejecutiva estilo claro Google/iOS con contornos definidos: inicio corto, comparativo Pesa Pack vs ENESVAL (fotos, renders y PDFs), calculadora en vivo, video 3D del bypass, letra ajustable (`A−`/`A+`), edición directa y selector 1-clic al Visor CAD 3D de ambos proveedores. |
 | [`02_Presupuesto_y_EDT/`](./02_Presupuesto_y_EDT/) | EDT y Presupuesto Maestro conciliado en PDF, HTML y CSV (Excel). |
 | [`03_Presentaciones_y_Dossier/`](./03_Presentaciones_y_Dossier/) | Presentación Ejecutiva Sencilla, Dossier Maestro Conciliado (13 láminas), Lámina Render ENESVAL y guiones de envío. |
 | [`04_Ingenieria_Planos_y_Montaje/`](./04_Ingenieria_Planos_y_Montaje/) | Plan maestro de desmonte y 17 pasos de montaje, memoria de cálculo de cables y redes, oficinas 2do piso, sistema de aceite, Big Bags y láminas PNG. |

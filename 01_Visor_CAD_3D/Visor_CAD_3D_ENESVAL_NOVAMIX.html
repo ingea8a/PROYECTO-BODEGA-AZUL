@@ -2464,6 +2464,23 @@
     }
     syncTopOffset();
     updateLabelVis();
+
+    // Parámetros URL para abrir directamente un proveedor/vista desde presentacion_ceo.html (?mode=novamix|bb_only|full&view=iso|top|mezcladora&clean=1)
+    (function applyUrlParams() {
+      const p = new URLSearchParams(window.location.search);
+      const m = p.get('mode');
+      if (m === 'novamix' || m === 'bb_only' || m === 'full') {
+        setPlantMode(m);
+      }
+      const v = p.get('view');
+      if (v && (v === 'iso' || v === 'top' || v === 'torre_norte' || focusMap[v])) {
+        setView(v, null);
+      }
+      if (p.get('clean') === '1') {
+        minimizeAllPanels();
+      }
+    })();
+
     renderLoop();
   </script>
 </body>
