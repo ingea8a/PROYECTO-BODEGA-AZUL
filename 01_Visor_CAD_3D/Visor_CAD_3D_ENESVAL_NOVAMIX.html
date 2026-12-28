@@ -1538,7 +1538,7 @@
     scene.add(northMarker);
     registerItem(northMarker, 'norte', '↑ NORTE (Costado Izquierdo)', 'Corredor Libre 2,75 m', 'Sentido Norte arriba en vista de planta.', [15.5, 34, 5.01], [16.0, 0.3, -0.8], '↑ NORTE', '');
 
-    // Muros y Oficinas Piso 2 DE LADO A LADO (Z=0..10m) — Puerta peatonal junta al portón, escalera L izq. (Z=0) y Baño P1 bajo escalera y Baño P2
+    // Muros y Oficinas Piso 2 DE LADO A LADO (Z=0..10m) — Puerta peatonal junta al portón, baños P1/P2 fachada izq. (X=0, Z=0) mirando +X, escalera U llegando al fondo P2
     groups.walls.add(box(30, 7.4, 0.14, M.wall, 15, 3.7, -0.07));
     groups.walls.add(box(30, 7.4, 0.14, M.wall, 15, 3.7, 10.07));
     groups.walls.add(box(0.14, 7.4, 10, M.wall, 30.07, 3.7, 5));
@@ -1571,53 +1571,81 @@
     const bathWall = new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.55, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
     const stMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.55 });
     const railRed = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 });
-    // Losa entrepiso continua DE LADO A LADO (Z=0..10m), solo hueco interior escalera
-    gOff.add(box(0.95, 0.16, 10.0, offSlabMat, 0.475, yOff - 0.08, 5.0));
-    gOff.add(box(1.80, 0.16, 10.0, offSlabMat, 4.10, yOff - 0.08, 5.0));
-    gOff.add(box(2.25, 0.16, 1.05, offSlabMat, 2.075, yOff - 0.08, 0.525));
-    gOff.add(box(2.25, 0.16, 7.98, offSlabMat, 2.075, yOff - 0.08, 6.01));
+    // Losa entrepiso continua DE LADO A LADO (Z=0..10m), hueco escalera en U (X=2.15..4.15, Z=1.50..3.55)
+    gOff.add(box(2.15, 0.16, 10.0, offSlabMat, 1.075, yOff - 0.08, 5.0));
+    gOff.add(box(0.85, 0.16, 10.0, offSlabMat, 4.575, yOff - 0.08, 5.0));
+    gOff.add(box(2.00, 0.16, 1.50, offSlabMat, 3.15, yOff - 0.08, 0.75));
+    gOff.add(box(2.00, 0.16, 6.45, offSlabMat, 3.15, yOff - 0.08, 6.775));
     for (let cz of [0.22, 4.72, 9.78]) gOff.add(box(0.22, yOff - 0.08, 0.22, M.darkSteel, 4.88, (yOff - 0.08)/2, cz));
     gOff.add(box(4.92, yOff - 0.14, 0.14, offWallSolid, 2.46, (yOff - 0.14)/2, 4.72));
-    gOff.add(box(0.14, yOff - 0.14, 2.17, offWallSolid, 4.92, (yOff - 0.14)/2, 2.565));
+    gOff.add(box(0.14, yOff - 0.14, 3.65, offWallSolid, 4.92, (yOff - 0.14)/2, 1.825));
     gOff.add(box(0.14, 2.26, 0.90, offWallSolid, 4.92, 3.28, 4.10));
     gOff.add(box(0.14, yOff - 0.14, 0.17, offWallSolid, 4.92, (yOff - 0.14)/2, 4.635));
     gOff.add(box(0.08, 2.15, 0.90, M.ral5002, 4.92, 1.075, 4.10));
-    // Escalera L totalmente pegada a la pared izquierda (Z=0.06..2.02)
-    for (let i = 0; i < 10; i++) gOff.add(box(0.27, 0.228, 0.98, stMat, 0.685 + i*0.27, 0.114 + i*0.228, 0.55));
-    gOff.add(box(1.67, 0.12, 1.96, stMat, 4.085, 2.28, 1.04));
-    for (let i = 0; i < 10; i++) gOff.add(box(0.225, 0.225, 0.95, stMat, 3.0875 - i*0.225, 2.40 + i*0.225, 1.525));
-    gOff.add(box(2.28, 0.06, 0.06, railRed, 2.08, yOff + 0.95, 2.04));
-    gOff.add(box(2.28, 0.06, 0.06, railRed, 2.08, yOff + 0.95, 1.04));
-    for (let rx of [0.96, 2.08, 3.20]) {
-      gOff.add(box(0.05, 0.95, 0.05, railRed, rx, yOff + 0.475, 2.04));
-      gOff.add(box(0.05, 0.95, 0.05, railRed, rx, yOff + 0.475, 1.04));
+    // Escalera en U (Z=1.50..3.55): inicia a mano izquierda al entrar por puerta peatonal y llega al fondo de P2
+    for (let i = 0; i < 5; i++) {
+      const h = (i + 1) * 0.23;
+      gOff.add(box(0.90, h, 0.23, stMat, 0.70, h / 2, 3.435 - i * 0.23));
     }
-    // Baño P1 debajo del descanso y debajo del Baño P2 (X=3.20..4.95, Z=0.06..1.48)
-    gOff.add(box(1.75, 0.08, 1.42, offSlabMat, 4.075, 2.18, 0.77));
-    gOff.add(box(0.12, 2.18, 1.42, bathWall, 3.20, 1.09, 0.77));
-    gOff.add(box(0.35, 2.18, 0.12, bathWall, 3.375, 1.09, 1.48));
-    gOff.add(box(0.70, 2.18, 0.12, bathWall, 4.60, 1.09, 1.48));
-    gOff.add(box(0.70, 2.02, 0.06, M.ral7035, 3.90, 1.01, 1.48));
-    gOff.add(cyl(0.18, 0.15, 0.42, M.inox, 4.48, 0.21, 0.52));
-    gOff.add(box(0.45, 0.35, 0.20, M.inox, 4.68, 0.62, 0.52));
-    gOff.add(box(0.40, 0.14, 0.36, M.inox, 3.72, 0.84, 0.42));
-    // Baño P2 exactamente encima del Baño P1
-    gOff.add(box(0.12, 2.45, 1.42, bathWall, 3.20, yOff + 1.225, 0.77));
-    gOff.add(box(0.25, 2.45, 0.12, bathWall, 3.325, yOff + 1.225, 1.48));
-    gOff.add(box(0.80, 2.45, 0.12, bathWall, 4.55, yOff + 1.225, 1.48));
-    gOff.add(box(0.70, 2.05, 0.06, M.ral7035, 3.80, yOff + 1.025, 1.48));
-    gOff.add(cyl(0.18, 0.15, 0.42, M.inox, 4.48, yOff + 0.21, 0.52));
-    gOff.add(box(0.45, 0.35, 0.20, M.inox, 4.68, yOff + 0.62, 0.52));
-    gOff.add(box(0.40, 0.14, 0.36, M.inox, 3.72, yOff + 0.85, 0.42));
-    gOff.add(box(0.16, 0.56, 0.75, offGlassMat, 4.96, yOff + 1.85, 0.78));
+    gOff.add(box(0.90, 0.12, 0.90, stMat, 0.70, 1.09, 1.95));
+    for (let i = 0; i < 10; i++) gOff.add(box(0.21, 0.225, 0.90, stMat, 1.255 + i * 0.21, 1.2625 + i * 0.225, 1.95));
+    gOff.add(box(0.90, 0.12, 0.90, stMat, 3.70, 3.34, 1.95));
+    gOff.add(box(0.08, 3.28, 0.08, M.darkSteel, 4.10, 1.64, 1.54));
+    gOff.add(box(0.08, 1.03, 0.08, M.darkSteel, 1.11, 0.515, 1.54));
+    for (let i = 0; i < 5; i++) gOff.add(box(0.90, 0.23, 0.23, stMat, 3.70, 3.515 + i * 0.23, 2.515 + i * 0.23));
+    // Baranda roja alrededor de los 3 lados cerrados del hueco + tramo X=2.15..3.25
+    gOff.add(box(0.06, 0.06, 2.05, railRed, 2.15, yOff + 0.95, 2.525));
+    gOff.add(box(0.06, 0.06, 2.05, railRed, 2.15, yOff + 0.48, 2.525));
+    gOff.add(box(2.00, 0.06, 0.06, railRed, 3.15, yOff + 0.95, 1.50));
+    gOff.add(box(2.00, 0.06, 0.06, railRed, 3.15, yOff + 0.48, 1.50));
+    gOff.add(box(0.06, 0.06, 2.05, railRed, 4.15, yOff + 0.95, 2.525));
+    gOff.add(box(0.06, 0.06, 2.05, railRed, 4.15, yOff + 0.48, 2.525));
+    gOff.add(box(1.10, 0.06, 0.06, railRed, 2.70, yOff + 0.95, 3.55));
+    gOff.add(box(1.10, 0.06, 0.06, railRed, 2.70, yOff + 0.48, 3.55));
+    for (let [rx, rz] of [[2.15, 1.50], [2.15, 2.52], [2.15, 3.55], [3.15, 1.50], [4.15, 1.50], [4.15, 2.52], [4.15, 3.55], [3.25, 3.55]]) {
+      gOff.add(box(0.05, 0.95, 0.05, railRed, rx, yOff + 0.475, rz));
+    }
+    // Baño P1 (pegado a fachada izq. X=0.05..1.75, Z=0.05..1.48, puerta mirando +X)
+    gOff.add(box(1.70, 0.08, 1.43, offSlabMat, 0.90, 2.35, 0.765));
+    gOff.add(box(1.70, 2.35, 0.12, bathWall, 0.90, 1.175, 1.42));
+    gOff.add(box(0.12, 2.35, 0.37, bathWall, 1.69, 1.175, 0.235));
+    gOff.add(box(0.12, 2.35, 0.36, bathWall, 1.69, 1.175, 1.30));
+    gOff.add(box(0.12, 0.33, 0.70, bathWall, 1.69, 2.185, 0.77));
+    gOff.add(box(0.15, 2.02, 0.05, M.darkSteel, 1.69, 1.01, 0.42));
+    gOff.add(box(0.15, 2.02, 0.05, M.darkSteel, 1.69, 1.01, 1.12));
+    gOff.add(box(0.15, 0.05, 0.75, M.darkSteel, 1.69, 2.02, 0.77));
+    const doorP1Pivot = new THREE.Group();
+    doorP1Pivot.position.set(1.75, 0, 1.10);
+    doorP1Pivot.add(box(0.05, 2.00, 0.68, M.ral7035, 0, 1.00, -0.34));
+    doorP1Pivot.rotation.y = -0.65;
+    gOff.add(doorP1Pivot);
+    gOff.add(cyl(0.18, 0.15, 0.42, M.inox, 0.65, 0.21, 0.35));
+    gOff.add(box(0.45, 0.35, 0.20, M.inox, 0.65, 0.62, 0.18));
+    gOff.add(box(0.40, 0.14, 0.36, M.inox, 1.25, 0.84, 0.28));
+    // Baño P2 exactamente encima del Baño P1 (puerta mirando +X)
+    gOff.add(box(1.70, 2.45, 0.12, bathWall, 0.90, yOff + 1.225, 1.42));
+    gOff.add(box(0.12, 2.45, 0.37, bathWall, 1.69, yOff + 1.225, 0.235));
+    gOff.add(box(0.12, 2.45, 0.36, bathWall, 1.69, yOff + 1.225, 1.30));
+    gOff.add(box(0.12, 0.40, 0.70, bathWall, 1.69, yOff + 2.25, 0.77));
+    gOff.add(box(0.15, 2.05, 0.05, M.darkSteel, 1.69, yOff + 1.025, 0.42));
+    gOff.add(box(0.15, 2.05, 0.05, M.darkSteel, 1.69, yOff + 1.025, 1.12));
+    gOff.add(box(0.15, 0.05, 0.75, M.darkSteel, 1.69, yOff + 2.05, 0.77));
+    const doorP2Pivot = new THREE.Group();
+    doorP2Pivot.position.set(1.75, yOff, 1.10);
+    doorP2Pivot.add(box(0.05, 2.02, 0.68, M.ral7035, 0, 1.01, -0.34));
+    doorP2Pivot.rotation.y = -0.65;
+    gOff.add(doorP2Pivot);
+    gOff.add(cyl(0.18, 0.15, 0.42, M.inox, 0.65, yOff + 0.21, 0.35));
+    gOff.add(box(0.45, 0.35, 0.20, M.inox, 0.65, yOff + 0.62, 0.18));
+    gOff.add(box(0.40, 0.14, 0.36, M.inox, 1.25, yOff + 0.85, 0.28));
     // Estación café + 5 puestos + archivo
-    gOff.add(box(0.55, 0.90, 0.95, M.yellow, 4.45, yOff + 0.45, 2.25));
-    for (let [px, pz] of [[1.55, 4.10], [1.55, 5.30], [2.35, 4.10], [2.35, 5.30], [1.55, 2.85]]) {
+    gOff.add(box(0.55, 0.90, 0.95, M.yellow, 0.55, yOff + 0.45, 2.00));
+    for (let [px, pz] of [[1.10, 4.20], [1.10, 5.35], [1.90, 4.20], [1.90, 5.35], [2.85, 4.85]]) {
       gOff.add(box(0.68, 0.74, 1.10, deskMat, px, yOff + 0.37, pz));
       gOff.add(box(0.08, 0.32, 0.46, M.darkSteel, px, yOff + 0.90, pz));
     }
-    gOff.add(box(0.55, 1.20, 1.20, M.ral7035, 4.45, yOff + 0.60, 5.55));
-    // División vidrio + puerta + Gerencia + muro interior P2 continuo Z=0..10m
+    gOff.add(box(0.55, 1.20, 1.20, M.ral7035, 4.55, yOff + 0.60, 5.55));
+    // División vidrio + puerta + Gerencia + muro interior P2 continuo Z=0..7.00m (sin ventana de baño al fondo)
     gOff.add(box(3.55, 2.45, 0.08, offGlassMat, 3.15, yOff + 1.225, 6.40));
     gOff.add(box(0.45, 2.45, 0.08, offGlassMat, 0.25, yOff + 1.225, 6.40));
     gOff.add(box(0.88, 2.12, 0.06, M.ral5002, 0.92, yOff + 1.06, 6.40));
@@ -1625,16 +1653,13 @@
     gOff.add(box(0.70, 0.75, 1.35, woodDesk, 1.10, yOff + 0.375, 8.15));
     gOff.add(cyl(0.52, 0.52, 0.74, woodDesk, 3.45, yOff + 0.37, 8.20));
     gOff.add(box(0.45, 0.85, 1.75, M.ral7035, 4.55, yOff + 0.425, 8.95));
-    gOff.add(box(0.14, 2.45, 0.40, offWallSolid, 4.98, yOff + 1.225, 0.20));
-    gOff.add(box(0.14, 1.57, 0.75, offWallSolid, 4.98, yOff + 0.785, 0.775));
-    gOff.add(box(0.14, 0.32, 0.75, offWallSolid, 4.98, yOff + 2.29, 0.775));
-    gOff.add(box(0.14, 2.45, 5.85, offWallSolid, 4.98, yOff + 1.225, 4.075));
+    gOff.add(box(0.14, 2.45, 7.00, offWallSolid, 4.98, yOff + 1.225, 3.50));
     gOff.add(box(0.14, 0.82, 2.20, offWallSolid, 4.98, yOff + 0.41, 8.10));
     gOff.add(box(0.14, 0.47, 2.20, offWallSolid, 4.98, yOff + 2.215, 8.10));
     gOff.add(box(0.14, 2.45, 0.80, offWallSolid, 4.98, yOff + 1.225, 9.60));
     gOff.add(box(0.18, 1.16, 2.20, offGlassMat, 5.0, 5.95, 8.10));
     groups.walls.add(gOff);
-    registerItem(gOff, 'oficinas_cota', 'Oficinas P2 (50 m²) + Baños P1/P2 + Escalera Izq.', 'Portón 4,8×4,3 m Libre', 'Losa continua Z=0..10m a +4,55 m, puerta peatonal junta al portón, escalera L pegada a pared izq. (Z=0), Baño P1 bajo escalera y bajo Baño P2.', [11.8, 7.6, 12.2], [2.5, 4.8, 5.2], '🏢 Oficinas 50 m²', '');
+    registerItem(gOff, 'oficinas_cota', 'Oficinas P2 (50 m²) + Baños P1/P2 Fachada Izq. + Escalera U', 'Portón 4,8×4,3 m Libre', 'Losa continua Z=0..10m a +4,55 m. Baños P1/P2 apilados a la izq. pegados a fachada (X=0, Z=0) mirando al fondo (+X). Escalera en U inicia a la izq. al entrar y llega al fondo de P2.', [11.8, 7.6, 12.2], [2.5, 4.8, 5.2], '🏢 Oficinas 50 m²', '');
 
     // CAPA SEPARADA DE TECHO Y CERCHAS (groups.roof)
     for (let x = 5; x <= 30; x += 5) {
