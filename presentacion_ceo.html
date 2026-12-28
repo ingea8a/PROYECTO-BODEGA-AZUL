@@ -142,14 +142,15 @@
       background: transparent;
       color: var(--ink-soft);
       border-radius: 9px;
-      padding: 5px 8px;
-      font-size: 11.5px;
+      padding: 5px 7px;
+      font-size: 11.2px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.14s ease;
       white-space: nowrap;
       flex-shrink: 0;
     }
+    .slide-tabs::-webkit-scrollbar { height: 0; }
     .stab:hover {
       background: rgba(255, 255, 255, 0.7);
       color: var(--ink);
@@ -209,7 +210,7 @@
       background: var(--surface);
       border: 1.8px solid var(--outline);
       border-radius: var(--radius-win);
-      padding: 20px 26px;
+      padding: 15px 22px;
       box-shadow: var(--shadow-win);
       animation: winIn 0.2s ease;
     }
@@ -406,13 +407,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       background: var(--surface-pill);
       border: 1.6px solid var(--outline);
-      border-radius: 14px;
-      padding: 9px 14px;
-      margin-bottom: 12px;
+      border-radius: 12px;
+      padding: 6px 12px;
+      margin-bottom: 8px;
     }
     .calc-toggles {
       display: flex;
@@ -434,19 +435,45 @@
     }
     .chk-pill input { width: 17px; height: 17px; accent-color: var(--accent-green); }
 
+    .fixed-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: #fef3c7;
+      border: 1.6px solid #92400e;
+      border-radius: 11px;
+      padding: 5px 10px;
+      margin-bottom: 8px;
+      font-size: 0.74rem;
+      color: #451a03;
+      font-weight: 700;
+    }
+    .fixed-strip strong { color: #78350f; }
+    .fixed-chip {
+      background: #ffffff;
+      border: 1.2px solid #92400e;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: #451a03;
+      white-space: nowrap;
+    }
+
     .path-cards {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 9px;
     }
     @media (max-width: 1120px) { .path-cards { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 680px) { .path-cards { grid-template-columns: 1fr; } }
     .pcard {
       background: #ffffff;
       border: 1.6px solid var(--outline);
-      border-radius: 14px;
-      padding: 11px 13px;
+      border-radius: 13px;
+      padding: 8px 11px;
       cursor: pointer;
       transition: all 0.14s ease;
       display: flex;
@@ -461,32 +488,63 @@
       background: var(--accent-green-bg);
       box-shadow: 0 3px 0 #065f46;
     }
+    .pcard-svg {
+      width: 100%;
+      height: 68px;
+      background: #f8fafc;
+      border: 1.4px solid #cbd5e1;
+      border-radius: 8px;
+      display: block;
+    }
+    .pcard.selected .pcard-svg {
+      background: #ffffff;
+      border-color: #059669;
+    }
     .pcard .ptag {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 900;
       text-transform: uppercase;
       color: var(--accent-blue);
     }
     .pcard.rec .ptag { color: #047857; }
     .pcard .pname {
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       font-weight: 900;
       color: var(--ink);
+      line-height: 1.2;
     }
     .pcard .pprice {
-      font-size: 1.38rem;
+      font-size: 1.32rem;
       font-weight: 900;
       color: var(--ink);
+      line-height: 1.15;
     }
     .pcard.selected .pprice { color: #065f46; }
     .pcard .piva {
-      font-size: 0.82rem;
+      font-size: 0.77rem;
       font-weight: 700;
       color: var(--ink-muted);
     }
+    .pcard .pvariants {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .pvar-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1.2px solid var(--outline);
+      background: #f1f5f9;
+      color: var(--ink);
+    }
+    .pvar-pill.green { background: #d1fae5; border-color: #065f46; color: #064e3b; }
     .pcard .pnote {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: var(--ink-soft);
+      line-height: 1.28;
     }
 
     .calc-summary {
@@ -938,7 +996,7 @@
             <span class="hub-ico">🎬</span>
             <span>
               <span class="hub-title">Video 3D del Sistema (54 s)</span>
-              <span class="hub-sub">Opción 5B (Sinfín Traspaso) narrado en español</span>
+              <span class="hub-sub">Opción 3 (Sinfín Línea A → B) narrado</span>
             </span>
           </button>
         </div>
@@ -951,18 +1009,18 @@
           </div>
           <div class="kpi green">
             <div class="klbl">Recomendación Ingeniería</div>
-            <div class="kval">Opción 5B · $98,7M</div>
-            <div class="ksub">Lista para Big Bag ($94,2M en acero carbono)</div>
+            <div class="kval">Opción 3 · $98,7M</div>
+            <div class="ksub">Línea B lista para Big Bag ($94,2M en carbono)</div>
           </div>
           <div class="kpi amber">
-            <div class="klbl">Rango Total Fase 1</div>
-            <div class="kval">$37,8M – $394M</div>
-            <div class="ksub">6 caminos conciliados (Base sin IVA)</div>
+            <div class="klbl">Rango Total (Op. 1 → Op. 6)</div>
+            <div class="kval">$80,5M – $2.750M</div>
+            <div class="ksub">6 opciones de traslado tal cual a Full Español</div>
           </div>
           <div class="kpi">
-            <div class="klbl">Entrega San Isidro (EDT 2.0)</div>
-            <div class="kval">Incluida ($2,75M)</div>
-            <div class="ksub">Incluida obligatoriamente en las 6 rutas</div>
+            <div class="klbl">Fijos No Negociables (Todas)</div>
+            <div class="kval">San Isidro + Overhaul</div>
+            <div class="ksub">$2,75M locativo + $2,0M overhaul + racks/redes</div>
           </div>
         </div>
 
@@ -970,9 +1028,9 @@
           <div class="card highlight-blue">
             <h3>🎯 Qué definimos hoy</h3>
             <ul data-editable>
-              <li><strong>Camino de Fase 1:</strong> traslado económico, opción intermedia <em>Big Bag-Ready</em> (<strong>Opción 5B · Sinfín Traspaso</strong>) o Big Bag desde el Día 1.</li>
-              <li><strong>Proveedor futuro de Big Bag:</strong> <strong>Pesa Pack (Colombia)</strong> vs. <strong>ENESVAL (España)</strong>.</li>
-              <li><strong>Opcional clave:</strong> Tanque de Pesaje de Aceite (<strong>+$8,5M Base</strong>, corrige merma &gt;10%).</li>
+              <li><strong>Camino de Fase 1 (1 a 6):</strong> traslado tal cual (<strong>Op. 1</strong>), 1 tolva cortada (<strong>Op. 2</strong>), bypass <strong>Línea A→B</strong> (<strong>Op. 3</strong>), Big Bag <strong>Pesa Pack</strong> (<strong>Op. 4</strong>) o <strong>ENESVAL</strong> (<strong>Op. 5 / 6</strong>).</li>
+              <li><strong>Variante de material:</strong> en <strong>Op. 3</strong> y <strong>Op. 4 (Pesa Pack)</strong> elegir <strong>Acero Inox 304</strong> vs. <strong>Acero al Carbono</strong>.</li>
+              <li><strong>Opcional clave:</strong> Tanque de Pesaje de Aceite (<strong>+$8,5M Base</strong> en Op. 1–3; ya incluido en Op. 4–6).</li>
             </ul>
           </div>
           <div class="card highlight-green">
@@ -981,34 +1039,48 @@
               <li><strong>Mezcladora 1.600 kg empotrada (90 cm):</strong> carga trasera segura con montacargas de pantógrafo.</li>
               <li><strong>Escalera en caracol al fondo derecho:</strong> esquina Norte 100% despejada.</li>
               <li><strong>Racks R-13 y R-14 libres:</strong> &gt;2,3 m de holgura frente al espacio reservado del Big Bag.</li>
-              <li><strong>Opción 5B desacoplada:</strong> crecimiento futuro a Big Bag con <strong>0 días de parada</strong>.</li>
+              <li><strong>Opción 3 (Línea A → Línea B):</strong> crecimiento futuro a Big Bag con <strong>0 días de parada</strong>.</li>
             </ul>
           </div>
         </div>
       </section>
 
       <!-- ===================================================================
-           LÁMINA 2: LOS 6 CAMINOS Y CALCULADORA INTERACTIVA
+           LÁMINA 2: LAS 6 OPCIONES (DE MÁS SENCILLA A FULL ESPAÑOL)
            =================================================================== -->
-      <section class="slide" data-slide-id="s2" data-title="2. Precios (6)">
+      <section class="slide" data-slide-id="s2" data-title="2. Opciones (6)">
         <div class="slide-hdr">
           <div>
-            <div class="slide-kicker">Presupuesto Maestro Conciliado (COP)</div>
-            <h2 data-editable>Comparativo Interactivo de los 6 Caminos Disponibles</h2>
+            <div class="slide-kicker">Ordenado de más sencillo (Tal Cual) a más completo (Full Español) · Base EDT Conciliada</div>
+            <h2 data-editable>Las 6 Opciones del Proyecto — Línea A (Mezcladora) y Línea B (Ensacadora)</h2>
           </div>
-          <div class="slide-num">Lámina 2 · Presupuesto</div>
+          <div class="slide-num">Lámina 2 · 6 Opciones</div>
+        </div>
+
+        <div class="fixed-strip">
+          <strong>🔒 FIJO EN TODAS LAS 6 OPCIONES:</strong>
+          <span class="fixed-chip">Entrega / Arreglos San Isidro ($2,75M)</span>
+          <span class="fixed-chip">Overhaul Máquinas ($2,0M)</span>
+          <span class="fixed-chip">17 Racks ($7,0M)</span>
+          <span class="fixed-chip">Montacargas + Planta ($5,7M)</span>
+          <span class="fixed-chip">Redes Cota ($10,45M)</span>
+          <span class="fixed-chip">Cuarto Herramientas ($3,37M)</span>
         </div>
 
         <div class="calc-controls">
-          <div style="font-weight:800;color:var(--ink);">🎛️ Ajusta los parámetros en vivo (clic en cualquier opción):</div>
+          <div style="font-weight:800;color:var(--ink);font-size:0.88rem;">🎛️ Ajusta variantes (clic en cualquier tarjeta):</div>
           <div class="calc-toggles">
             <label class="chk-pill">
+              <input type="checkbox" id="chk-cota" checked onchange="renderCalc()" />
+              🏢 Acabados Cota (+$9,7M: PVC, Ofic., 11 LED)
+            </label>
+            <label class="chk-pill">
               <input type="checkbox" id="chk-oil" onchange="renderCalc()" />
-              🛢️ + Tanque Aceite Inox (+$8,5M Base)
+              🛢️ + Tanque Aceite Inox (+$8,5M en Op. 1–3)
             </label>
             <label class="chk-pill">
               <input type="checkbox" id="chk-carbon" onchange="renderCalc()" />
-              ⚙️ Versión Acero al Carbono (-$4,5M en 5B / -$8M en Big Bag)
+              ⚙️ Acero al Carbono (-$4,5M Op. 3 / -$8M Op. 4)
             </label>
           </div>
         </div>
@@ -1017,40 +1089,40 @@
 
         <div class="calc-summary" id="calc-summary">
           <div>
-            <div class="cs-lbl">Camino Seleccionado</div>
-            <div class="cs-val" id="cs-name" style="font-size:1.2rem;">Opción 5B · Sinfín Traspaso</div>
-            <div id="cs-desc" style="font-size:0.86rem;color:var(--ink-soft);margin-top:2px;"></div>
+            <div class="cs-lbl">Opción Seleccionada</div>
+            <div class="cs-val" id="cs-name" style="font-size:1.15rem;">Opción 3 · Dos Tolvas + Sinfín (Línea B Lista)</div>
+            <div id="cs-desc" style="font-size:0.82rem;color:var(--ink-soft);margin-top:2px;"></div>
           </div>
           <div>
             <div class="cs-lbl">Fase 1 Base (Sin IVA)</div>
             <div class="cs-val green" id="cs-base">$98.700.000</div>
           </div>
           <div>
-            <div class="cs-lbl">Fase 1 Total (Con IVA)</div>
+            <div class="cs-lbl" id="cs-iva-lbl">Fase 1 Total (Con IVA)</div>
             <div class="cs-val blue" id="cs-iva">$115.976.700</div>
           </div>
           <div>
-            <div class="cs-lbl">Fase 2 Futura Big Bag</div>
+            <div class="cs-lbl">Siguiente Paso / Fase 2</div>
             <div class="cs-val amber" id="cs-f2">$303,8M Base</div>
           </div>
         </div>
       </section>
 
       <!-- ===================================================================
-           LÁMINA 3: OPCIÓN 5B — SINFÍN DE TRASPASO AUTOMÁTICO + VIDEO 3D
+           LÁMINA 3: OPCIÓN 3 — LÍNEA A → LÍNEA B (SINFÍN TRASPASO) + VIDEO 3D
            =================================================================== -->
-      <section class="slide" data-slide-id="s3" data-title="3. Opción 5B">
+      <section class="slide" data-slide-id="s3" data-title="3. Línea A→B">
         <div class="slide-hdr">
           <div>
-            <div class="slide-kicker">Ingeniería de Crecimiento sin Retrabajos</div>
-            <h2 data-editable>¿Cómo dejamos la planta lista hoy para conectar Big Bag mañana?</h2>
+            <div class="slide-kicker">Ingeniería de Crecimiento sin Retrabajos · Opción 3 (Ref. técnica 5B)</div>
+            <h2 data-editable>Opción 3: Línea A (Mezcladora) conectada a Línea B (Ensacadora)</h2>
           </div>
-          <div class="slide-num">Lámina 3 · Opción 5B</div>
+          <div class="slide-num">Lámina 3 · Opción 3</div>
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
           <p class="lead" data-editable style="margin-bottom:0;flex:1;min-width:280px;">
-            La <strong>Opción 5B</strong> permite arrancar hoy con una inversión moderada (<strong>$98,7M Base</strong> en Inox 304 / <strong>$94,2M Base</strong> en Acero al Carbono) y dejar la conexión lista para instalar la llenadora de Big Bag en Fase 2 <strong>sin mover la ensacadora ni parar producción</strong>.
+            La <strong>Opción 3</strong> conserva las dos tolvas: <strong>Línea A</strong> (Mezcladora 1.600 kg y futura boca de Big Bag) alimenta automáticamente a <strong>Línea B</strong> (Ensacadora 25 kg intacta) por <strong>$98,7M Base</strong> en Inox 304 (<strong>$94,2M Base</strong> en Acero al Carbono).
           </p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="cbtn active" style="padding:9px 15px;font-size:0.92rem;" onclick="openVideoModal()">🎬 Ver Video Explicativo 3D (54 s)</button>
@@ -1059,34 +1131,34 @@
         </div>
 
         <div class="grid-2">
-          <!-- 5B -->
+          <!-- OPCIÓN 3 (SINFÍN LÍNEA A -> LÍNEA B) -->
           <div class="card highlight-green">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <h3>🔄 Opción 5B: Sinfín Traspaso Automático ★</h3>
+              <h3>🔄 Opción 3: Sinfín Traspaso Línea A → Línea B ★</h3>
               <span style="background:var(--accent-green);color:#fff;padding:4px 11px;border-radius:999px;border:1.5px solid #0f172a;font-weight:900;font-size:0.84rem;">$98,7M Base</span>
             </div>
             <svg viewBox="0 0 500 155" style="width:100%;height:auto;background:#ffffff;border-radius:12px;border:1.6px solid #1e293b;">
               <rect x="10" y="18" width="94" height="48" rx="8" fill="#dbeafe" stroke="#0f172a" stroke-width="2"/>
-              <text x="57" y="39" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0c4a6e">Mezcladora</text>
-              <text x="57" y="54" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0369a1">1.600 kg</text>
+              <text x="57" y="39" text-anchor="middle" font-size="11.2" font-weight="900" fill="#0c4a6e">Mezcladora</text>
+              <text x="57" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">LÍNEA A · 1.6t</text>
               <line x1="104" y1="42" x2="122" y2="42" stroke="#0f172a" stroke-width="2.5"/>
               <polygon points="122,37 132,42 122,47" fill="#0f172a"/>
-              <polygon points="134,15 214,15 198,72 150,72" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
-              <text x="174" y="40" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">TOLVA B</text>
-              <text x="174" y="54" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">1.600 kg</text>
+              <polygon points="134,15 214,15 198,72 150,72" fill="#dbeafe" stroke="#0f172a" stroke-width="2"/>
+              <text x="174" y="40" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0c4a6e">TOLVA A</text>
+              <text x="174" y="54" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0369a1">Mezcladora</text>
               <circle cx="206" cy="54" r="5.5" fill="#f59e0b" stroke="#0f172a"/>
               <line x1="174" y1="72" x2="174" y2="90" stroke="#1a73e8" stroke-width="2.5" stroke-dasharray="4,2"/>
               <polygon points="169,90 174,99 179,90" fill="#1a73e8"/>
-              <rect x="110" y="100" width="128" height="43" rx="7" fill="#e8f1fd" stroke="#0f172a" stroke-width="2" stroke-dasharray="5,3"/>
-              <text x="174" y="119" text-anchor="middle" font-size="11" font-weight="900" fill="#0c4a6e">Big Bag MAÑANA</text>
-              <text x="174" y="134" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e40af">Boca Oeste Lista</text>
+              <rect x="108" y="100" width="132" height="43" rx="7" fill="#e8f1fd" stroke="#0f172a" stroke-width="2" stroke-dasharray="5,3"/>
+              <text x="174" y="119" text-anchor="middle" font-size="10.8" font-weight="900" fill="#0c4a6e">Big Bag FUTURO</text>
+              <text x="174" y="134" text-anchor="middle" font-size="9" font-weight="700" fill="#1e40af">Pesa Pack o ENESVAL</text>
               <rect x="216" y="31" width="124" height="22" rx="5" fill="#059669" stroke="#0f172a" stroke-width="1.8"/>
               <text x="278" y="45.5" text-anchor="middle" font-size="10.2" font-weight="900" fill="#ffffff">SINFÍN Ø8" × 3,5m</text>
               <text x="278" y="23" text-anchor="middle" font-size="9.2" font-weight="800" fill="#065f46">Auto · 3 Sensores Paleta</text>
               <polygon points="340,36 352,42 340,48" fill="#065f46"/>
               <polygon points="354,15 440,15 422,72 372,72" fill="#d1fae5" stroke="#0f172a" stroke-width="2"/>
-              <text x="397" y="40" text-anchor="middle" font-size="11" font-weight="900" fill="#064e3b">TOLVA A</text>
-              <text x="397" y="54" text-anchor="middle" font-size="9" font-weight="700" fill="#047857">Original</text>
+              <text x="397" y="40" text-anchor="middle" font-size="10.5" font-weight="900" fill="#064e3b">TOLVA B</text>
+              <text x="397" y="54" text-anchor="middle" font-size="8.6" font-weight="700" fill="#047857">Línea B</text>
               <circle cx="432" cy="27" r="5" fill="#ef4444" stroke="#0f172a"/>
               <circle cx="426" cy="57" r="5" fill="#10b981" stroke="#0f172a"/>
               <text x="448" y="31" font-size="8.8" font-weight="800" fill="#991b1b">85%</text>
@@ -1094,34 +1166,34 @@
               <line x1="397" y1="72" x2="397" y2="90" stroke="#059669" stroke-width="2.8"/>
               <polygon points="392,90 397,99 402,90" fill="#059669"/>
               <rect x="322" y="100" width="150" height="43" rx="7" fill="#d1fae5" stroke="#0f172a" stroke-width="2"/>
-              <text x="397" y="119" text-anchor="middle" font-size="11" font-weight="900" fill="#064e3b">Ensacadora INTACTA</text>
-              <text x="397" y="134" text-anchor="middle" font-size="9.2" font-weight="700" fill="#047857">100% Desacoplada</text>
+              <text x="397" y="119" text-anchor="middle" font-size="10.8" font-weight="900" fill="#064e3b">LÍNEA B · Ensacadora</text>
+              <text x="397" y="134" text-anchor="middle" font-size="9" font-weight="700" fill="#047857">100% Intacta y Lista</text>
             </svg>
             <ul data-editable>
-              <li><strong>Ventaja operativa clave:</strong> la ensacadora sigue <strong>100% original e inundada</strong> bajo Tolva A (cero riesgo en el <em>catch gate</em>).</li>
+              <li><strong>Ventaja operativa clave:</strong> la ensacadora (<strong>Línea B</strong>) sigue <strong>100% original e inundada</strong> (cero riesgo en el <em>catch gate</em>).</li>
               <li><strong>Automatización:</strong> 3 sensores de paleta rotativa (<code>LSL-B</code>, <code>LSL-A</code>, <code>LSH-A</code>) en Tablero T-MZ con registro rápido de limpieza.</li>
-              <li><strong>Separación física ideal:</strong> Big Bag en Tolva B (Sur) y Ensacadora en Tolva A (Norte).</li>
+              <li><strong>Separación física ideal:</strong> Mezcladora y Big Bag futuro en <strong>Línea A</strong>; Ensacadora de sacos en <strong>Línea B</strong>.</li>
               <li><strong>Alternativa económica:</strong> en Acero al Carbono baja a <strong>$94,2M Base</strong> (-$4,5M). Ahorra <strong>$14,0M</strong> y 0 paradas en Fase 2.</li>
             </ul>
             <div style="margin-top:4px;">
-              <button class="cbtn active" onclick="openCadPreset('5b')">📐 Abrir Opción 5B en CAD 3D →</button>
+              <button class="cbtn active" onclick="openCadPreset('5b')">📐 Abrir Opción 3 en CAD 3D →</button>
             </div>
           </div>
 
-          <!-- JUSTIFICACIÓN TÉCNICA: POR QUÉ 5B Y NO DOBLE BOCA -->
+          <!-- JUSTIFICACIÓN TÉCNICA: POR QUÉ SINFÍN Y NO DOBLE BOCA -->
           <div class="card highlight-blue">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <h3>⚙️ ¿Por qué Sinfín de Traspaso (5B) y no doble boca?</h3>
+              <h3>⚙️ ¿Por qué Sinfín de Traspaso y no doble boca?</h3>
               <span style="background:var(--accent-blue);color:#fff;padding:4px 11px;border-radius:999px;border:1.5px solid #0f172a;font-weight:900;font-size:0.84rem;">Solución Viable</span>
             </div>
             <ul data-editable>
               <li><strong>Imposibilidad física de doble boca:</strong> no se puede dividir el fondo de una sola tolva para alimentar dos máquinas a la vez sin comprometer geometría y descarga.</li>
-              <li><strong>Ensacadora 100% original e intacta:</strong> Tolva A sigue alimentando los sinfines y el <em>catch gate</em> sin descalibrar el dosificado.</li>
-              <li><strong>Traspaso automático entre baches:</strong> sinfín tubular <code>Ø8" × 3,5 m</code> con 3 sensores de paleta (<code>LSL-B</code>, <code>LSL-A</code>, <code>LSH-A</code>) en Tablero <code>T-MZ</code> y registro de limpieza rápida.</li>
-              <li><strong>Crecimiento limpio a Fase 2:</strong> ahorra <strong>$14,0M Base</strong> en retrabajos y conecta la llenadora Big Bag bajo Tolva B con <strong>0 días de parada</strong> (opción en Acero al Carbono: <strong>$94,2M Base</strong>).</li>
+              <li><strong>Ensacadora 100% original e intacta:</strong> la tolva de <strong>Línea B</strong> sigue alimentando los sinfines y el <em>catch gate</em> sin descalibrar el dosificado.</li>
+              <li><strong>Traspaso automático entre baches:</strong> sinfín tubular <code>Ø8" × 3,5 m</code> con 3 sensores de paleta en Tablero <code>T-MZ</code> y registro de limpieza rápida.</li>
+              <li><strong>Crecimiento limpio a Fase 2:</strong> ahorra <strong>$14,0M Base</strong> en retrabajos y conecta la llenadora Big Bag en <strong>Línea A</strong> (Pesa Pack o ENESVAL) con <strong>0 días de parada</strong>.</li>
             </ul>
             <div style="margin-top:auto;padding-top:8px;">
-              <a class="cbtn blue" href="04_Ingenieria_Planos_y_Montaje/diseno_sinfin_traspaso_automatico.html" target="_blank">🔄 Abrir Lámina Técnica 5B</a>
+              <a class="cbtn blue" href="04_Ingenieria_Planos_y_Montaje/diseno_sinfin_traspaso_automatico.html" target="_blank">🔄 Abrir Lámina Técnica del Sinfín</a>
             </div>
           </div>
         </div>
@@ -1140,10 +1212,10 @@
         </div>
 
         <div class="prov-grid">
-          <!-- PESA PACK -->
+            <!-- PESA PACK -->
           <div class="prov-card pesapack">
             <div class="prov-head">
-              <h3>🇨🇴 Pesa Pack (Manizales, Colombia)</h3>
+              <h3>🇨🇴 Pesa Pack — Opción 4 (Colombia)</h3>
               <span class="prov-chip">★ Recomendada · Local</span>
             </div>
             <div class="prov-media contain">
@@ -1164,8 +1236,8 @@
                 Llenadora Big Bag 600 kg (±600 g) con doble tornillo — mismo principio de la ensacadora actual de NOVAMIX. Soporte y repuestos en Colombia sin aduana.
               </p>
               <div class="prov-actions">
-                <button class="cbtn active" onclick="openCadPreset('5b')">📐 Ver Pesa Pack 5B en 3D</button>
-                <button class="cbtn" onclick="openCadPreset('1')">🏭 Ver Opción 1 en 3D</button>
+                <button class="cbtn active" onclick="openCadPreset('5b')">📐 Ver Op. 3 (Sinfín) en 3D</button>
+                <button class="cbtn" onclick="openCadPreset('1')">🏭 Ver Op. 4 (Pesa Pack) en 3D</button>
                 <a class="cbtn amber" href="05_Cotizaciones_Renders_y_Fotos/Cotizacion_Tecnisol_Ensacadora_27.7M.pdf" target="_blank">📄 Tecnisol PDF ($27,7M)</a>
               </div>
             </div>
@@ -1174,7 +1246,7 @@
           <!-- ENESVAL (ESPAÑA) -->
           <div class="prov-card enesval">
             <div class="prov-head">
-              <h3>🇪🇸 ENESVAL (Madrid, España)</h3>
+              <h3>🇪🇸 ENESVAL — Op. 5 y Op. 6 (España)</h3>
               <span class="prov-chip">Oferta 3322026 · Importación</span>
             </div>
             <div class="prov-media">
@@ -1183,20 +1255,20 @@
             <div class="prov-body">
               <div class="prov-prices">
                 <div class="pp-box" style="background:var(--accent-blue-bg);">
-                  <div class="pl">Solo Big Bag (48k € +35%)</div>
+                  <div class="pl">Op. 5 · Solo Big Bag (48k € +35%)</div>
                   <div class="pv">~$298,1M COP</div>
                 </div>
                 <div class="pp-box">
-                  <div class="pl">Línea Completa (544,8k € +7%)</div>
+                  <div class="pl">Op. 6 · Línea Full (544,8k € +7%)</div>
                   <div class="pv">~$2.681,5M COP</div>
                 </div>
               </div>
               <p style="font-size:0.86rem;color:var(--ink-soft);" data-editable>
-                Estación Big Bag en acero carbono RAL 7035 (+opcionales Alim./Mesa +22,2k €). Opción completa automatiza sacos, paletizador PFT-900.1 y enfardadora ENF-500.
+                Estación Big Bag en acero carbono RAL 7035 (+opcionales Alim./Mesa +22,2k €). Opción 6 automatiza toda la Línea A: sacos, paletizador PFT-900.1 y enfardadora ENF-500.
               </p>
               <div class="prov-actions">
-                <button class="cbtn blue" onclick="openCadPreset('enesval_bb')">📐 Solo Big Bag en 3D</button>
-                <button class="cbtn blue" onclick="openCadPreset('enesval_full')">📐 Todo ENESVAL en 3D</button>
+                <button class="cbtn blue" onclick="openCadPreset('enesval_bb')">📐 Ver Op. 5 (Big Bag) en 3D</button>
+                <button class="cbtn blue" onclick="openCadPreset('enesval_full')">📐 Ver Op. 6 (Full) en 3D</button>
                 <a class="cbtn amber" href="05_Cotizaciones_Renders_y_Fotos/Oferta_ENESVAL_3322026.pdf" target="_blank">📄 Oferta ENESVAL PDF</a>
               </div>
             </div>
@@ -1257,21 +1329,21 @@
       <!-- ===================================================================
            LÁMINA 5 (id=s4): VISOR CAD 3D (VENTANA CLARA + CONTORNO NEGRITO)
            =================================================================== -->
-      <section class="slide cad-slide" data-slide-id="s4" data-title="5. Visor CAD 3D">
+      <section class="slide cad-slide" data-slide-id="s4" data-title="5. CAD 3D">
         <div class="cad-toolbar">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;">
             <!-- GRUPO PESA PACK (COLOMBIA) -->
             <div class="cad-group">
               <span class="cad-grp-lbl">🇨🇴 Pesa Pack</span>
-              <button class="cad-seg-btn co active" id="cad-b-5b" onclick="loadCadPreset('5b')">Op. 5B Sinfín</button>
-              <button class="cad-seg-btn co" id="cad-b-1" onclick="loadCadPreset('1')">Op. 1 Completa</button>
+              <button class="cad-seg-btn co active" id="cad-b-5b" onclick="loadCadPreset('5b')">Op. 3 · Sinfín A→B</button>
+              <button class="cad-seg-btn co" id="cad-b-1" onclick="loadCadPreset('1')">Op. 4 · Pesa Pack</button>
             </div>
 
             <!-- GRUPO ENESVAL (ESPAÑA) -->
             <div class="cad-group">
               <span class="cad-grp-lbl">🇪🇸 Español</span>
-              <button class="cad-seg-btn es" id="cad-b-en-bb" onclick="loadCadPreset('enesval_bb')">Big Bag (48k €)</button>
-              <button class="cad-seg-btn es" id="cad-b-en-full" onclick="loadCadPreset('enesval_full')">Todo ENESVAL (544,8k €)</button>
+              <button class="cad-seg-btn es" id="cad-b-en-bb" onclick="loadCadPreset('enesval_bb')">Op. 5 · Big Bag (48k €)</button>
+              <button class="cad-seg-btn es" id="cad-b-en-full" onclick="loadCadPreset('enesval_full')">Op. 6 · Full (544,8k €)</button>
             </div>
 
             <!-- SIMULACIÓN PANTÓGRAFO -->
@@ -1323,7 +1395,7 @@
           <div class="card highlight-green">
             <h3>Fase C — Montaje en Serie en Cota (S5 a S14)</h3>
             <ul data-editable>
-              <li><strong>Serie 1 (13d):</strong> Torre, tablero T-MZ, acometida eléctrica y máquinas (incluye Sinfín 5B).</li>
+              <li><strong>Serie 1 (13d):</strong> Torre, tablero T-MZ, acometida eléctrica y máquinas (incluye Sinfín Op. 3).</li>
               <li><strong>Serie 2 (13d):</strong> Redes hidráulica (aceite PVC 1") y neumática (Galv 3/4" a 6 bar).</li>
               <li><strong>Serie 3 (13d):</strong> Automatización, control y 3 sensores de nivel en T-MZ.</li>
               <li><strong>Serie 4 (5d):</strong> Montaje y puesta en marcha de Ensacadora → <strong>Planta operando en S14</strong>.</li>
@@ -1334,14 +1406,14 @@
             <ul data-editable>
               <li>Fabricación Pesa Pack: <strong>~21 semanas</strong> desde OC y planos aprobados (16 sem + 30%).</li>
               <li>Instalación y puesta en marcha en Cota: <strong>13 días hábiles</strong> (S22 a S24).</li>
-              <li>En <strong>Opción 5B</strong> se acopla directo a la boca prevista bajo Tolva B con <strong>0 días de parada</strong>.</li>
+              <li>En <strong>Opción 3 (Línea A→B)</strong> se acopla directo a la boca prevista con <strong>0 días de parada</strong>.</li>
             </ul>
           </div>
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <a class="cbtn blue" href="04_Ingenieria_Planos_y_Montaje/plan_maestro_desmonte_y_17_pasos_montaje.html" target="_blank">🛠️ Plan Detallado de 17 Pasos</a>
-          <a class="cbtn" href="04_Ingenieria_Planos_y_Montaje/diseno_sinfin_traspaso_automatico.html" target="_blank">🔄 Lámina Técnica Opción 5B</a>
+          <a class="cbtn" href="04_Ingenieria_Planos_y_Montaje/diseno_sinfin_traspaso_automatico.html" target="_blank">🔄 Lámina Técnica Sinfín (Op. 3)</a>
           <a class="cbtn active" href="https://script.google.com/macros/s/AKfycbwyZdOCmcqpEz4DlEgVeG6BVUpeYnM6aC5uZw9Smt24QxlTfQGwzqQOyM2fUZoJWsGH/exec" target="_blank">📊 App Web Gantt (Live)</a>
         </div>
       </section>
@@ -1361,8 +1433,8 @@
         <div class="grid-2">
           <div>
             <div class="faq-item">
-              <div class="faq-q">1. ¿Si arrancamos con 5B, la ensacadora pierde precisión de peso?</div>
-              <div class="faq-a" data-editable>No. La ensacadora queda 100% original debajo de Tolva A; el sinfín de traspaso solo rellena Tolva A por nivel (enciende al 30%, apaga al 85%), manteniendo los sinfines dosificadores siempre inundados.</div>
+              <div class="faq-q">1. ¿Si arrancamos con Opción 3 (Sinfín), la ensacadora pierde precisión?</div>
+              <div class="faq-a" data-editable>No. La ensacadora de Línea B queda 100% original; el sinfín de traspaso solo rellena su tolva por nivel (enciende al 30%, apaga al 85%), manteniendo los sinfines dosificadores siempre inundados.</div>
             </div>
             <div class="faq-item">
               <div class="faq-q">2. ¿Cómo se controla la contaminación cruzada en el sinfín de traspaso?</div>
@@ -1374,7 +1446,7 @@
             </div>
             <div class="faq-item">
               <div class="faq-q">4. ¿Qué necesitamos aprobar hoy para arrancar en Semana 1?</div>
-              <div class="faq-a" data-editable>(1) Camino elegido (ej. Opción 5B), (2) Confirmar opcional Tanque de Aceite, (3) Definir proveedor Big Bag futuro (Pesa Pack vs. ENESVAL) y agenda de liberación de San Isidro.</div>
+              <div class="faq-a" data-editable>(1) Opción elegida (1 a 6), (2) Material Inox 304 vs. Acero al Carbono (Op. 3 y Op. 4 Pesa Pack), (3) Tanque de Aceite si se elige Op. 1–3, y agenda de liberación de San Isidro.</div>
             </div>
           </div>
 
@@ -1411,7 +1483,7 @@
     <div class="modal-card" style="width:min(980px,96vw);padding:16px 18px;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap;">
         <div>
-          <h3 style="font-size:1.1rem;font-weight:900;color:var(--ink);">🎬 Video 3D Explicativo — Sistema Sinfín de Traspaso Automático (Opción 5B)</h3>
+          <h3 style="font-size:1.1rem;font-weight:900;color:var(--ink);">🎬 Video 3D Explicativo — Opción 3: Sinfín de Traspaso (Línea A → Línea B)</h3>
           <p style="font-size:0.84rem;color:var(--ink-muted);">HD 1280×720 · Narración en español colombiano · 54 segundos</p>
         </div>
         <div style="display:flex;gap:8px;">
@@ -1445,46 +1517,171 @@
   <script>
     const PATHS = [
       {
-        id: 'Op4B', tag: 'Bloque 1 · Mínima', name: 'Opción 4B* · Traslado Mínimo',
-        base: 37770000, iva: 5846300, total: 43616300,
-        f2Base: 326300000, oilIncluded: false, carbonDelta: 0,
-        note: 'Incluye Entrega San Isidro ($2,75M) · Sin acabados Cota/Tecnisol',
-        desc: 'Traslado esencial más económico. Incluye 17 racks, redes y entrega San Isidro ($2,75M). En Fase 2 requiere reubicar ensacadora.'
+        id: 'Op1', tag: 'Opción 1 · Más sencilla', name: 'Traslado Tal Cual (Sin Modificaciones)',
+        base: 80480000, iva: 13814900, cotaIncluded: true, oilIncluded: false, carbonDelta: 0,
+        f2Base: 326300000, f2Label: 'Fase 2: Reubicar + Big Bag',
+        variants: null,
+        note: 'Mismo mueble de hoy · Overhaul + San Isidro fijos ($70,8M sin acab. Cota)',
+        desc: 'Desmontar, hacer overhaul a las máquinas ($2,0M), arreglos locativos San Isidro ($2,75M) y montar en Cota tal cual está hoy, sin cortar ni añadir bypass.',
+        svg: `<svg class="pcard-svg" viewBox="0 0 280 80" xmlns="http://www.w3.org/2000/svg">
+          <line x1="12" y1="70" x2="268" y2="70" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="44" y="34" width="192" height="6" rx="1.5" fill="#475569" stroke="#0f172a" stroke-width="1.2"/>
+          <rect x="48" y="40" width="6" height="30" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+          <rect x="137" y="40" width="6" height="30" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+          <rect x="226" y="40" width="6" height="30" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+          <rect x="64" y="12" width="52" height="22" rx="3" fill="#dbeafe" stroke="#0f172a" stroke-width="1.4"/>
+          <text x="90" y="26" text-anchor="middle" font-size="8.2" font-weight="900" fill="#0c4a6e">Mezcladora</text>
+          <polygon points="72,40 108,40 100,56 80,56" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.2"/>
+          <text x="90" y="66" text-anchor="middle" font-size="7.5" font-weight="800" fill="#334155">Línea A</text>
+          <polygon points="168,20 212,20 202,44 178,44" fill="#d1fae5" stroke="#0f172a" stroke-width="1.2"/>
+          <rect x="166" y="46" width="48" height="22" rx="3" fill="#a7f3d0" stroke="#0f172a" stroke-width="1.3"/>
+          <text x="190" y="59" text-anchor="middle" font-size="7.8" font-weight="900" fill="#064e3b">Ensac. 25k</text>
+          <text x="190" y="14" text-anchor="middle" font-size="7.5" font-weight="800" fill="#047857">Línea B</text>
+          <text x="140" y="77.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="#64748b">VISTA FRONTAL · MUEBLE ORIGINAL INTACTO</text>
+        </svg>`
       },
       {
-        id: 'Op4A', tag: 'Bloque 1 · Base Amp.', name: 'Opción 4A · Soporte Tecnisol',
-        base: 69970000, iva: 11964300, total: 81934300,
-        f2Base: 326300000, oilIncluded: false, carbonDelta: 0,
-        note: 'Incluye Entrega San Isidro ($2,75M) + Tecnisol · Sin acabados Cota',
-        desc: 'Incluye desmonte/montaje oficial con Tecnisol y arranque Pesa Pack. Sin oficinas PVC ni reflectores extra.'
+        id: 'Op2', tag: 'Opción 2 · Compacta', name: '1 Tolva + Ensacadora (Mueble Cortado)',
+        base: 81700000, iva: 14046700, cotaIncluded: true, oilIncluded: false, carbonDelta: 0,
+        f2Base: 317800000, f2Label: 'Fase 2: Reubicar + Big Bag',
+        variants: null,
+        note: 'Mueble cortado a la mitad (+$1,22M) · Libera espacio lateral',
+        desc: 'Incluye todos los fijos (Overhaul + San Isidro + Racks + Redes + Tecnisol) y recorta el mezzanine por la mitad dejando 1 sola tolva alimentando la ensacadora.',
+        svg: `<svg class="pcard-svg" viewBox="0 0 280 80" xmlns="http://www.w3.org/2000/svg">
+          <line x1="12" y1="70" x2="268" y2="70" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="26" y="20" width="96" height="48" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="74" y="42" text-anchor="middle" font-size="8" font-weight="800" fill="#64748b">Zona libre</text>
+          <text x="74" y="54" text-anchor="middle" font-size="7" font-weight="700" fill="#94a3b8">✂ Corte mitad</text>
+          <line x1="130" y1="12" x2="130" y2="68" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <rect x="138" y="34" width="108" height="6" rx="1.5" fill="#475569" stroke="#0f172a" stroke-width="1.2"/>
+          <rect x="142" y="40" width="6" height="30" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+          <rect x="236" y="40" width="6" height="30" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+          <polygon points="168,14 216,14 205,40 179,40" fill="#d1fae5" stroke="#0f172a" stroke-width="1.4"/>
+          <text x="192" y="29" text-anchor="middle" font-size="7.5" font-weight="900" fill="#064e3b">1 TOLVA</text>
+          <rect x="166" y="43" width="52" height="25" rx="3" fill="#a7f3d0" stroke="#0f172a" stroke-width="1.3"/>
+          <text x="192" y="58" text-anchor="middle" font-size="8" font-weight="900" fill="#064e3b">Ensac. 25k</text>
+          <text x="140" y="77.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="#64748b">VISTA FRONTAL · MEZZANINE CORTADO (1 TOLVA)</text>
+        </svg>`
       },
       {
-        id: 'Op3', tag: 'Bloque 1 · Intermedia', name: 'Opción 3 · Intermedia c/ Mejoras',
-        base: 81700000, iva: 14046700, total: 95746700,
-        f2Base: 317800000, oilIncluded: false, carbonDelta: 0,
-        note: 'Incluye San Isidro ($2,75M) + Oficinas Cota + 11 LED + Overhaul',
-        desc: 'Bodega completamente acondicionada operando con ensacadora actual. Sin previsión para Big Bag.'
+        id: 'Op3', tag: '★ Opción 3 · RECOMENDADA', name: '2 Tolvas + Sinfín (Línea B Lista)',
+        base: 98700000, iva: 17276700, cotaIncluded: true, oilIncluded: false, carbonDelta: -4500000, rec: true,
+        f2Base: 303800000, f2Label: 'Fase 2: 0 días parada',
+        variants: [{ lbl: 'Inox 304: $98,7M', cls: 'green' }, { lbl: 'Carbono: $94,2M', cls: '' }],
+        note: 'Línea A (Mezcl.) → Sinfín Ø8" → Línea B (Ensac. intacta)',
+        desc: 'Conserva las 2 tolvas e instala sinfín automático con 3 sensores. Línea B queda lista para conectar Big Bag futuro (Pesa Pack o ENESVAL) sin parar planta.',
+        svg: `<svg class="pcard-svg" viewBox="0 0 280 80" xmlns="http://www.w3.org/2000/svg">
+          <line x1="12" y1="70" x2="268" y2="70" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="24" y="34" width="232" height="5" rx="1.2" fill="#475569" stroke="#0f172a" stroke-width="1"/>
+          <rect x="28" y="39" width="5" height="31" fill="#64748b"/>
+          <rect x="247" y="39" width="5" height="31" fill="#64748b"/>
+          <rect x="42" y="10" width="58" height="21" rx="3" fill="#dbeafe" stroke="#0f172a" stroke-width="1.3"/>
+          <text x="71" y="23.5" text-anchor="middle" font-size="7.6" font-weight="900" fill="#0c4a6e">Línea A · Mezcl.</text>
+          <polygon points="50,31 92,31 84,48 58,48" fill="#bfdbfe" stroke="#0f172a" stroke-width="1.2"/>
+          <rect x="44" y="51" width="54" height="17" rx="3" fill="#eff6ff" stroke="#1a73e8" stroke-width="1.3" stroke-dasharray="3,2"/>
+          <text x="71" y="62" text-anchor="middle" font-size="6.8" font-weight="900" fill="#1d4ed8">Big Bag futuro</text>
+          <rect x="96" y="30" width="84" height="12" rx="4" fill="#059669" stroke="#0f172a" stroke-width="1.3"/>
+          <text x="138" y="38.6" text-anchor="middle" font-size="6.9" font-weight="900" fill="#ffffff">SINFÍN AUTO →</text>
+          <circle cx="176" cy="24" r="3.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.9"/>
+          <circle cx="222" cy="24" r="3.2" fill="#10b981" stroke="#0f172a" stroke-width="0.9"/>
+          <polygon points="180,22 224,22 214,44 190,44" fill="#d1fae5" stroke="#0f172a" stroke-width="1.2"/>
+          <rect x="176" y="46" width="52" height="22" rx="3" fill="#a7f3d0" stroke="#0f172a" stroke-width="1.3"/>
+          <text x="202" y="59.5" text-anchor="middle" font-size="7.2" font-weight="900" fill="#064e3b">Línea B · Sacos</text>
+          <text x="140" y="77.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="#065f46">BYPASS CON SINFÍN · 0 DÍAS PARADA FASE 2</text>
+        </svg>`
       },
       {
-        id: 'Op5B', tag: '★ Bloque 2 · RECOMENDADA', name: 'Opción 5B · Sinfín Traspaso Auto',
-        base: 98700000, iva: 17276700, total: 115976700,
-        f2Base: 303800000, oilIncluded: false, carbonDelta: -4500000, rec: true,
-        note: 'Ensacadora 100% intacta + 3 sensores en T-MZ',
-        desc: 'Opción 3 + sinfín inclinado Ø8" × 3,5 m (Tolva B→A) + 3 sensores de paleta. Ahorra $14,0M y 0 días de parada en Fase 2.'
+        id: 'Op4', tag: 'Opción 4 · Nacional (Colombia)', name: 'Big Bag Pesa Pack + Planta Completa',
+        base: 394000000, iva: 73383700, cotaIncluded: true, oilIncluded: true, carbonDelta: -8000000,
+        f2Base: 0, f2Label: 'Todo incluido Día 1',
+        variants: [{ lbl: 'Inox 304: $394,0M', cls: 'green' }, { lbl: 'Carbono: $386,0M', cls: '' }],
+        note: 'Big Bag 600 kg + Tolva 90 cm + Aceite + Línea B (solo Big Bag: $360,8M)',
+        desc: 'Solución nacional con Pesa Pack (Manizales). Incluye Big Bag 600 kg (±600 g) + inflado, ensacadora 25 kg en Línea B, Tanque de Aceite y soporte local sin aduana.',
+        svg: `<svg class="pcard-svg" viewBox="0 0 280 80" xmlns="http://www.w3.org/2000/svg">
+          <line x1="12" y1="70" x2="268" y2="70" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="24" y="34" width="232" height="5" rx="1.2" fill="#475569" stroke="#0f172a" stroke-width="1"/>
+          <rect x="28" y="39" width="5" height="31" fill="#64748b"/>
+          <rect x="247" y="39" width="5" height="31" fill="#64748b"/>
+          <rect x="40" y="9" width="60" height="19" rx="3" fill="#dbeafe" stroke="#0f172a" stroke-width="1.3"/>
+          <text x="70" y="21.5" text-anchor="middle" font-size="7.2" font-weight="900" fill="#0c4a6e">Línea A · Mezcl.</text>
+          <rect x="46" y="32" width="48" height="36" rx="4" fill="#d1fae5" stroke="#065f46" stroke-width="1.6"/>
+          <text x="70" y="47" text-anchor="middle" font-size="7.5" font-weight="900" fill="#064e3b">Big Bag</text>
+          <text x="70" y="58" text-anchor="middle" font-size="6.8" font-weight="800" fill="#047857">Pesa Pack</text>
+          <polygon points="104,17 154,17 146,34 112,34" fill="#fde68a" stroke="#0f172a" stroke-width="1.1"/>
+          <text x="129" y="28" text-anchor="middle" font-size="6.2" font-weight="900" fill="#78350f">Tolva 90cm</text>
+          <polygon points="180,18 226,18 216,40 190,40" fill="#d1fae5" stroke="#0f172a" stroke-width="1.2"/>
+          <rect x="176" y="43" width="54" height="25" rx="3" fill="#a7f3d0" stroke="#0f172a" stroke-width="1.3"/>
+          <text x="203" y="58" text-anchor="middle" font-size="7.3" font-weight="900" fill="#064e3b">Línea B · Sacos</text>
+          <text x="140" y="77.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="#065f46">PESA PACK (COLOMBIA) · INOX 304 / CARBONO</text>
+        </svg>`
       },
       {
-        id: 'Op2', tag: 'Bloque 3 · Big Bag Día 1', name: 'Opción 2 · Solo Big Bag 600 kg',
-        base: 360800000, iva: 67075700, total: 427875700,
-        f2Base: 0, oilIncluded: true, carbonDelta: -8000000,
-        note: 'Mueble cortado + Big Bag Pesa Pack (sin sacos)',
-        desc: 'Incluye Big Bag Pesa Pack 600 kg + Inflado ($292,5M) y Tanque Aceite ($8,5M). Omite línea de ensacadora 25 kg.'
+        id: 'Op5', tag: 'Opción 5 · Español (Solo Big Bag)', name: 'Big Bag ENESVAL (48k €) + Planta',
+        base: 399580000, iva: 17808700, cotaIncluded: true, oilIncluded: true, carbonDelta: 0,
+        isImport: true, f2Base: 0, f2Label: 'Equipos import. (+35% incl.)',
+        variants: [{ lbl: 'Equipo: ~$298,1M COP', cls: '' }, { lbl: '+$5,6M vs Pesa Pack Inox', cls: '' }],
+        note: 'Big Bag español RAL 7035 + Cota ($101,5M). Opc. Alim./Mesa +22,2k €',
+        desc: 'Compara el Big Bag español (48.000 € EXW × $4.600 × 1,35 import. pequeña ≈ $298,1M) frente a Pesa Pack ($292,5M Inox / $284,5M Carbono), más traslado Cota.',
+        svg: `<svg class="pcard-svg" viewBox="0 0 280 80" xmlns="http://www.w3.org/2000/svg">
+          <line x1="12" y1="70" x2="268" y2="70" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="24" y="34" width="232" height="5" rx="1.2" fill="#475569" stroke="#0f172a" stroke-width="1"/>
+          <rect x="28" y="39" width="5" height="31" fill="#64748b"/>
+          <rect x="247" y="39" width="5" height="31" fill="#64748b"/>
+          <rect x="40" y="9" width="60" height="19" rx="3" fill="#dbeafe" stroke="#0f172a" stroke-width="1.3"/>
+          <text x="70" y="21.5" text-anchor="middle" font-size="7.2" font-weight="900" fill="#0c4a6e">Línea A · Mezcl.</text>
+          <rect x="44" y="32" width="52" height="36" rx="4" fill="#dbeafe" stroke="#1e40af" stroke-width="1.6"/>
+          <text x="70" y="47" text-anchor="middle" font-size="7.4" font-weight="900" fill="#1e3a8a">Big Bag</text>
+          <text x="70" y="58" text-anchor="middle" font-size="6.4" font-weight="800" fill="#1d4ed8">ENESVAL 48k€</text>
+          <rect x="114" y="46" width="46" height="18" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="137" y="57.5" text-anchor="middle" font-size="5.8" font-weight="700" fill="#475569">+Opc. 22k€</text>
+          <polygon points="180,18 226,18 216,40 190,40" fill="#d1fae5" stroke="#0f172a" stroke-width="1.2"/>
+          <rect x="176" y="43" width="54" height="25" rx="3" fill="#a7f3d0" stroke="#0f172a" stroke-width="1.3"/>
+          <text x="203" y="58" text-anchor="middle" font-size="7.3" font-weight="900" fill="#064e3b">Línea B · Sacos</text>
+          <text x="140" y="77.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="#1e40af">ENESVAL (ESPAÑA) · SOLO ESTACIÓN BIG BAG</text>
+        </svg>`
       },
       {
-        id: 'Op1', tag: 'Bloque 3 · Llave en Mano', name: 'Opción 1 · Planta Completa Día 1',
-        base: 394000000, iva: 73383700, total: 467383700,
-        f2Base: 0, oilIncluded: true, carbonDelta: -8000000,
-        note: 'Big Bag + Ensacadora + Mini-Tolva 90 cm',
-        desc: 'Todo incluido desde Día 1: ambas líneas operando, Tanque Aceite, aspiración Ø6", oficinas P2 y entrega San Isidro.'
+        id: 'Op6', tag: 'Opción 6 · Full Español (Oferta 3322026)', name: 'Línea A Completa ENESVAL (544,8k €)',
+        base: 2749805600, iva: 11500700, cotaIncluded: true, oilIncluded: true, carbonDelta: 0,
+        isImport: true, f2Base: 0, f2Label: 'Automatización total',
+        variants: [{ lbl: 'Línea: ~$2.681,5M COP', cls: '' }, { lbl: 'Cota: $68,3M', cls: '' }],
+        note: 'Big Bag + 2×BSB + Coloc. + Fischbein + Paletizador + Enfardadora',
+        desc: 'Automatización total con ENESVAL Madrid (544.800 € EXW × $4.600 × 1,07 import. grande ≈ $2.681,5M) + adecuación Bodega Cota ($68,3M sin ensacadora antigua).',
+        svg: `<svg class="pcard-svg" viewBox="0 0 280 80" xmlns="http://www.w3.org/2000/svg">
+          <line x1="8" y1="68" x2="272" y2="68" stroke="#475569" stroke-width="1.8"/>
+          <!-- Mezcladora + Big Bag arriba/izquierda -->
+          <rect x="10" y="12" width="38" height="20" rx="2.5" fill="#bfdbfe" stroke="#0f172a" stroke-width="1.2"/>
+          <text x="29" y="24.5" text-anchor="middle" font-size="6.2" font-weight="900" fill="#0c4a6e">Mezcl.</text>
+          <rect x="12" y="34" width="34" height="34" rx="2.5" fill="#dbeafe" stroke="#1e40af" stroke-width="1.3"/>
+          <text x="29" y="49" text-anchor="middle" font-size="6" font-weight="900" fill="#1e3a8a">BigBag</text>
+          <text x="29" y="59" text-anchor="middle" font-size="5.6" font-weight="800" fill="#1d4ed8">48k€</text>
+          <!-- Flecha -->
+          <line x1="48" y1="51" x2="56" y2="51" stroke="#0f172a" stroke-width="1.4"/>
+          <!-- 2x BSB + Colocador -->
+          <rect x="57" y="18" width="44" height="50" rx="2.5" fill="#fef3c7" stroke="#0f172a" stroke-width="1.3"/>
+          <rect x="61" y="22" width="16" height="14" rx="1.5" fill="#fde68a" stroke="#0f172a" stroke-width="0.9"/>
+          <rect x="81" y="22" width="16" height="14" rx="1.5" fill="#fde68a" stroke="#0f172a" stroke-width="0.9"/>
+          <text x="79" y="48" text-anchor="middle" font-size="6.1" font-weight="900" fill="#78350f">2×BSB</text>
+          <text x="79" y="57" text-anchor="middle" font-size="5.5" font-weight="800" fill="#92400e">+Coloc.</text>
+          <!-- Cinta + Fischbein -->
+          <rect x="103" y="54" width="46" height="5" rx="1" fill="#334155"/>
+          <rect x="112" y="34" width="28" height="20" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.2"/>
+          <text x="126" y="46.5" text-anchor="middle" font-size="5.6" font-weight="900" fill="#0f172a">Fischb.</text>
+          <text x="126" y="65" text-anchor="middle" font-size="5" font-weight="700" fill="#475569">Cinta 3m</text>
+          <!-- Paletizador PFT-900.1 -->
+          <rect x="152" y="16" width="54" height="52" rx="2.5" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.3"/>
+          <rect x="158" y="38" width="24" height="22" fill="#93c5fd" stroke="#0f172a" stroke-width="0.9"/>
+          <text x="179" y="28" text-anchor="middle" font-size="6.2" font-weight="900" fill="#0f172a">PFT-900.1</text>
+          <text x="179" y="64" text-anchor="middle" font-size="5.4" font-weight="800" fill="#1e3a8a">Paletizador</text>
+          <!-- Flecha -->
+          <line x1="206" y1="54" x2="216" y2="54" stroke="#0f172a" stroke-width="1.4"/>
+          <!-- Enfardadora ENF-500 -->
+          <rect x="217" y="22" width="50" height="46" rx="2.5" fill="#d1fae5" stroke="#065f46" stroke-width="1.3"/>
+          <rect x="229" y="30" width="26" height="34" rx="2" fill="#a7f3d0" stroke="#065f46" stroke-width="1"/>
+          <text x="242" y="46" text-anchor="middle" font-size="6" font-weight="900" fill="#064e3b">ENF-500</text>
+          <text x="242" y="55" text-anchor="middle" font-size="5.2" font-weight="800" fill="#047857">Enfard.</text>
+          <text x="140" y="77.5" text-anchor="middle" font-size="6.6" font-weight="800" fill="#1e3a8a">VISTA DE FRENTE · LÍNEA COMPLETA ENESVAL (544,8k €)</text>
+        </svg>`
       }
     ];
 
@@ -1492,22 +1689,22 @@
       '5b': {
         btnId: 'cad-b-5b',
         url: '01_Visor_CAD_3D/Visor_CAD_3D_Montaje_EDT_NOVAMIX.html?op=Op5B&step=6&view=traspaso',
-        label: 'Pesa Pack · Opción 5B (Sinfín Traspaso)'
+        label: 'Opción 3 · Sinfín Traspaso (Línea A → B)'
       },
       '1': {
         btnId: 'cad-b-1',
         url: '01_Visor_CAD_3D/Visor_CAD_3D_Montaje_EDT_NOVAMIX.html?op=Op1&step=6',
-        label: 'Pesa Pack · Opción 1 (Planta Completa)'
+        label: 'Opción 4 · Pesa Pack Completa (Inox / Carbono)'
       },
       'enesval_bb': {
         btnId: 'cad-b-en-bb',
         url: '01_Visor_CAD_3D/Visor_CAD_3D_ENESVAL_NOVAMIX.html?mode=bb_only',
-        label: 'ENESVAL España · Solo Big Bag (48k €)'
+        label: 'Opción 5 · ENESVAL Solo Big Bag (48k €)'
       },
       'enesval_full': {
         btnId: 'cad-b-en-full',
         url: '01_Visor_CAD_3D/Visor_CAD_3D_ENESVAL_NOVAMIX.html?mode=full',
-        label: 'ENESVAL España · Línea Completa (544,8k €)'
+        label: 'Opción 6 · ENESVAL Línea Completa (544,8k €)'
       },
       'enesval_nv': {
         btnId: 'cad-b-en-nv',
@@ -1516,21 +1713,27 @@
       }
     };
 
-    let selectedPathId = 'Op5B';
+    let selectedPathId = 'Op3';
     function fmtCOP(v) { return '$' + Math.round(v).toLocaleString('es-CO'); }
-    function fmtM(v) { return '$' + (v / 1e6).toFixed(1).replace('.', ',') + 'M'; }
+    function fmtM(v) {
+      const m = v / 1e6;
+      return '$' + m.toLocaleString('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + 'M';
+    }
 
     function calcPathNumbers(p) {
+      const keepCota = document.getElementById('chk-cota').checked;
       const addOil = document.getElementById('chk-oil').checked && !p.oilIncluded;
       const useCarbon = document.getElementById('chk-carbon').checked;
+      const cotaBase = (!keepCota && p.cotaIncluded) ? -9730000 : 0;
+      const cotaIva = (!keepCota && p.cotaIncluded) ? -1702400 : 0;
       const oilBase = addOil ? 8500000 : 0;
       const oilIva = addOil ? 1615000 : 0;
       const carbBase = useCarbon ? p.carbonDelta : 0;
       const carbIva = Math.round(carbBase * 0.19);
-      const base = p.base + oilBase + carbBase;
-      const iva = p.iva + oilIva + carbIva;
+      const base = p.base + cotaBase + oilBase + carbBase;
+      const iva = p.iva + cotaIva + oilIva + carbIva;
       const total = base + iva;
-      const f2Base = p.f2Base > 0 ? Math.max(0, p.f2Base - oilBase + (useCarbon && p.id !== 'Op5B' ? -8000000 : 0)) : 0;
+      const f2Base = p.f2Base > 0 ? Math.max(0, p.f2Base - oilBase + (useCarbon && p.id !== 'Op3' ? -8000000 : 0)) : 0;
       return { base, iva, total, f2Base };
     }
 
@@ -1540,26 +1743,35 @@
         const c = calcPathNumbers(p);
         const sel = p.id === selectedPathId ? ' selected' : '';
         const rec = p.rec ? ' rec' : '';
+        const ivaText = p.isImport
+          ? `Est. puesto en Cota (+imp. import. incl.)`
+          : `${fmtM(c.total)} c/IVA`;
+        const varsHtml = p.variants
+          ? `<div class="pvariants">${p.variants.map(v => `<span class="pvar-pill ${v.cls}">${v.lbl}</span>`).join('')}</div>`
+          : '';
         return `<div class="pcard${sel}${rec}" onclick="selectPath('${p.id}')">
           <div>
             <div class="ptag">${p.tag}</div>
             <div class="pname">${p.name}</div>
           </div>
+          ${p.svg}
           <div>
-            <div class="pprice">${fmtM(c.base)} <span style="font-size:0.75rem;font-weight:700;color:#64748b;">Base</span></div>
-            <div class="piva">${fmtM(c.total)} c/IVA</div>
+            <div class="pprice">${p.isImport ? '~' : ''}${fmtM(c.base)} <span style="font-size:0.72rem;font-weight:700;color:#64748b;">Base</span></div>
+            <div class="piva">${ivaText}</div>
+            ${varsHtml}
           </div>
           <div class="pnote">${p.note}</div>
         </div>`;
       }).join('');
 
-      const active = PATHS.find(p => p.id === selectedPathId) || PATHS[4];
+      const active = PATHS.find(p => p.id === selectedPathId) || PATHS[2];
       const ac = calcPathNumbers(active);
       document.getElementById('cs-name').textContent = active.name;
       document.getElementById('cs-desc').textContent = active.desc;
-      document.getElementById('cs-base').textContent = fmtCOP(ac.base);
-      document.getElementById('cs-iva').textContent = fmtCOP(ac.total);
-      document.getElementById('cs-f2').textContent = ac.f2Base > 0 ? (fmtM(ac.f2Base) + ' Base') : '$0 (Todo en Fase 1)';
+      document.getElementById('cs-base').textContent = (active.isImport ? '~' : '') + fmtCOP(ac.base);
+      document.getElementById('cs-iva-lbl').textContent = active.isImport ? 'Notas Impuestos' : 'Fase 1 Total (Con IVA)';
+      document.getElementById('cs-iva').textContent = active.isImport ? 'Nac. / IVA al importar' : fmtCOP(ac.total);
+      document.getElementById('cs-f2').textContent = ac.f2Base > 0 ? (fmtM(ac.f2Base) + ' Base') : active.f2Label;
     }
 
     function selectPath(id) {
