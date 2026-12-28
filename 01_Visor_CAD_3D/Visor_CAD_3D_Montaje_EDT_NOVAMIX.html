@@ -1626,37 +1626,36 @@
     northMarker.add(nArrow);
     scene.add(northMarker);
 
-    // Muros perimetrales Oeste (con Puerta Peatonal Norte + Portón Vehicular Sur DESPEJADO)
+    // Muros perimetrales Oeste: Puerta Peatonal pegada al Portón Vehicular (mirando desde afuera X<0: izq=Z=0, der=Z=10)
     layers.walls.add(box(30, 7.4, 0.14, M.wall, 15, 3.7, -0.07));
     layers.walls.add(box(30, 7.4, 0.14, M.wall, 15, 3.7, 10.07));
     layers.walls.add(box(0.14, 7.4, 10, M.wall, 30.07, 3.7, 5));
-    // Tramo Norte fachada Oeste: muro alrededor de puerta peatonal (Z=0.70..1.75, Y=0..2.20)
-    layers.walls.add(box(0.14, 4.45, 0.70, M.wall, -0.07, 2.225, 0.35));
-    layers.walls.add(box(0.14, 2.25, 1.05, M.wall, -0.07, 3.325, 1.225));
-    layers.walls.add(box(0.14, 4.45, 3.05, M.wall, -0.07, 2.225, 3.275));
-    // Marco puerta peatonal (azul oscuro) + hoja vidrio semi-abierta
-    layers.walls.add(box(0.18, 2.20, 0.08, M.ral5002, 0, 1.10, 0.70));
-    layers.walls.add(box(0.18, 2.20, 0.08, M.ral5002, 0, 1.10, 1.75));
-    layers.walls.add(box(0.18, 0.08, 1.13, M.ral5002, 0, 2.20, 1.225));
-    layers.walls.add(box(0.06, 2.15, 0.96, M.glass, 0.42, 1.08, 1.18));
-    // Portón Vehicular Sur (Z=4.80..9.60, Y=0..4.30 -> 100% DESPEJADO, sin losa atravesada!)
-    layers.walls.add(box(0.14, 4.45, 0.40, M.wall, -0.07, 2.225, 9.80));
+    // Paño sólido P1 izquierdo (Z=0.00..3.68) + dintel puerta peatonal (Z=3.68..4.80) + parante 12cm (Z=4.68..4.80)
+    layers.walls.add(box(0.14, 4.47, 3.68, M.wall, -0.07, 2.235, 1.84));
+    layers.walls.add(box(0.14, 2.27, 1.12, M.wall, -0.07, 3.335, 4.24));
+    layers.walls.add(box(0.14, 2.20, 0.12, M.wall, -0.07, 1.10, 4.74));
+    // Puerta peatonal (Z=3.68..4.68, Y=0..2.20 — inmediatamente al lado izq. del portón vehicular)
+    layers.walls.add(box(0.18, 2.20, 0.08, M.ral5002, 0, 1.10, 3.68));
+    layers.walls.add(box(0.18, 2.20, 0.08, M.ral5002, 0, 1.10, 4.68));
+    layers.walls.add(box(0.18, 0.08, 1.08, M.ral5002, 0, 2.20, 4.18));
+    layers.walls.add(box(0.06, 2.15, 0.94, M.glass, 0.44, 1.08, 4.15));
+    // Portón Vehicular derecho (Z=4.80..9.60, Y=0..4.30 -> 100% DESPEJADO bajo losa P2!)
+    layers.walls.add(box(0.14, 4.47, 0.40, M.wall, -0.07, 2.235, 9.80));
     layers.walls.add(box(0.18, 4.30, 0.16, M.yellow, 0, 2.15, 4.80));
     layers.walls.add(box(0.18, 4.30, 0.16, M.yellow, 0, 2.15, 9.60));
     layers.walls.add(box(0.18, 0.18, 4.96, M.yellow, 0, 4.30, 7.20));
-    // Cortina enrollable recogida sobre el portón vehicular
     layers.walls.add(cyl(0.16, 0.16, 4.80, M.darkSteel, -0.10, 4.22, 7.20, Math.PI / 2, 0));
     // Demarcación amarilla carril vehicular despejado bajo P2
     scene.add(box(5.6, 0.015, 0.10, M.yellow, 2.8, 0.01, 4.90));
     scene.add(box(5.6, 0.015, 0.10, M.yellow, 2.8, 0.01, 9.50));
-    // Muro alto fachada Oeste en P2 (alrededor de 2 grandes ventanales exteriores)
-    layers.walls.add(box(0.14, 2.95, 10.0, M.officeWall, -0.07, 5.925, 5.0));
+    // Fachada P2 continua de lado a lado (Z=0..10m) con 2 grandes ventanales exteriores
+    layers.walls.add(box(0.14, 2.93, 10.0, M.officeWall, -0.07, 5.935, 5.0));
     layers.walls.add(box(0.18, 1.25, 2.45, M.glass, 0, 5.92, 4.72));
     layers.walls.add(box(0.18, 1.25, 2.50, M.glass, 0, 5.92, 8.15));
 
     // =========================================================================
-    // OFICINAS 2° PISO (5.00 × 10.00 m = 50 m²) A Y = +4,55 m (LIBERA PORTÓN 4,30 m!)
-    // Con escalera L de acceso P1→P2, Baño P2, 5 puestos y Oficina Gerencial
+    // OFICINAS 2° PISO DE LADO A LADO (5.00 × 10.00 m = 50 m²) A Y = +4,55 m
+    // Escalera pegada a pared izq. (Z=0), Baño P1 debajo de escalera y debajo de Baño P2
     // =========================================================================
     const gOffBase = new THREE.Group();
     const yOff = 4.55; // Base inferior 4,47 m -> 17 cm libre encima del portón de 4,30 m!
@@ -1666,71 +1665,85 @@
     const deskMat = new THREE.MeshStandardMaterial({ color: 0xdbeafe, roughness: 0.45 });
     const woodDesk = new THREE.MeshStandardMaterial({ color: 0xc28e5c, roughness: 0.6 });
     const bathWall = new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.55, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
-
-    // Losa entrepiso (50 m² con hueco de escalera en esquina Norte X=0.15..3.85, Z=0.15..2.20)
-    gOffBase.add(box(5.0, 0.16, 7.80, offSlabMat, 2.5, yOff - 0.08, 6.10));
-    gOffBase.add(box(1.15, 0.16, 2.20, offSlabMat, 4.425, yOff - 0.08, 1.10));
-    // Columnas estructurales P1 (fuera del carril vehicular!)
-    for (let cz of [0.22, 4.45, 9.78]) {
-      gOffBase.add(box(0.22, yOff - 0.08, 0.22, M.darkSteel, 4.88, (yOff - 0.08) / 2, cz));
-    }
-    // Muro divisor P1 (separa lobby peatonal/escalera del paso de montacargas) + puerta interior P1
-    gOffBase.add(box(3.75, yOff - 0.14, 0.14, offWallSolid, 1.88, (yOff - 0.14) / 2, 4.45));
-    gOffBase.add(box(0.14, yOff - 0.14, 1.05, offWallSolid, 4.88, (yOff - 0.14) / 2, 3.92));
-    gOffBase.add(box(0.95, 2.15, 0.08, M.ral5002, 4.22, 1.075, 4.45)); // Puerta bodega ←→ lobby
-
-    // Escalera L de acceso P1 -> P2 (Tramo 1 sube Este, Descanso, Tramo 2 sube Oeste al 2° piso)
     const stMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.55 });
     const railRed = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 });
-    const nSteps1 = 9;
-    for (let i = 0; i < nSteps1; i++) {
-      gOffBase.add(box(0.30, 0.25, 0.90, stMat, 1.25 + i * 0.30, 0.125 + i * 0.25, 0.65));
+
+    // Losa entrepiso continua DE LADO A LADO (Z=0..10m), solo con hueco interior de escalera (X=0.95..3.20, Z=1.05..2.02)
+    gOffBase.add(box(0.95, 0.16, 10.0, offSlabMat, 0.475, yOff - 0.08, 5.0));
+    gOffBase.add(box(1.80, 0.16, 10.0, offSlabMat, 4.10, yOff - 0.08, 5.0));
+    gOffBase.add(box(2.25, 0.16, 1.05, offSlabMat, 2.075, yOff - 0.08, 0.525));
+    gOffBase.add(box(2.25, 0.16, 7.98, offSlabMat, 2.075, yOff - 0.08, 6.01));
+    // Columnas estructurales P1 (fuera del carril vehicular!)
+    for (let cz of [0.22, 4.72, 9.78]) {
+      gOffBase.add(box(0.22, yOff - 0.08, 0.22, M.darkSteel, 4.88, (yOff - 0.08) / 2, cz));
     }
-    // Descanso intermedio (Y = 2.27 m)
-    gOffBase.add(box(1.10, 0.14, 2.05, stMat, 4.40, 2.25, 1.15));
-    const nSteps2 = 9;
-    for (let i = 0; i < nSteps2; i++) {
-      gOffBase.add(box(0.30, 0.25, 0.90, stMat, 3.70 - i * 0.30, 2.38 + i * 0.25, 1.70));
+    // Muro divisor P1 (separa lobby peatonal del carril vehicular) + cierre fondo con puerta a bodega
+    gOffBase.add(box(4.92, yOff - 0.14, 0.14, offWallSolid, 2.46, (yOff - 0.14) / 2, 4.72));
+    gOffBase.add(box(0.14, yOff - 0.14, 2.17, offWallSolid, 4.92, (yOff - 0.14) / 2, 2.565));
+    gOffBase.add(box(0.14, 2.26, 0.90, offWallSolid, 4.92, 3.28, 4.10));
+    gOffBase.add(box(0.14, yOff - 0.14, 0.17, offWallSolid, 4.92, (yOff - 0.14) / 2, 4.635));
+    gOffBase.add(box(0.08, 2.15, 0.90, M.ral5002, 4.92, 1.075, 4.10)); // Puerta bodega ←→ lobby
+
+    // Escalera L totalmente pegada a la pared izquierda (Z=0.06..2.02)
+    // Tramo 1: 10 peldaños pegados a Z=0.06..1.04 subiendo hacia X=3.25
+    for (let i = 0; i < 10; i++) {
+      gOffBase.add(box(0.27, 0.228, 0.98, stMat, 0.685 + i * 0.27, 0.114 + i * 0.228, 0.55));
     }
-    // Baranda roja de protección en vacío de escalera P2
-    gOffBase.add(box(3.85, 0.06, 0.06, railRed, 2.0, yOff + 0.95, 2.22));
-    for (let rx of [0.25, 1.5, 2.75, 3.85]) {
-      gOffBase.add(box(0.05, 0.95, 0.05, railRed, rx, yOff + 0.475, 2.22));
+    // Descanso intermedio (Y=2.28m) apoyado encima del techo del Baño P1
+    gOffBase.add(box(1.67, 0.12, 1.96, stMat, 4.085, 2.28, 1.04));
+    // Tramo 2: 10 peldaños adosados (Z=1.05..2.00) subiendo hacia X=0.95 (Y=4.55)
+    for (let i = 0; i < 10; i++) {
+      gOffBase.add(box(0.225, 0.225, 0.95, stMat, 3.0875 - i * 0.225, 2.40 + i * 0.225, 1.525));
+    }
+    // Baranda roja de protección alrededor del hueco en P2 (X=0.95..3.20, Z=1.05..2.02)
+    gOffBase.add(box(2.28, 0.06, 0.06, railRed, 2.08, yOff + 0.95, 2.04));
+    gOffBase.add(box(2.28, 0.06, 0.06, railRed, 2.08, yOff + 0.95, 1.04));
+    for (let rx of [0.96, 2.08, 3.20]) {
+      gOffBase.add(box(0.05, 0.95, 0.05, railRed, rx, yOff + 0.475, 2.04));
+      gOffBase.add(box(0.05, 0.95, 0.05, railRed, rx, yOff + 0.475, 1.04));
     }
 
-    // Baño P2 existente (1.60 × 1.75 m contra muro interior bodega, X=3.25..4.92, Z=2.30..4.05)
-    gOffBase.add(box(1.65, 2.45, 0.12, bathWall, 4.10, yOff + 1.225, 2.30));
-    gOffBase.add(box(1.65, 2.45, 0.12, bathWall, 4.10, yOff + 1.225, 4.05));
-    gOffBase.add(box(0.12, 2.45, 0.95, bathWall, 3.28, yOff + 1.225, 3.57));
-    gOffBase.add(box(0.06, 2.05, 0.72, M.ral7035, 3.28, yOff + 1.025, 2.72)); // Puerta baño
-    // Sanitario + lavamanos + ventanita alta a bodega
-    gOffBase.add(cyl(0.18, 0.15, 0.42, M.inox, 4.42, yOff + 0.21, 3.55));
-    gOffBase.add(box(0.45, 0.35, 0.20, M.inox, 4.65, yOff + 0.62, 3.55));
-    gOffBase.add(box(0.42, 0.14, 0.38, M.inox, 4.55, yOff + 0.85, 2.85));
-    gOffBase.add(box(0.16, 0.55, 0.75, offGlassMat, 4.95, yOff + 1.85, 3.15)); // Ventanita baño P2
+    // Baño Piso 1 (debajo del descanso de escaleras y exactamente debajo del Baño P2: X=3.20..4.95, Z=0.06..1.48)
+    gOffBase.add(box(1.75, 0.08, 1.42, offSlabMat, 4.075, 2.18, 0.77)); // Techo Baño P1 bajo descanso
+    gOffBase.add(box(0.12, 2.18, 1.42, bathWall, 3.20, 1.09, 0.77));
+    gOffBase.add(box(0.35, 2.18, 0.12, bathWall, 3.375, 1.09, 1.48));
+    gOffBase.add(box(0.70, 2.18, 0.12, bathWall, 4.60, 1.09, 1.48));
+    gOffBase.add(box(0.70, 2.02, 0.06, M.ral7035, 3.90, 1.01, 1.48)); // Puerta Baño P1
+    gOffBase.add(cyl(0.18, 0.15, 0.42, M.inox, 4.48, 0.21, 0.52));
+    gOffBase.add(box(0.45, 0.35, 0.20, M.inox, 4.68, 0.62, 0.52));
+    gOffBase.add(box(0.40, 0.14, 0.36, M.inox, 3.72, 0.84, 0.42));
 
-    // Estación café / agua adosada al muro húmedo del baño
-    gOffBase.add(box(0.60, 0.90, 1.15, M.yellow, 2.90, yOff + 0.45, 3.15));
+    // Baño Piso 2 (exactamente encima del Baño P1: X=3.20..4.95, Z=0.06..1.48)
+    gOffBase.add(box(0.12, 2.45, 1.42, bathWall, 3.20, yOff + 1.225, 0.77));
+    gOffBase.add(box(0.25, 2.45, 0.12, bathWall, 3.325, yOff + 1.225, 1.48));
+    gOffBase.add(box(0.80, 2.45, 0.12, bathWall, 4.55, yOff + 1.225, 1.48));
+    gOffBase.add(box(0.70, 2.05, 0.06, M.ral7035, 3.80, yOff + 1.025, 1.48)); // Puerta Baño P2
+    gOffBase.add(cyl(0.18, 0.15, 0.42, M.inox, 4.48, yOff + 0.21, 0.52));
+    gOffBase.add(box(0.45, 0.35, 0.20, M.inox, 4.68, yOff + 0.62, 0.52));
+    gOffBase.add(box(0.40, 0.14, 0.36, M.inox, 3.72, yOff + 0.85, 0.42));
+    gOffBase.add(box(0.16, 0.56, 0.75, offGlassMat, 4.96, yOff + 1.85, 0.78)); // Ventanita alta Baño P2 a bodega
+
+    // Estación café / agua adosada al muro interior junto a Baño P2 (sin bloquear puerta)
+    gOffBase.add(box(0.55, 0.90, 0.95, M.yellow, 4.45, yOff + 0.45, 2.25));
 
     // 5 Puestos operativos en P2 (isla de 4 + puesto coordinación)
-    for (let [px, pz] of [[1.65, 4.35], [1.65, 5.55], [2.45, 4.35], [2.45, 5.55], [1.55, 2.95]]) {
-      gOffBase.add(box(0.68, 0.74, 1.12, deskMat, px, yOff + 0.37, pz));
-      gOffBase.add(box(0.08, 0.32, 0.46, M.darkSteel, px, yOff + 0.90, pz)); // Monitor
+    for (let [px, pz] of [[1.55, 4.10], [1.55, 5.30], [2.35, 4.10], [2.35, 5.30], [1.55, 2.85]]) {
+      gOffBase.add(box(0.68, 0.74, 1.10, deskMat, px, yOff + 0.37, pz));
+      gOffBase.add(box(0.08, 0.32, 0.46, M.darkSteel, px, yOff + 0.90, pz));
     }
     // Archivo + impresora
     gOffBase.add(box(0.55, 1.20, 1.20, M.ral7035, 4.45, yOff + 0.60, 5.55));
 
     // Oficina Gerencial Privada (Z=6.40..9.95, X=0..5.0 -> 18 m²)
-    gOffBase.add(box(3.55, 2.45, 0.08, offGlassMat, 3.15, yOff + 1.225, 6.40)); // División vidrio templado
+    gOffBase.add(box(3.55, 2.45, 0.08, offGlassMat, 3.15, yOff + 1.225, 6.40));
     gOffBase.add(box(0.45, 2.45, 0.08, offGlassMat, 0.25, yOff + 1.225, 6.40));
-    gOffBase.add(box(0.88, 2.12, 0.06, M.ral5002, 0.92, yOff + 1.06, 6.40));   // Puerta Gerencia
-    // Escritorio gerencial en L + mesa juntas 4p + credenza
+    gOffBase.add(box(0.88, 2.12, 0.06, M.ral5002, 0.92, yOff + 1.06, 6.40));
     gOffBase.add(box(1.55, 0.75, 0.75, woodDesk, 1.55, yOff + 0.375, 8.95));
     gOffBase.add(box(0.70, 0.75, 1.35, woodDesk, 1.10, yOff + 0.375, 8.15));
     gOffBase.add(cyl(0.52, 0.52, 0.74, woodDesk, 3.45, yOff + 0.37, 8.20));
     gOffBase.add(box(0.45, 0.85, 1.75, M.ral7035, 4.55, yOff + 0.425, 8.95));
     layers.walls.add(gOffBase);
-    registerItem(gOffBase, 'oficinas_cota', '3.2b', 'Oficinas 2° Piso (50 m²) + Accesos Despejados', 'Portón vehicular (4,8×4,3 m) 100% libre bajo losa a +4,55 m, puerta peatonal Norte, escalera L P1→P2, Baño P2, 5 puestos y Oficina Gerencial en vidrio.', [11.8, 7.6, 12.2], [2.5, 4.8, 5.2], '<b>P2</b> Oficinas 50 m²', 'civil');
+    registerItem(gOffBase, 'oficinas_cota', '3.2b', 'Oficinas P2 (50 m²) + Baños P1/P2 + Escalera Izq.', 'Losa continua Z=0..10m a +4,55 m (portón 4,8×4,3 m libre), puerta peatonal junta al portón, escalera L pegada a pared izq. (Z=0), Baño P1 bajo escalera y bajo Baño P2.', [11.8, 7.6, 12.2], [2.5, 4.8, 5.2], '<b>P2</b> Oficinas 50 m²', 'civil');
 
     // Techo y cerchas (capa separada, apagada por defecto)
     for (let x = 5; x <= 30; x += 5) {
@@ -1756,15 +1769,19 @@
     g32a.add(box(4.88, 0.05, 4.3, M.pvcCeiling, 2.5, 4.36, 2.2));
     registerItem(g32a, 'edt_3_2a', '3.2a', 'EDT 3.2a · Techo Falso PVC Blanco 7mm', 'Cielo raso en lámina PVC blanco 7 mm en área de oficinas Piso 1 y Piso 2 (50 m²). Incluido en Op1, Op2 y Op3.', [9.5, 8.2, 11.5], [2.5, 7.02, 5.0], '<b>3.2a</b> Cielo Raso PVC', 'civil');
 
-    // EDT 3.2b — División Mixta Oficina Gerencia + Ventana Supervisión (sobre losa +4.55m)
+    // EDT 3.2b — División Mixta Oficina Gerencia + Ventana Supervisión (alineada Z=0..10 con ventanita Baño P2 Z=0.40..1.15)
     const g32b = getEdtGroup('3.2b');
-    g32b.add(box(0.14, 2.45, 3.0, M.drywall, 5.0, 5.775, 1.50));
-    g32b.add(box(0.14, 2.45, 3.4, M.drywall, 5.0, 5.775, 5.70));
-    g32b.add(box(0.14, 2.45, 2.6, M.drywall, 5.0, 5.775, 8.70));
-    g32b.add(box(0.18, 1.15, 2.2, M.glass, 5.0, 5.95, 8.10));
+    g32b.add(box(0.14, 2.45, 0.40, M.drywall, 5.0, 5.775, 0.20));
+    g32b.add(box(0.14, 1.57, 0.75, M.drywall, 5.0, 5.335, 0.775));
+    g32b.add(box(0.14, 0.32, 0.75, M.drywall, 5.0, 6.84, 0.775));
+    g32b.add(box(0.14, 2.45, 5.85, M.drywall, 5.0, 5.775, 4.075));
+    g32b.add(box(0.14, 0.82, 2.20, M.drywall, 5.0, 4.96, 8.10));
+    g32b.add(box(0.14, 0.47, 2.20, M.drywall, 5.0, 6.765, 8.10));
+    g32b.add(box(0.14, 2.45, 0.80, M.drywall, 5.0, 5.775, 9.60));
+    g32b.add(box(0.18, 1.16, 2.20, M.glass, 5.0, 5.95, 8.10));
     g32b.add(box(0.20, 0.08, 2.28, M.darkSteel, 5.0, 6.53, 8.10));
     g32b.add(box(0.20, 0.08, 2.28, M.darkSteel, 5.0, 5.37, 8.10));
-    registerItem(g32b, 'edt_3_2b', '3.2b', 'EDT 3.2b · División Oficina Gerencia + Ventana', 'Cerramiento mixto Drywall/vidrio en 2° piso (+4,55 m) con ventana panorámica de supervisión directa sobre la planta.', [11.5, 7.4, 11.0], [5.0, 5.95, 8.10], '<b>3.2b</b> Oficinas + Ventana', 'civil');
+    registerItem(g32b, 'edt_3_2b', '3.2b', 'EDT 3.2b · División Oficina Gerencia + Ventana', 'Cerramiento mixto Drywall/vidrio en 2° piso (+4,55 m) alineado Z=0..10 m con ventanita Baño P2 y ventana panorámica Gerencia.', [11.5, 7.4, 11.0], [5.0, 5.95, 8.10], '<b>3.2b</b> Oficinas + Ventana', 'civil');
 
     // EDT 3.3a / 3.3b — 6 Reflectores LED Refuerzo Bodega Cota
     const g33 = getEdtGroup('3.3a');
