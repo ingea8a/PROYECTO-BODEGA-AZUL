@@ -1710,6 +1710,17 @@
     scene.add(r08);
     registerItem(r08, 'R-08', 'Rack Izquierdo R-08 (5 Niveles)', 'Estantería Norte · 5 Niveles', 'Octava posición izquierda de 5 niveles.', [25, 6.8, 7.0], [27.95, 6.35, 0.54], 'R-08', 'rack');
 
+    // Tapas de alcantarillado selladas justo debajo de la estantería izquierda (R-01 a R-06, Z=0.62 m)
+    const gTapas = new THREE.Group();
+    const tapaSteelMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.40, metalness: 0.75 });
+    for (let rx of [12.40, 17.20, 22.00]) {
+      gTapas.add(box(0.84, 0.018, 0.84, M.yellow, rx, 0.009, 0.62));
+      gTapas.add(box(0.76, 0.026, 0.76, M.darkSteel, rx, 0.013, 0.62));
+      gTapas.add(box(0.68, 0.032, 0.68, tapaSteelMat, rx, 0.018, 0.62));
+    }
+    scene.add(gTapas);
+    registerItem(gTapas, 'tapas_alcantarillado', 'Tapas de Alcantarillado (Bajo Racks Izquierdos)', 'Sellado EDT 3.1 ($400k)', '3 tapas de alcantarillado selladas con lámina metálica ubicadas debajo de la estantería izquierda (R-01 a R-06, Z=0,62 m).', [17.2, 3.2, 4.8], [17.2, 0.15, 0.65], 'Tapas Alcantarillado', '');
+
     // R-09 a R-14 (Costado Derecho Z=9.46, X=5.06 a 17.34 — 5 Niveles, cero traslape en X con el Big Bag en X=19.95!)
     // ¡Así R-13 y R-14 tienen corredor frontal completo de 3,96 m libres para giro de 90° del montacargas!
     for (let i = 0; i < 6; i++) {

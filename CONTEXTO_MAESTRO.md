@@ -18,25 +18,25 @@
 
 ---
 
-## 2. Presupuesto Maestro Conciliado (COP)
+## 2. Presupuesto Maestro Conciliado (COP) — Actualizado (6 Opciones Reales)
 
-Todas las opciones incluyen de forma obligatoria el **`EDT 2.0 Entrega Bodega San Isidro`** (`$2.750.000` Base / `$3.272.500` c/IVA).
+Todas las opciones incluyen de forma obligatoria:
+- **`EDT 2.0 Entrega Bodega San Isidro`:** **`$10.700.000` Base** (`$3,0M` arreglo/resane epóxico piso, `$0,4M` tapar huecos tuberías, `$3,8M` reparación y pintura oficinas, `$3,5M` limpieza industrial 1 sem / 8 personas + insumos).
+- **`EDT 1.7 / 1.8 Traslados y Grúas`:** **`$9.750.000` Base** (`$5,0M` montacargas eléctrico, `$0,5M` grúa planta eléctrica, `$1,0M` 2 viajes camión oficinas, `$3,25M` 5 viajes camión maquinaria/estructura).
+- **`EDT 1.6 Instalación del Mueble`:** **`$5.000.000` Base** (materiales, pintura, soldadura y adecuación).
+- **`EDT 6.1 Cableado de Sensores (Gabriel Rendón)`:** **`$2.000.000` Base**.
+- **`EDT 1.5 Overhaul máquinas`:** **`$2.000.000` Base** | **`EDT 1.2 17 Racks`:** **`$7.000.000` Base** | **`EDT 1.3 + 4.1 Redes`:** **`$7.000.000` Base** (0% IVA).
 
 | Opción | Descripción resumida | Total Base (COP) | Total c/IVA (COP) |
 |---|---|---:|---:|
-| **Opción 4B\*** | Traslado base mínimo / optimizado | `$37.770.000` | `$43.620.000` |
-| **Opción 5C (Bypass 4B\*)** | Traslado mínimo (`4B*`) + Mezzanine recortado + **Tolva Única con Bypass Dual** | **`$44.570.000`** | **`$51.708.300`** |
-| **Opción 4A** | Traslado base ampliado | `$69.970.000` | `$81.930.000` |
-| **Variante 5A-Base (4A)** | Base ampliado (`4A`) + Mezzanine recortado + **Tolva Única con Bypass Dual** | **`$76.770.000`** | **`$90.026.300`** |
-| **Opción 3** | Traslado intermedio con mejoras | `$81.700.000` | `$95.750.000` |
-| **Opción 5A (Bypass Op 3)** | Intermedio (`Op 3`) + Mezzanine recortado + **Tolva Única con Bypass Dual** *(ahorra `$19M` retrabajo Fase 2)* | **`$88.500.000`** | **`$103.838.700`** |
-| **Opción 5B (Sinfín Trasp. ★)** | Intermedio (`Op 3`) + **Sinfín Traspaso Automático Tolva B→A Inox 304 + 3 Sensores** *(`$94,2M` en carbono; ahorra `$14M` retrabajo Fase 2)* | **`$98.700.000`** | **`$115.976.700`** |
-| **Opción 2** | Mueble cortado + Sistema Big Bags (`600 kg`) | `$360.800.000` | `$427.880.000` |
-| **Opción 1** | Planta completa con automatización / Pesa Pack | `$394.000.000` | `$467.380.000` |
+| **Opción 1** | Traslado Tal Cual (sin cortar ni agregar bypass; `$89,8M` sin acabados Cota) | **`$99.480.000`** | **`$116.904.900`** |
+| **Opción 2** | Solo 1 Tolva + Ensacadora (mueble cortado `+$1,22M`) | **`$100.700.000`** | **`$118.356.700`** |
+| **Opción 3 ★** | 2 Tolvas + **Sinfín Traspaso Automático Línea A → Línea B** Inox 304 *(`$111,98M` Carbono; ahorra `$14M` y 0 paradas en Fase 2)* | **`$116.480.000`** | **`$137.134.900`** |
+| **Opción 4** | Big Bag Nacional **Pesa Pack** (Inox 304) + Planta Completa *(`$403,78M` Carbono; solo Big Bag `Op4_SoloBB`: `$379,80M` Base)* | **`$411.780.000`** | **`$488.541.900`** |
+| **Opción 5** | Big Bag Español **ENESVAL** (`48.000 € EXW +35%` ≈ `$298,1M`) + Cota (`$119,3M`) | **`~$417.360.000`** | *+ IVA nac. import.* |
+| **Opción 6** | **Línea A Completa Full Español ENESVAL** (`544.800 € EXW +7%` ≈ `$2.681,5M`) + Cota (`$87,3M`) | **`~$2.768.805.600`** | *+ IVA nac. import.* |
 
-> **Propuesta 5A (Tolva Única + Bypass Dual — [`diseno_tolva_unica_bypass.html`](./04_Ingenieria_Planos_y_Montaje/diseno_tolva_unica_bypass.html)):** Elimina Tolva A, recorta el mezzanine a `4,40 × 5,30 m` y modifica el fondo de la Tolva Pulmón (`1.600 kg`) a doble boca integrada en Inox 304 a `+2,540 mm` con 2 válvulas guillotina independientes (`EDT 4.6`: `$6,8M` Base). Boca #1 alimenta hoy los tornillos sinfines → *catch gate* de la ensacadora; Boca #2 queda en brida ciega con zona reservada en piso (`2,60 × 2,80 m`) para instalar Big Bag futuro sin mover la ensacadora (ahorro neto `$12,2M` Base + 0 días de parada).
-
-> **Propuesta 5B (Sinfín de Traspaso Automático Tolva B→A + 3 Sensores — [`diseno_sinfin_traspaso_automatico.html`](./04_Ingenieria_Planos_y_Montaje/diseno_sinfin_traspaso_automatico.html)):** Conserva Tolva A y la Ensacadora 100% originales/desacopladas y conecta Tolva B (`1.600 kg`) con Tolva A mediante un sinfín tubular inclinado Inox 304 (`Ø 8" × 3,50 m`, `37,9°`, `60–90 RPM`, compuerta rápida de limpieza en cola), válvula guillotina de aislamiento, brida ciega Oeste para Big Bag futuro y 3 sensores de paleta rotativa (`LSL-A`, `LSH-A`, `LSL-B`) en Tablero `T-MZ` (`EDT 4.7`: `$17,0M` Base Inox 304 / `$12,5M` Acero Carbono). Ahorra `$14,0M` Base en Fase 2 (sin reubicar ensacadora) con 0 días de parada.
+> **Nota histórica:** Las antiguas opciones `Op 4B* ($37,8M)`, `Op 4A ($70M)` y `Op 5A` (doble boca no viable) fueron **eliminadas definitivamente** del CSV maestro, el visor CAD y la presentación ejecutiva.
 
 > **Regla de gobernanza:** Antes de regenerar los entregables de presupuesto/EDT (`02_Presupuesto_y_EDT/`) por cualquier cambio de alcance o precio, presentar el cálculo actualizado y confirmar con el usuario.
 
