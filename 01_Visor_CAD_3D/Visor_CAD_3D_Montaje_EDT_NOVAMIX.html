@@ -2766,9 +2766,9 @@
         sg.add(box(0.028, 0.024, d * 0.86, M.ral7035, 0, h * 0.475, 0));
         sg.add(box(w * 0.62, 0.04, d * 0.76, mat, 0, -h * 0.43, 0));
       } else {
-        // Saco acostado sobre banda inclinada o estiba
-        sg.add(box(0.03, h * 0.34, d * 0.86, M.ral7035, -w * 0.46, 0, 0));
-        sg.add(box(0.03, h * 0.30, d * 0.86, M.ral7035, w * 0.46, 0, 0));
+        // Saco acostado sobre banda inclinada o estiba (costuras discretas sin sobresalir)
+        sg.add(box(0.022, h * 0.18, d * 0.56, M.ral7035, -w * 0.45, 0, 0));
+        sg.add(box(0.022, h * 0.18, d * 0.56, M.ral7035, w * 0.45, 0, 0));
       }
       return sg;
     }
@@ -3000,21 +3000,212 @@
     const ensLblItem = labels3D.find(l => l.key === 'edt_7_1_2');
     focusMap['EDT_7.1.3'] = focusMap['edt_7_1_2'];
 
-    // EDT 7.2.1 / 7.2.2 — Estación Big Bag Pesa Pack Inox 304 (Op1 y Op2)
+    // =========================================================================
+    // HELPERS MECÁNICOS REUTILIZABLES (MALLA, RODILLOS, MOSAICO, ACCENTOS)
+    // =========================================================================
+    const matGoodyearRed = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.56, metalness: 0.08 });
+    const matHMI = new THREE.MeshBasicMaterial({ color: 0x0ea5e9 });
+    const matScreenDark = new THREE.MeshBasicMaterial({ color: 0x0f172a });
+    const matPolycarb = new THREE.MeshStandardMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.28, roughness: 0.1, depthWrite: false, side: THREE.DoubleSide });
+
+    function createWireMeshMaterial(hexColor) {
+      const c = document.createElement('canvas');
+      c.width = 64; c.height = 64;
+      const g = c.getContext('2d');
+      g.clearRect(0, 0, 64, 64);
+      g.fillStyle = '#' + hexColor.toString(16).padStart(6, '0');
+      for (let i = 0; i < 64; i += 16) {
+        g.fillRect(i, 0, 3, 64);
+        g.fillRect(0, i, 64, 3);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(8, 5);
+      return new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.42, metalness: 0.52 });
+    }
+    const matWireFenceBlue = createWireMeshMaterial(0x1d4ed8);
+
+    function createRollerBed(lenX, widthZ, yTop, rollerCount, frameMat, withLegs) {
+      const rg = new THREE.Group();
+      for (let sz of [-widthZ / 2 + 0.03, widthZ / 2 - 0.03]) {
+        rg.add(box(lenX, 0.10, 0.055, frameMat, 0, yTop - 0.04, sz));
+      }
+      for (let i = 0; i < rollerCount; i++) {
+        const rx = -lenX / 2 + 0.08 + (rollerCount > 1 ? (i / (rollerCount - 1)) * (lenX - 0.16) : 0);
+        rg.add(cyl(0.034, 0.034, widthZ - 0.08, M.galvPipe, rx, yTop - 0.015, 0, Math.PI / 2, 0));
+      }
+      if (withLegs) {
+        const legH = Math.max(0.08, yTop - 0.09);
+        const legXs = lenX > 1.8 ? [-lenX / 2 + 0.12, 0, lenX / 2 - 0.12] : [-lenX / 2 + 0.12, lenX / 2 - 0.12];
+        for (let lx of legXs) {
+          for (let sz of [-widthZ / 2 + 0.05, widthZ / 2 - 0.05]) {
+            rg.add(box(0.055, legH, 0.055, M.darkSteel, lx, legH / 2 + 0.02, sz));
+            rg.add(cyl(0.045, 0.05, 0.028, M.darkSteel, lx, 0.014, sz));
+          }
+          rg.add(box(0.04, 0.04, widthZ - 0.10, M.darkSteel, lx, Math.max(0.10, legH * 0.36), 0));
+        }
+      }
+      return rg;
+    }
+
+    function createPalletMosaic(layersCount, withPallet) {
+      const mg = new THREE.Group();
+      let yCur = 0;
+      if (withPallet) {
+        mg.add(box(1.20, 0.13, 1.00, M.wood, 0, 0.065, 0));
+        yCur = 0.13;
+      }
+      for (let ly = 0; ly < layersCount; ly++) {
+        const layerY = yCur + 0.082 + ly * 0.156;
+        const lg = new THREE.Group();
+        lg.position.y = layerY;
+        if (ly % 2 === 0) {
+          for (let sx of [-0.28, 0.28]) for (let sz of [-0.24, 0.24]) {
+            const sk = createSculptedSack(0.46, 0.165, 0.36, M.bag, false);
+            sk.position.set(sx, 0, sz);
+            lg.add(sk);
+          }
+        } else {
+          for (let sz of [-0.28, 0.28]) for (let sx of [-0.24, 0.24]) {
+            const sk = createSculptedSack(0.46, 0.165, 0.36, M.bag, false);
+            sk.rotation.y = Math.PI / 2;
+            sk.position.set(sx, 0, sz);
+            lg.add(sk);
+          }
+        }
+        mg.add(lg);
+      }
+      return mg;
+    }
+
+    function orientBetween(obj, p1, p2) {
+      const dir = p2.clone().sub(p1);
+      obj.position.copy(p1).add(p2).multiplyScalar(0.5);
+      obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+      return dir.length();
+    }
+
+    // EDT 7.2.1 / 7.2.2 — Estación Big Bag PESA PACK JBPV-1000-DS-304-CT (Inox 304, Op4)
     const g721 = getEdtGroup('7.2.1');
     const bbx = 19.95, bbz = 6.95;
-    g721.add(cyl(0.11, 0.11, 4.3, M.inox, 21.8, 3.05, bbz - 0.12, 0, Math.PI / 2));
-    g721.add(cyl(0.08, 0.08, 4.3, M.inox, 21.8, 2.86, bbz + 0.12, 0, Math.PI / 2));
-    for (let dx of [-0.70, 0.70]) for (let dz of [-0.70, 0.70]) {
-      g721.add(box(0.08, 2.76, 0.08, M.inox, bbx + dx, 1.38, bbz + dz));
+
+    function buildPesapackBigBagStation(parent, bx, bz) {
+      // 1. Alimentador doble tornillo inclinado (Ø8" rápido + Ø6" fino, Inox 304) desde Tolva B (coneB)
+      const pIn = new THREE.Vector3(xTB, 2.48, zTB);
+      const pOut = new THREE.Vector3(bx, 3.45, bz);
+      const fLen = pOut.clone().sub(pIn).length();
+      const feederSpan = new THREE.Group();
+      orientBetween(feederSpan, pIn, pOut);
+      // Brida de entrada y doble tubo paralelo
+      feederSpan.add(cyl(0.102, 0.102, fLen, M.inox, 0, 0, -0.11));
+      feederSpan.add(cyl(0.076, 0.076, fLen, M.inoxWarm, 0, 0, 0.10));
+      for (let t of [-0.36, 0.0, 0.36]) {
+        feederSpan.add(box(0.26, 0.035, 0.44, M.darkSteel, 0, fLen * t, 0));
+      }
+      // Doble motorreductor helicoidal azul en cola (+X / Tolva B)
+      for (let mz of [-0.11, 0.10]) {
+        feederSpan.add(box(0.18, 0.14, 0.16, M.darkSteel, 0, -fLen / 2 - 0.08, mz));
+        feederSpan.add(cyl(0.085, 0.085, 0.24, M.ral5002, 0, -fLen / 2 - 0.28, mz));
+      }
+      parent.add(feederSpan);
+      // Caja de admisión bajo Tolva B
+      parent.add(box(0.56, 0.28, 0.56, M.inoxWarm, xTB, 2.46, zTB));
+
+      // 2. Cabezal dosificador vertical, válvula mariposa Powtec Ø10", expander látex e inflador
+      parent.add(box(0.52, 0.44, 0.56, M.inox, bx, 3.42, bz));
+      parent.add(box(0.56, 0.05, 0.60, M.darkSteel, bx, 3.18, bz));
+      // Broches frontales de limpieza + actuador neumático de compuerta de corte
+      for (let lz of [-0.12, 0.12]) parent.add(box(0.06, 0.08, 0.06, M.darkSteel, bx - 0.28, 3.40, bz + lz));
+      parent.add(cyl(0.035, 0.035, 0.24, M.inox, bx + 0.36, 3.28, bz, 0, Math.PI / 2));
+      // Tolva cónica de transición
+      parent.add(cyl(0.24, 0.14, 0.42, M.inoxWarm, bx, 2.98, bz));
+      // Válvula Mariposa Powtec Ø10" + actuador neumático rojo/Festo
+      parent.add(cyl(0.18, 0.18, 0.085, M.darkSteel, bx, 2.68, bz));
+      parent.add(box(0.22, 0.14, 0.14, M.redCab, bx, 2.68, bz + 0.28));
+      parent.add(box(0.09, 0.11, 0.08, M.ral5002, bx, 2.68, bz + 0.18));
+      // Fuelle flexible negro + boca Ø10" Inox + expander blanco de látex (llega a Y=2,02 m)
+      parent.add(cyl(0.155, 0.155, 0.22, M.belt, bx, 2.50, bz));
+      parent.add(cyl(0.175, 0.175, 0.04, M.inox, bx, 2.56, bz));
+      parent.add(cyl(0.175, 0.175, 0.04, M.inox, bx, 2.40, bz));
+      parent.add(cyl(0.135, 0.165, 0.36, M.bigbag, bx, 2.20, bz));
+      // Sistema de inflado + amplificador centrífugo de caudal (Ítem B, 2 válvulas Ø4")
+      addCurvedElbow(parent, [bx - 0.14, 2.48, bz], [bx - 0.44, 2.52, bz], [bx - 0.68, 2.64, bz], 0.052, M.belt);
+      parent.add(cyl(0.13, 0.065, 0.32, M.inox, bx - 0.86, 2.64, bz, 0, Math.PI / 2));
+      parent.add(cyl(0.145, 0.145, 0.05, M.darkSteel, bx - 1.02, 2.64, bz, 0, Math.PI / 2));
+      parent.add(cyl(0.05, 0.05, 0.44, M.inox, bx + 0.18, 2.72, bz - 0.18, -0.4, 0));
+      parent.add(box(0.09, 0.06, 0.09, M.redCab, bx + 0.18, 2.86, bz - 0.22));
+
+      // 3. Estructura principal 1,51 × 1,51 × 2,77 m (acero RAL 7035) + 4 ganchos neumáticos
+      for (let dx of [-0.75, 0.75]) for (let dz of [-0.75, 0.75]) {
+        parent.add(box(0.08, 2.76, 0.08, M.ral7035, bx + dx, 1.38, bz + dz));
+        parent.add(box(0.18, 0.03, 0.18, M.darkSteel, bx + dx, 0.015, bz + dz));
+      }
+      // Vigas perimetrales superiores + traviesas centrales de soporte del cabezal
+      for (let dz of [-0.75, 0.75]) parent.add(box(1.58, 0.08, 0.08, M.ral7035, bx, 2.74, bz + dz));
+      for (let dx of [-0.75, 0.75]) parent.add(box(0.08, 0.08, 1.58, M.ral7035, bx + dx, 2.74, bz));
+      for (let dz of [-0.28, 0.28]) parent.add(box(1.54, 0.07, 0.07, M.ral7035, bx, 2.74, bz + dz));
+      // Sub-marco ajustable de ganchos (Y=2,26 m) + 4 cilindros neumáticos liberadores
+      for (let dx of [-0.72, 0.72]) parent.add(box(0.06, 0.06, 1.50, M.ral7035, bx + dx, 2.26, bz));
+      for (let dz of [-0.72, 0.72]) parent.add(box(1.50, 0.06, 0.06, M.ral7035, bx, 2.26, bz + dz));
+      for (let dx of [-0.42, 0.42]) for (let dz of [-0.42, 0.42]) {
+        parent.add(cyl(0.025, 0.025, 0.26, M.inox, bx + dx * 1.18, 2.34, bz + dz * 1.18, dz > 0 ? 0.45 : -0.45, dx > 0 ? -0.45 : 0.45));
+        parent.add(box(0.06, 0.16, 0.06, M.redCab, bx + dx, 2.16, bz + dz));
+      }
+
+      // 4. Mesa vibrante 1,40×1,40 m + 4 resortes Goodyear ROJOS + 2 moto-vibradores AZULES + mataburro amarillo
+      parent.add(box(1.66, 0.06, 2.14, M.darkSteel, bx, 0.03, bz));
+      // 4 resortes neumáticos Goodyear rojos en esquinas exteriores
+      for (let dx of [-0.74, 0.74]) for (let dz of [-0.96, 0.96]) {
+        const spGeo = new THREE.SphereGeometry(0.115, 16, 12);
+        spGeo.scale(1.0, 0.72, 1.0);
+        const sp = new THREE.Mesh(spGeo, matGoodyearRed);
+        sp.position.set(bx + dx, 0.14, bz + dz);
+        sp.castShadow = true;
+        parent.add(sp);
+        parent.add(cyl(0.10, 0.10, 0.025, M.darkSteel, bx + dx, 0.06, bz + dz));
+        parent.add(cyl(0.10, 0.10, 0.025, M.darkSteel, bx + dx, 0.215, bz + dz));
+      }
+      // 2 moto-vibradores excéntricos azules exteriores
+      for (let dz of [-0.96, 0.96]) {
+        parent.add(box(1.52, 0.07, 0.12, M.ral7035, bx, 0.23, bz + dz));
+        parent.add(cyl(0.095, 0.095, 0.28, M.ral5002, bx, 0.27, bz + dz, 0, Math.PI / 2));
+      }
+      // 4 celdas de carga tipo viga (2.500 lb)
+      for (let dx of [-0.58, 0.58]) for (let dz of [-0.58, 0.58]) {
+        parent.add(box(0.12, 0.08, 0.08, M.inox, bx + dx, 0.16, bz + dz));
+      }
+      // Plataforma vibrante inoxidable + tope trasero + estiba + Big Bag 600 kg (animado)
+      const ppVibDeck = new THREE.Group();
+      ppVibDeck.position.set(bx, 0.24, bz);
+      ppVibDeck.add(box(1.40, 0.09, 1.40, M.inoxWarm, 0, 0, 0));
+      ppVibDeck.add(box(0.04, 0.72, 1.24, M.ral7035, 0.68, 0.40, 0));
+      ppVibDeck.add(box(1.20, 0.14, 1.00, M.wood, 0, 0.115, 0));
+      const bbBody = createProceduralBigBag(M.bigbag, 1.04, 1.48);
+      bbBody.position.set(0, 0.185, 0);
+      ppVibDeck.add(bbBody);
+      parent.add(ppVibDeck);
+      // Protección tubular amarilla "Mataburro" + rampa inclinada de carga
+      parent.add(cyl(0.055, 0.055, 1.56, M.yellow, bx - 0.94, 0.13, bz, Math.PI / 2, 0));
+      for (let dz of [-0.72, 0.72]) parent.add(box(0.07, 0.14, 0.07, M.darkSteel, bx - 0.94, 0.07, bz + dz));
+      const ppRamp = box(0.76, 0.045, 1.20, M.darkSteel, bx - 1.24, 0.11, bz);
+      ppRamp.rotation.z = 0.24;
+      parent.add(ppRamp);
+
+      // 5. Doble tablero Rittal (control Beckhoff HMI 15,6" + potencia 2 VFD) en costado Sur (+Z)
+      parent.add(box(0.50, 0.72, 0.22, M.ral7035, bx - 0.28, 1.48, bz + 0.86));
+      parent.add(box(0.32, 0.20, 0.02, matHMI, bx - 0.28, 1.62, bz + 0.975));
+      parent.add(box(0.04, 0.04, 0.02, new THREE.MeshBasicMaterial({ color: 0x22c55e }), bx - 0.36, 1.34, bz + 0.975));
+      parent.add(box(0.04, 0.04, 0.02, new THREE.MeshBasicMaterial({ color: 0xef4444 }), bx - 0.20, 1.34, bz + 0.975));
+      parent.add(box(0.50, 0.72, 0.22, M.ral7035, bx + 0.28, 1.48, bz + 0.86));
+      parent.add(box(0.05, 0.10, 0.03, M.redCab, bx + 0.44, 1.56, bz + 0.98));
+
+      return { bbBody, ppVibDeck };
     }
-    g721.add(box(1.48, 0.10, 1.48, M.greenEq, bbx, 2.76, bbz));
-    const bbBody = createProceduralBigBag(M.bigbag, 0.94, 1.15);
-    bbBody.position.set(bbx, 0.56, bbz);
-    g721.add(bbBody);
-    g721.add(box(1.12, 0.13, 1.08, M.wood, bbx, 0.48, bbz));
-    g721.add(box(1.36, 0.18, 1.36, M.amberPipe, bbx, 0.24, bbz));
-    registerItem(g721, 'edt_7_2_1', '7.2.1', 'EDT 7.2.1/7.2.2 · Llenadora Big Bags Pesa Pack Inox 304', 'Estación JBPV-1000-DS-304-CT (600 kg ±600 g) + sistema de inflado y aspiración (2 válvulas 4"). Incluida en Op1 y Op2.', [14.8, 5.2, 11.8], [bbx, 2.1, bbz], '<b>7.2</b> Big Bag Pesa Pack', 'edt');
+
+    const pesapackBB = buildPesapackBigBagStation(g721, bbx, bbz);
+    const bbBody = pesapackBB.bbBody;
+    const ppVibDeck = pesapackBB.ppVibDeck;
+    registerItem(g721, 'edt_7_2_1', '7.2.1', 'EDT 7.2.1/7.2.2 · Llenadora Big Bags Pesa Pack JBPV-1000-DS-304-CT', 'Acero Inox 304 (600 kg ±600 g Sigma 2): doble tornillo Ø8"/Ø6" desde Tolva B, válvula mariposa Powtec Ø10", expander látex + inflador Ítem B, mesa vibrante 1,40×1,40 m con 4 resortes Goodyear rojos + 2 moto-vibradores azules, mataburro amarillo y doble tablero Rittal/Beckhoff HMI 15,6".', [16.6, 2.5, 8.6], [20.1, 1.55, 6.95], '<b>7.2</b> Big Bag Pesa Pack', 'edt');
     focusMap['EDT_7.2.2'] = focusMap['edt_7_2_1'];
 
     // EDT 4.6 — Bypass Dual Tolva Única (Inox 304, 2 Guillotinas + Brida Ciega) + Zona Reservada Big Bag (Op5A)
@@ -3114,71 +3305,363 @@
 
     // =========================================================================
     // EQUIPOS ENESVAL (ESPAÑA) INTEGRADOS EN EL MISMO VISOR (Op. 5 y Op. 6)
+    // Basado en Oferta_ENESVAL_3322026.pdf (pp. 2–20)
     // =========================================================================
-    // EDT 7.3.1 — Estación Big Bag ENESVAL (48.000 € EXW, Op5 y Op6)
+    // EDT 7.3.1 — Estación Big Bag ENESVAL (Pesada Neta, RAL 7035 + RAL 5002, 48.000 € EXW)
     const g731 = getEdtGroup('7.3.1');
-    g731.add(cyl(0.14, 0.14, 4.3, M.ral7035, 21.8, 3.05, bbz, 0, Math.PI / 2));
-    for (let dx of [-0.82, 0.82]) for (let dz of [-0.80, 0.80]) {
-      g731.add(box(0.09, 3.30, 0.09, M.ral7035, bbx + dx, 1.65, bbz + dz));
+
+    function buildEnesvalBigBagStation(parent, bx, bz) {
+      // 1. Sinfín alimentación paso progresivo Ø250 mm con VFD desde Tolva B (coneB)
+      const pIn = new THREE.Vector3(xTB, 2.50, zTB);
+      const pOut = new THREE.Vector3(bx, 3.52, bz);
+      const aLen = pOut.clone().sub(pIn).length();
+      const aug = new THREE.Group();
+      orientBetween(aug, pIn, pOut);
+      aug.add(cyl(0.132, 0.132, aLen, M.ral7035, 0, 0, 0));
+      for (let t of [-0.32, 0, 0.32]) aug.add(cyl(0.165, 0.165, 0.04, M.darkSteel, 0, aLen * t, 0));
+      aug.add(cyl(0.105, 0.105, 0.32, M.ral5002, 0, -aLen / 2 - 0.18, 0));
+      parent.add(aug);
+
+      // 2. Torre estructural RAL 7035 (100×100×5 mm, 1,74×1,68×3,55 m)
+      for (let dx of [-0.84, 0.84]) for (let dz of [-0.80, 0.80]) {
+        parent.add(box(0.10, 3.55, 0.10, M.ral7035, bx + dx, 1.775, bz + dz));
+        parent.add(box(0.22, 0.03, 0.22, M.redCab, bx + dx, 0.015, bz + dz));
+      }
+      for (let yh of [2.42, 3.52]) {
+        for (let dz of [-0.80, 0.80]) parent.add(box(1.78, 0.09, 0.09, M.ral7035, bx, yh, bz + dz));
+        for (let dx of [-0.84, 0.84]) parent.add(box(0.09, 0.09, 1.70, M.ral7035, bx + dx, yh, bz));
+      }
+
+      // 3. Tolva cuadrada pesaje neta (3 celdas) + rasera 300 mm + boca doble cámara + soplante inflado
+      parent.add(box(1.04, 0.56, 1.04, M.ral7035, bx, 3.24, bz));
+      const coneEn = new THREE.Mesh(new THREE.ConeGeometry(0.68, 0.44, 4), M.ral7035);
+      coneEn.position.set(bx, 2.76, bz); coneEn.rotation.set(Math.PI, Math.PI / 4, 0);
+      parent.add(coneEn);
+      // Manga de descompresión superior + 3 celdas de carga
+      parent.add(cyl(0.18, 0.18, 0.22, M.bigbag, bx, 3.60, bz));
+      for (let ang of [0, 2.094, 4.188]) {
+        parent.add(box(0.10, 0.14, 0.10, M.inox, bx + Math.cos(ang) * 0.58, 3.12, bz + Math.sin(ang) * 0.58));
+      }
+      // Rasera neumática 300 mm + boca pinza neumática doble cámara
+      parent.add(box(0.46, 0.10, 0.40, M.darkSteel, bx, 2.50, bz));
+      parent.add(cyl(0.16, 0.15, 0.42, M.inox, bx, 2.24, bz));
+      parent.add(cyl(0.185, 0.185, 0.05, M.ral5002, bx, 2.30, bz));
+      // Manguera corrugada + electroventilador azul de inflado
+      addCurvedElbow(parent, [bx + 0.14, 2.26, bz - 0.10], [bx + 0.55, 2.68, bz - 0.46], [bx + 0.65, 2.98, bz - 0.62], 0.055, M.ral5002);
+      parent.add(cyl(0.14, 0.14, 0.28, M.ral5002, bx + 0.72, 3.12, bz - 0.68, 0, Math.PI / 2));
+      // 4 ganchos móviles de acercamiento rápido sobre guías superiores
+      for (let dz of [-0.46, 0.46]) parent.add(box(1.62, 0.05, 0.05, M.darkSteel, bx, 2.18, bz + dz));
+      for (let dx of [-0.42, 0.42]) for (let dz of [-0.42, 0.42]) {
+        parent.add(box(0.08, 0.12, 0.08, M.ral5002, bx + dx, 2.12, bz + dz));
+      }
+
+      // 4. Plataforma elevadora interior motorizada + Big Bag + Mesa de rodillos motorizados de evacuación
+      const innerDeck = createRollerBed(1.36, 1.18, 0.46, 8, M.ral5002, false);
+      innerDeck.position.set(bx, 0, bz);
+      parent.add(innerDeck);
+      // Base tijera/elevación eléctrica bajo la plataforma interior
+      parent.add(box(1.22, 0.36, 1.04, M.darkSteel, bx, 0.18, bz));
+      parent.add(box(1.18, 0.13, 1.00, M.wood, bx, 0.52, bz));
+      const bbEnBody = createProceduralBigBag(M.bigbag, 1.00, 1.32);
+      bbEnBody.position.set(bx, 0.585, bz);
+      parent.add(bbEnBody);
+
+      // Mesa frontal de rodillos motorizados (evacuación hacia -X) + tope amarillo
+      const evTable = createRollerBed(1.50, 1.20, 0.46, 9, M.ral5002, true);
+      evTable.position.set(bx - 1.60, 0, bz);
+      parent.add(evTable);
+      parent.add(cyl(0.085, 0.085, 0.24, M.ral5002, bx - 1.60, 0.36, bz - 0.72, Math.PI / 2, 0));
+      parent.add(box(0.06, 0.16, 1.24, M.yellow, bx - 2.36, 0.48, bz));
+
+      // 5. Pasarela de trabajo operario (50×50×3 mm) en costado Sur (+Z: 7.83..8.45, despeja R-14)
+      const pZ = bz + 1.19;
+      parent.add(box(1.68, 0.08, 0.62, M.darkSteel, bx, 0.88, pZ));
+      for (let dx of [-0.78, 0.78]) for (let dz of [-0.26, 0.26]) {
+        parent.add(box(0.055, 0.88, 0.055, M.ral7035, bx + dx, 0.44, pZ + dz));
+      }
+      // Barandilla de seguridad tubular RAL 7035 + rodapié
+      for (let dx of [-0.78, 0, 0.78]) parent.add(box(0.045, 1.04, 0.045, M.ral7035, bx + dx, 1.44, pZ + 0.28));
+      parent.add(box(1.66, 0.05, 0.05, M.ral7035, bx, 1.94, pZ + 0.28));
+      parent.add(box(1.66, 0.04, 0.04, M.ral7035, bx, 1.44, pZ + 0.28));
+      // Escalera de 4 peldaños al lado Oeste (-X) con zancas diagonales aterrizadas y pasamano
+      for (let st = 0; st < 4; st++) {
+        parent.add(box(0.24, 0.04, 0.56, M.ral7035, bx - 0.96 - st * 0.22, 0.70 - st * 0.18, pZ));
+      }
+      for (let sz of [-0.27, 0.27]) {
+        const zanca = new THREE.Group();
+        orientBetween(zanca, new THREE.Vector3(bx - 1.72, 0.04, pZ + sz), new THREE.Vector3(bx - 0.84, 0.88, pZ + sz));
+        zanca.add(box(0.05, 1.24, 0.04, M.darkSteel, 0, 0, 0));
+        parent.add(zanca);
+      }
+      parent.add(box(0.045, 0.94, 0.045, M.ral7035, bx - 1.66, 0.52, pZ + 0.28));
+      const stRail = new THREE.Group();
+      orientBetween(stRail, new THREE.Vector3(bx - 1.66, 1.00, pZ + 0.28), new THREE.Vector3(bx - 0.78, 1.92, pZ + 0.28));
+      stRail.add(box(0.045, 1.28, 0.045, M.ral7035, 0, 0, 0));
+      parent.add(stRail);
+      // Tablero de control Siemens HMI sobre columna frontal de pasarela
+      parent.add(box(0.46, 0.62, 0.22, M.ral7035, bx + 0.66, 1.54, bz + 0.88));
+      parent.add(box(0.28, 0.18, 0.02, matHMI, bx + 0.66, 1.66, bz + 0.995));
+      parent.add(box(0.045, 0.045, 0.02, new THREE.MeshBasicMaterial({ color: 0xef4444 }), bx + 0.76, 1.42, bz + 0.995));
+
+      return { bbEnBody };
     }
-    g731.add(box(1.74, 0.10, 1.68, M.ral7035, bbx, 3.30, bbz));
-    g731.add(box(1.05, 0.68, 1.05, M.ral7035, bbx, 2.84, bbz));
-    const bbEnBody = createProceduralBigBag(M.bigbag, 0.94, 1.15);
-    bbEnBody.position.set(bbx, 0.64, bbz);
-    g731.add(bbEnBody);
-    g731.add(box(1.12, 0.13, 1.06, M.wood, bbx, 0.56, bbz));
-    g731.add(box(1.48, 0.44, 1.35, M.darkSteel, bbx, 0.22, bbz));
-    registerItem(g731, 'edt_7_3_1', '7.3.1', 'EDT 7.3.1 · Estación Big Bag ENESVAL (España)', 'Llenado por pesada neta en acero al carbono RAL 7035 (48.000 € EXW puesto en Cota). Opcionales alimentador/mesa (+22,2k € EXW).', [15.5, 5.2, 11.5], [bbx, 2.3, bbz], '<b>7.3.1</b> Big Bag ENESVAL 48k€', 'enesval');
+
+    const enesvalBB = buildEnesvalBigBagStation(g731, bbx, bbz);
+    const bbEnBody = enesvalBB.bbEnBody;
+    registerItem(g731, 'edt_7_3_1', '7.3.1', 'EDT 7.3.1 · Estación Big Bag ENESVAL (España, 48k€ EXW)', 'Pesada neta RAL 7035/5002: sinfín progresivo Ø250 mm con VFD desde Tolva B, tolva cuadrada sobre 3 celdas, rasera 300 mm, boca doble cámara + soplante inflado, ganchos móviles, plataforma elevadora + mesa rodillos motorizados y pasarela con escalera y HMI.', [16.0, 2.7, 8.7], [19.9, 1.65, 7.15], '<b>7.3.1</b> Big Bag ENESVAL 48k€', 'enesval');
 
     // EDT 7.3.2 — Tren Automático Sacos ENESVAL (496.800 € EXW, SOLO Op6)
     const g732 = getEdtGroup('7.3.2');
-    // 2×BSB + Colocador Doble Boca (216k €)
-    g732.add(box(1.75, 0.12, 1.85, M.darkSteel, 20.9, 2.35, zs));
-    for (let offsetZ of [-0.45, 0.45]) {
-      g732.add(box(1.55, 0.65, 0.68, M.ral7035, 21.0, 2.75, zs + offsetZ));
+    const pxEn = 11.10, pzEn = 5.35;
+
+    function buildEnesvalFullLine(parent) {
+      const zL = 4.95;
+      const enesvalHorizSacks = [];
+      const enesvalInclSacks = [];
+
+      // 1. Chute bifurcado desde Tolva A (23.85, 2.60, 4.75) + 2× BSB Básculas Monoblock Doble Sinfín
+      parent.add(box(0.68, 0.24, 1.24, M.inoxWarm, 22.85, 3.05, zL));
+      addCurvedElbow(parent, [xTA, 2.62, zTA], [23.35, 2.95, zL], [22.85, 3.12, zL], 0.14, M.inox);
+      for (let offZ of [-0.42, 0.42]) {
+        const bzB = zL + offZ;
+        // Estructura independiente 80×80 mm
+        for (let sx of [21.12, 22.42]) for (let dz of [-0.30, 0.30]) {
+          parent.add(box(0.08, 2.18, 0.08, M.darkSteel, sx, 1.09, bzB + dz));
+        }
+        parent.add(box(1.48, 0.09, 0.68, M.darkSteel, 21.77, 2.18, bzB));
+        // Cuerpo monoblock BSB RAL 7035 + registros de limpieza verdes
+        parent.add(box(1.52, 0.44, 0.68, M.ral7035, 21.77, 2.52, bzB));
+        parent.add(box(0.68, 0.06, 0.64, M.greenEq, 21.82, 2.76, bzB));
+        // Dos cilindros paralelos de tornillo asimétricos + 2 motorreductores azules traseros
+        parent.add(cyl(0.09, 0.09, 1.56, M.inox, 21.77, 2.48, bzB - 0.12, 0, Math.PI / 2));
+        parent.add(cyl(0.065, 0.065, 1.56, M.inoxWarm, 21.77, 2.48, bzB + 0.12, 0, Math.PI / 2));
+        parent.add(cyl(0.095, 0.095, 0.28, M.ral5002, 22.72, 2.52, bzB - 0.13, 0, Math.PI / 2));
+        parent.add(cyl(0.078, 0.078, 0.24, M.ral5002, 22.70, 2.52, bzB + 0.13, 0, Math.PI / 2));
+        // Boca pesadora con pinza neumática sobre 3 celdas + HMI Siemens KTP-700
+        parent.add(cyl(0.14, 0.11, 0.42, M.inox, 21.18, 2.02, bzB));
+        parent.add(box(0.26, 0.10, 0.24, M.darkSteel, 21.18, 1.80, bzB));
+      }
+      parent.add(box(0.32, 0.48, 0.20, M.ral7035, 21.12, 1.62, zL - 0.86));
+      parent.add(box(0.22, 0.14, 0.02, matHMI, 21.12, 1.68, zL - 0.965));
+
+      // 2. Colocador Automático de Doble Boca y Doble Bandeja (200+200 sacos) — bastidor ABIERTO con puertas policarbonato
+      const colX = 19.90;
+      // Plinto inferior + techo superior + 4 columnas estructurales (interior visible!)
+      parent.add(box(1.38, 0.24, 1.68, M.ral7035, colX, 0.12, zL));
+      parent.add(box(1.38, 0.28, 1.68, M.ral7035, colX, 2.04, zL));
+      for (let dx of [-0.64, 0.64]) for (let dz of [-0.79, 0.79]) {
+        parent.add(box(0.09, 1.96, 0.09, M.ral7035, colX + dx, 1.08, zL + dz));
+      }
+      // Paneles ciegos traseros parciales + ventanas policarbonato con marco azul RAL 5002
+      for (let dz of [-0.82, 0.82]) {
+        parent.add(box(1.18, 1.56, 0.025, matPolycarb, colX, 1.08, zL + dz));
+        parent.add(box(1.24, 0.06, 0.05, M.ral5002, colX, 1.86, zL + dz));
+        parent.add(box(1.24, 0.06, 0.05, M.ral5002, colX, 0.28, zL + dz));
+        parent.add(box(0.05, 1.56, 0.05, M.ral5002, colX, 1.08, zL + dz));
+      }
+      // Mecanismos internos visibles: doble brazo de ventosas cromado + mordazas + guías verticales
+      for (let offZ of [-0.40, 0.40]) {
+        parent.add(box(0.10, 1.48, 0.10, M.darkSteel, colX + 0.34, 1.08, zL + offZ));
+        parent.add(box(0.76, 0.09, 0.12, M.ral5002, colX + 0.02, 1.56, zL + offZ));
+        parent.add(cyl(0.025, 0.025, 0.62, M.inox, colX - 0.18, 1.24, zL + offZ));
+        parent.add(box(0.32, 0.12, 0.36, M.inoxWarm, colX - 0.18, 0.90, zL + offZ));
+      }
+      // Doble bandeja/almacén de sacos vacíos (200+200 uds) inclinadas en costado Norte (-Z)
+      for (let bxOff of [-0.36, 0.36]) {
+        parent.add(box(0.56, 0.06, 0.72, M.ral5002, colX + bxOff, 0.82, zL - 1.18));
+        parent.add(box(0.46, 0.22, 0.56, M.bag, colX + bxOff, 0.96, zL - 1.16));
+      }
+      // Baliza luminosa (verde/ámbar/rojo) sobre colocador
+      parent.add(cyl(0.02, 0.02, 0.32, M.darkSteel, colX + 0.56, 2.34, zL - 0.68));
+      parent.add(cyl(0.042, 0.042, 0.08, new THREE.MeshBasicMaterial({ color: 0x22c55e }), colX + 0.56, 2.50, zL - 0.68));
+      parent.add(cyl(0.042, 0.042, 0.08, new THREE.MeshBasicMaterial({ color: 0xf59e0b }), colX + 0.56, 2.58, zL - 0.68));
+      parent.add(cyl(0.042, 0.042, 0.08, new THREE.MeshBasicMaterial({ color: 0xef4444 }), colX + 0.56, 2.66, zL - 0.68));
+
+      // 3. Cinta de Cosido 3,0 m (19.25 -> 16.25, Y=0.56 m) + bandas guía azules RAL 5002
+      const cMid = 17.75, cLen = 3.00;
+      parent.add(box(cLen, 0.12, 0.44, M.ral7035, cMid, 0.52, zL));
+      parent.add(box(cLen - 0.04, 0.032, 0.38, M.belt, cMid, 0.57, zL));
+      for (let dz of [-0.23, 0.23]) parent.add(box(cLen - 0.10, 0.09, 0.035, M.ral5002, cMid, 0.90, zL + dz));
+      for (let lx of [16.50, 17.75, 19.00]) for (let dz of [-0.20, 0.20]) {
+        parent.add(box(0.055, 0.48, 0.055, M.darkSteel, lx, 0.25, zL + dz));
+      }
+      parent.add(cyl(0.075, 0.075, 0.22, M.ral5002, 16.38, 0.48, zL - 0.32, Math.PI / 2, 0));
+      for (let i = 0; i < 3; i++) {
+        const sk = createSculptedSack(0.24, 0.64, 0.34, M.bag, true);
+        sk.position.set(18.85 - i * 0.85, 0.90, zL);
+        parent.add(sk);
+        enesvalHorizSacks.push(sk);
+      }
+
+      // Columna Fischbein MR100 + Doblador de boca (x = 17.75, z = zL - 0.50)
+      parent.add(box(0.54, 0.06, 0.54, M.darkSteel, 17.75, 0.03, zL - 0.50));
+      parent.add(box(0.14, 2.08, 0.14, M.ral7035, 17.75, 1.07, zL - 0.50));
+      parent.add(cyl(0.09, 0.09, 0.22, M.ral5002, 17.75, 2.22, zL - 0.50));
+      parent.add(box(0.16, 0.14, 0.56, M.darkSteel, 17.75, 1.42, zL - 0.24));
+      parent.add(box(0.32, 0.28, 0.26, M.ral5002, 17.75, 1.42, zL + 0.02));
+      // Doblador frontal de boca (30 mm) + 2 conos de hilo
+      parent.add(box(0.48, 0.14, 0.18, M.greenEq, 18.08, 1.28, zL));
+      parent.add(cyl(0.024, 0.054, 0.16, M.bigbag, 17.68, 1.66, zL + 0.02));
+      parent.add(cyl(0.024, 0.054, 0.16, M.bigbag, 17.82, 1.66, zL + 0.02));
+
+      // Vuelca Sacos 90° (x = 15.85) con escudos azules RAL 5002 y cilindro neumático
+      parent.add(box(0.72, 1.38, 0.10, M.ral7035, 15.85, 0.69, zL - 0.36));
+      parent.add(box(0.72, 1.38, 0.10, M.ral7035, 15.85, 0.69, zL + 0.36));
+      parent.add(box(0.74, 0.18, 0.84, M.ral7035, 15.85, 1.38, zL));
+      for (let dz of [-0.42, 0.42]) parent.add(box(0.44, 0.56, 0.04, M.ral5002, 15.85, 0.96, zL + dz));
+      parent.add(cyl(0.08, 0.08, 0.22, M.ral5002, 15.85, 1.56, zL));
+      parent.add(cyl(0.032, 0.032, 0.32, M.inox, 15.85, 1.12, zL));
+
+      // 4. Cinta Inclinada 4,0 m (15.50, 0.56 -> 12.10, 2.22) + Prensa-Sacos superior
+      const incGrp = new THREE.Group();
+      incGrp.position.set(15.50, 0.56, zL);
+      incGrp.rotation.z = -0.455;
+      const incL = 3.78;
+      for (let dz of [-0.30, 0.30]) {
+        incGrp.add(box(incL, 0.14, 0.045, M.ral7035, -incL / 2, 0, dz));
+        incGrp.add(box(incL - 0.06, 0.20, 0.032, M.ral5002, -incL / 2, 0.12, dz * 1.03));
+      }
+      incGrp.add(box(incL - 0.04, 0.036, 0.54, M.belt, -incL / 2, 0.05, 0));
+      incGrp.add(cyl(0.095, 0.095, 0.26, M.ral5002, -incL + 0.28, -0.06, 0.42, Math.PI / 2, 0));
+      for (let i = 0; i < 4; i++) {
+        const sf = createSculptedSack(0.46, 0.17, 0.34, M.bag, false);
+        sf.position.set(-0.30 - i * 0.88, 0.15, 0);
+        incGrp.add(sf);
+        enesvalInclSacks.push(sf);
+      }
+      parent.add(incGrp);
+      // Patas de la cinta inclinada aterrizadas en piso
+      for (let [lx, lh] of [[15.00, 0.78], [13.75, 1.38], [12.50, 1.98]]) {
+        for (let dz of [-0.28, 0.28]) {
+          parent.add(box(0.06, lh, 0.06, M.darkSteel, lx, lh / 2 + 0.02, zL + dz));
+          parent.add(cyl(0.05, 0.05, 0.03, M.darkSteel, lx, 0.015, zL + dz));
+        }
+        parent.add(box(0.05, 0.05, 0.56, M.darkSteel, lx, Math.max(0.20, lh * 0.40), zL));
+      }
+      // Cinta Prensa-Sacos superior sobre ingreso del paletizador
+      parent.add(box(0.86, 0.34, 0.74, M.ral7035, 12.60, 2.52, zL));
+      parent.add(box(0.76, 0.08, 0.58, M.ral5002, 12.60, 2.34, zL));
+
+      // 5. Paletizador Automático PFT-900.1 + Alimentador 15 Palets + Mesa Evacuación + Vallado Malla Real
+      const pW = 2.70, pD = 2.38, pH = 3.36;
+      for (let dx of [-pW / 2, pW / 2]) for (let dz of [-pD / 2, pD / 2]) {
+        parent.add(box(0.14, pH, 0.14, M.ral7035, pxEn + dx, pH / 2, pzEn + dz));
+        parent.add(box(0.26, 0.03, 0.26, M.darkSteel, pxEn + dx, 0.015, pzEn + dz));
+      }
+      // Vigas corona + motores azules Rossi/Lenze + 4 cadenas de izaje
+      for (let dz of [-pD / 2, pD / 2]) parent.add(box(pW + 0.16, 0.22, 0.16, M.ral7035, pxEn, pH, pzEn + dz));
+      for (let dx of [-pW / 2, pW / 2]) parent.add(box(0.16, 0.22, pD + 0.16, M.ral7035, pxEn + dx, pH, pzEn));
+      parent.add(cyl(0.12, 0.12, 0.42, M.ral5002, pxEn - 0.55, pH + 0.22, pzEn - 0.65, 0, Math.PI / 2));
+      parent.add(cyl(0.12, 0.12, 0.42, M.ral5002, pxEn + 0.65, pH + 0.22, pzEn + 0.55, Math.PI / 2, 0));
+      for (let dx of [-0.72, 0.72]) for (let dz of [-0.62, 0.62]) {
+        parent.add(cyl(0.016, 0.016, 2.50, M.darkSteel, pxEn + dx, 1.98, pzEn + dz));
+      }
+      // Carro arrastrador de capas + prensas azules laterales (animado)
+      const palCar = new THREE.Group();
+      palCar.position.set(pxEn, 2.58, pzEn);
+      palCar.add(box(1.24, 0.24, 1.48, M.ral5002, 0, 0, 0));
+      palCar.add(box(1.36, 0.09, 1.62, M.ral7035, 0, 0.14, 0));
+      parent.add(palCar);
+      // Mesa interna de rodillos + mosaico de 5 capas de sacos esculpidos
+      const palDeck = createRollerBed(1.52, 1.24, 0.45, 9, M.ral7035, true);
+      palDeck.position.set(pxEn, 0, pzEn);
+      parent.add(palDeck);
+      const palMos = createPalletMosaic(5, true);
+      palMos.position.set(pxEn, 0.46, pzEn);
+      parent.add(palMos);
+
+      // Alimentador automático de 15 palets vacíos (costado Sur: Z = 7,25, despeja R-11)
+      const magZ = 7.25;
+      parent.add(box(1.42, 1.68, 0.08, M.ral7035, pxEn, 0.84, magZ + 0.64));
+      for (let dx of [-0.68, 0.68]) {
+        parent.add(box(0.09, 1.68, 1.26, M.ral7035, pxEn + dx, 0.84, magZ));
+      }
+      for (let i = 0; i < 7; i++) {
+        parent.add(box(1.18, 0.11, 0.98, M.wood, pxEn, 0.16 + i * 0.14, magZ));
+      }
+
+      // Mesa de evacuación motorizada conectando PFT-900.1 -> ENF-500 (X = 9.75 -> 8.40)
+      const evPFT = createRollerBed(1.35, 1.24, 0.45, 9, M.ral7035, true);
+      evPFT.position.set(9.075, 0, pzEn);
+      parent.add(evPFT);
+      parent.add(cyl(0.085, 0.085, 0.24, M.ral5002, 9.075, 0.34, pzEn - 0.74, Math.PI / 2, 0));
+
+      // Vallado de seguridad perimetral en MALLA METÁLICA AZUL real (alphaTest CanvasTexture)
+      function addFencePanel(x1, z1, x2, z2) {
+        const len = Math.hypot(x2 - x1, z2 - z1);
+        const ang = Math.atan2(x2 - x1, z2 - z1);
+        const fg = new THREE.Group();
+        fg.position.set(x1, 0, z1);
+        fg.rotation.y = ang;
+        fg.add(box(0.03, 2.04, len - 0.06, matWireFenceBlue, 0, 1.06, len / 2));
+        fg.add(box(0.055, 0.055, len, M.ral5002, 0, 2.10, len / 2));
+        fg.add(box(0.055, 0.055, len, M.ral5002, 0, 0.08, len / 2));
+        const nP = Math.max(2, Math.round(len / 1.45) + 1);
+        for (let i = 0; i < nP; i++) fg.add(box(0.06, 2.14, 0.06, M.darkSteel, 0, 1.07, (i / (nP - 1)) * len));
+        parent.add(fg);
+      }
+      addFencePanel(pxEn - 1.55, pzEn - 1.38, pxEn + 1.55, pzEn - 1.38);
+      addFencePanel(pxEn + 1.55, pzEn - 1.38, pxEn + 1.55, magZ + 0.72);
+      addFencePanel(pxEn - 1.55, pzEn + 1.38, pxEn - 1.55, magZ + 0.72);
+      addFencePanel(pxEn - 1.55, magZ + 0.72, pxEn + 1.55, magZ + 0.72);
+
+      // Consola independiente Siemens S7 doble HMI inox + baliza (foto p. 17)
+      parent.add(box(0.76, 1.72, 0.36, M.inox, pxEn - 0.65, 0.86, pzEn - 1.74));
+      parent.add(box(0.26, 0.18, 0.02, matHMI, pxEn - 0.80, 1.42, pzEn - 1.925));
+      parent.add(box(0.26, 0.18, 0.02, matHMI, pxEn - 0.50, 1.42, pzEn - 1.925));
+      parent.add(cyl(0.02, 0.02, 0.30, M.darkSteel, pxEn - 0.92, 1.86, pzEn - 1.74));
+      parent.add(cyl(0.042, 0.042, 0.09, new THREE.MeshBasicMaterial({ color: 0xef4444 }), pxEn - 0.92, 2.04, pzEn - 1.74));
+      parent.add(cyl(0.042, 0.042, 0.09, new THREE.MeshBasicMaterial({ color: 0x22c55e }), pxEn - 0.92, 2.13, pzEn - 1.74));
+
+      // 6. Enfardadora Automática ENF-500 (exEn = 7.40, ezEn = 5.35, Ø2.00 m, H = 3.14 m)
+      const exEn = 7.40, ezEn = pzEn;
+      // Base fija + corona dentada de giro + piñón motorizado azul
+      parent.add(cyl(1.04, 1.06, 0.12, M.darkSteel, exEn, 0.06, ezEn));
+      parent.add(cyl(0.92, 0.92, 0.14, M.steelPlate, exEn, 0.18, ezEn));
+      parent.add(cyl(0.11, 0.11, 0.32, M.ral5002, exEn - 1.02, 0.18, ezEn - 0.52, Math.PI / 2, 0));
+      // Plataforma giratoria Ø2,00 m con rodillos motorizados + mosaico 6 capas + film estirable
+      const turnTable = new THREE.Group();
+      turnTable.position.set(exEn, 0, ezEn);
+      turnTable.add(cyl(1.00, 1.00, 0.12, M.ral5002, 0, 0.30, 0));
+      const ttRollers = createRollerBed(1.56, 1.22, 0.45, 9, M.ral5002, false);
+      turnTable.add(ttRollers);
+      const wrapMos = createPalletMosaic(6, true);
+      wrapMos.position.set(0, 0.46, 0);
+      turnTable.add(wrapMos);
+      turnTable.add(box(1.22, 1.02, 1.02, M.film, 0, 1.12, 0));
+      // Pinza neumática y brazo de corte por hilo candente sobre mesa
+      turnTable.add(box(0.18, 0.22, 0.18, M.darkSteel, 0.72, 0.56, -0.58));
+      parent.add(turnTable);
+      // Mástil vertical RAL 7035 con nervios azules/oscuros (H = 3,14 m) + guía cadena + motor superior
+      parent.add(box(0.40, 3.14, 0.34, M.ral7035, exEn, 1.57, ezEn - 1.38));
+      for (let sx of [-0.19, 0.19]) parent.add(box(0.045, 3.06, 0.08, M.ral5002, exEn + sx, 1.54, ezEn - 1.22));
+      parent.add(box(0.48, 0.08, 0.44, M.darkSteel, exEn, 0.04, ezEn - 1.38));
+      parent.add(box(0.48, 0.08, 0.44, M.darkSteel, exEn, 3.14, ezEn - 1.38));
+      parent.add(box(0.12, 3.04, 0.06, M.darkSteel, exEn, 1.54, ezEn - 1.18));
+      parent.add(cyl(0.095, 0.095, 0.28, M.ral5002, exEn + 0.18, 3.24, ezEn - 1.38, 0, Math.PI / 2));
+      // Carro portabobinas y pre-estiro motorizado (animado en Y)
+      const filmCarriage = new THREE.Group();
+      filmCarriage.position.set(exEn, 1.42, ezEn - 1.06);
+      filmCarriage.add(box(0.40, 0.54, 0.28, M.darkSteel, 0, 0, 0));
+      filmCarriage.add(box(0.36, 0.18, 0.24, M.ral5002, 0, 0.32, 0));
+      filmCarriage.add(cyl(0.11, 0.11, 0.48, M.film, -0.06, 0, 0.18));
+      for (let rx of [0.10, 0.16]) filmCarriage.add(cyl(0.025, 0.025, 0.48, M.inox, rx, 0, 0.16));
+      filmCarriage.add(box(0.02, 0.46, 0.42, M.film, 0.08, 0, 0.40));
+      parent.add(filmCarriage);
+      // Armario eléctrico IP-54 externo con HMI 7"
+      parent.add(box(0.54, 1.48, 0.34, M.ral7035, exEn - 0.85, 0.74, ezEn - 1.38));
+      parent.add(box(0.24, 0.16, 0.02, matHMI, exEn - 0.85, 1.24, ezEn - 1.555));
+
+      return { turnTable, filmCarriage, palCar, enesvalHorizSacks, enesvalInclSacks };
     }
-    g732.add(box(1.40, 2.02, 2.00, M.ral7035, 20.15, 1.01, zs));
-    // Cinta 3m + Fischbein + Vuelca 90° (61,1k €)
-    g732.add(box(2.90, 0.12, 0.45, M.ral7035, 17.80, 0.52, zs));
-    g732.add(box(0.32, 1.92, 0.32, M.ral7035, 17.95, 0.96, zs - 0.45));
-    g732.add(box(0.50, 0.36, 0.50, M.ral5002, 17.95, 1.50, zs - 0.18));
-    g732.add(box(0.72, 1.12, 0.74, M.ral7035, 15.95, 0.56, zs));
-    // Cinta inclinada + Paletizador PFT-900.1 + Vallado (141,9k €)
-    const cInc = box(3.80, 0.16, 0.58, M.ral5002, 13.85, 1.62, zs); cInc.rotation.z = -0.48;
-    g732.add(cInc);
-    const pxEn = 10.65, pzEn = 5.35;
-    for (let dx of [-1.42, 1.42]) for (let dz of [-1.18, 1.18]) {
-      g732.add(box(0.14, 3.32, 0.14, M.ral7035, pxEn + dx, 1.66, pzEn + dz));
-    }
-    g732.add(box(2.98, 0.18, 2.48, M.ral7035, pxEn, 3.32, pzEn));
-    const palCar = box(1.32, 0.26, 1.60, M.ral5002, pxEn, 2.72, pzEn);
-    g732.add(palCar);
-    g732.add(box(1.20, 0.14, 1.00, M.wood, pxEn, 0.52, pzEn));
-    g732.add(box(1.12, 0.92, 0.92, M.bag, pxEn, 1.05, pzEn));
-    g732.add(box(3.25, 2.12, 0.04, M.fence, pxEn, 1.06, pzEn - 1.32));
-    g732.add(box(3.25, 2.12, 0.04, M.fence, pxEn, 1.06, pzEn + 2.45));
-    // Enfardadora ENF-500 (42,8k €)
-    const exEn = 6.55, ezEn = pzEn;
-    g732.add(box(2.00, 0.22, 2.00, M.darkSteel, exEn, 0.11, ezEn));
-    const turnTable = new THREE.Group();
-    turnTable.position.set(exEn, 0, ezEn);
-    turnTable.add(cyl(1.00, 1.00, 0.16, M.ral5002, 0, 0.30, 0));
-    turnTable.add(box(1.18, 0.14, 0.98, M.wood, 0, 0.48, 0));
-    turnTable.add(box(1.12, 1.38, 0.92, M.bag, 0, 1.24, 0));
-    turnTable.add(box(1.16, 1.32, 0.96, M.film, 0, 1.24, 0));
-    g732.add(turnTable);
-    g732.add(box(0.40, 3.14, 0.40, M.ral7035, exEn, 1.57, ezEn - 1.52));
-    const filmCarriage = new THREE.Group();
-    filmCarriage.position.set(exEn, 1.4, ezEn - 1.20);
-    filmCarriage.add(box(0.36, 0.50, 0.30, M.ral5002, 0, 0, 0));
-    g732.add(filmCarriage);
-    const animSacks = [];
-    for (let i = 0; i < 4; i++) {
-      const sb = box(0.50, 0.18, 0.35, M.bag, 15.4 - i * 1.1, 0.9, zs);
-      g732.add(sb);
-      animSacks.push(sb);
-    }
-    registerItem(g732, 'edt_7_3_2', '7.3.2', 'EDT 7.3.2 · Tren Automático ENESVAL (496,8k € EXW)', '2×BSB + Colocador Doble Boca (216k €) + Cinta/Fischbein/Vuelca 90° (61,1k €) + Paletizador PFT-900.1 (141,9k €) + Enfardadora ENF-500 (42,8k €).', [12.5, 9.5, 16.5], [13.5, 2.2, zs], '<b>7.3.2</b> Tren ENESVAL 496,8k€', 'enesval');
+
+    const enesvalLine = buildEnesvalFullLine(g732);
+    const turnTable = enesvalLine.turnTable;
+    const filmCarriage = enesvalLine.filmCarriage;
+    const palCar = enesvalLine.palCar;
+    const enesvalHorizSacks = enesvalLine.enesvalHorizSacks;
+    const enesvalInclSacks = enesvalLine.enesvalInclSacks;
+    registerItem(g732, 'edt_7_3_2', '7.3.2', 'EDT 7.3.2 · Tren Automático ENESVAL (496,8k € EXW)', 'Según Oferta 3322026: 2×BSB monoblock doble sinfín + Colocador doble boca (200+200) + Cinta 3m/Fischbein MR100/doblador/Vuelca 90° + Cinta inclinada 4m/Prensa-sacos + Paletizador PFT-900.1 con alimentador 15 palets y vallado malla azul + Enfardadora ENF-500.', [12.2, 6.8, 1.8], [13.8, 1.6, 5.5], '<b>7.3.2</b> Tren ENESVAL 496,8k€', 'enesval');
 
     // =========================================================================
     // PILAR 5: GPU PARTICLES (SIMULACIÓN 100 % EN VERTEX SHADER GLSL)
@@ -3600,6 +4083,7 @@
       pFlowPts.visible = g712.visible && currentStage >= 6;
       pFlowPts.position.set((isDirectMix ? xTB : xTA) - 1.12, 2.02, isDirectMix ? zTB : zTA);
       pBBFlowPts.visible = (g721.visible || g731.visible) && currentStage >= 6;
+      pBBFlowPts.position.set(bbx, g721.visible ? 2.38 : 2.35, bbz);
       pAugerPts.visible = g47.visible && currentStage >= 6;
       pDustPts.visible = currentStage >= 1;
 
@@ -3712,7 +4196,10 @@
             s.position.x = -0.22 - u * 1.98;
           });
         }
-        if (g721.visible) bbBody.scale.y = 0.96 + 0.04 * Math.sin(clock * 2.2);
+        if (g721.visible) {
+          ppVibDeck.position.y = 0.24 + Math.sin(clock * 28.0) * 0.005;
+          bbBody.scale.y = 0.96 + 0.04 * Math.sin(clock * 2.2);
+        }
         if (g731.visible) bbEnBody.scale.y = 0.96 + 0.04 * Math.sin(clock * 2.2);
         if (g47.visible) {
           augerSpin.rotation.y += 0.09;
@@ -3722,15 +4209,16 @@
           sensorLedAHigh.scale.setScalar(cyc >= 0.5 ? 1.35 : 0.85);
         }
         if (g732.visible) {
-          turnTable.rotation.y += 0.022;
-          filmCarriage.position.y = 1.35 + Math.sin(clock * 1.5) * 0.72;
-          palCar.position.x = pxEn + Math.sin(clock * 2.0) * 0.45;
-          animSacks.forEach((s, i) => {
-            const u = (clock * 0.32 + i * 0.25) % 1;
-            const x = 15.4 - u * 3.4;
-            s.position.x = x;
-            s.position.y = 0.78 + (15.4 - x) * 0.50;
-            s.rotation.z = -0.48;
+          turnTable.rotation.y += 0.024;
+          filmCarriage.position.y = 1.42 + Math.sin(clock * 1.5) * 0.72;
+          palCar.position.x = pxEn + Math.sin(clock * 1.8) * 0.42;
+          enesvalHorizSacks.forEach((s, idx) => {
+            const u = (clock * 0.24 + idx * 0.333) % 1;
+            s.position.x = 19.05 - u * 2.75;
+          });
+          enesvalInclSacks.forEach((s, idx) => {
+            const u = (clock * 0.28 + idx * 0.25) % 1;
+            s.position.x = -0.25 - u * 3.20;
           });
         }
       }
@@ -3776,6 +4264,11 @@
       else if (v === 'empaque') { camera.position.set(13.5, 5.6, 13.2); controls.target.set(20.6, 1.8, 6.8); }
       else if (v === 'ensacadora') { camera.position.set(18.6, 2.8, 12.8); controls.target.set(20.4, 1.5, 7.25); }
       else if (v === 'ensacadora_b') { camera.position.set(16.4, 2.9, 8.6); controls.target.set(21.2, 1.4, 4.75); }
+      else if (v === 'bigbag_pp') { camera.position.set(15.5, 2.35, 8.55); controls.target.set(19.95, 1.38, 6.95); }
+      else if (v === 'bigbag_en') { camera.position.set(15.4, 2.6, 8.55); controls.target.set(19.9, 1.55, 7.15); }
+      else if (v === 'enesval_bsb') { camera.position.set(20.6, 2.8, 1.85); controls.target.set(19.4, 1.45, 4.95); }
+      else if (v === 'enesval_pal') { camera.position.set(5.6, 3.2, 7.8); controls.target.set(9.6, 1.55, 5.35); }
+      else if (v === 'enesval_full') { camera.position.set(13.8, 8.2, 1.65); controls.target.set(14.0, 1.4, 5.45); }
       else if (v === 'mueble') { camera.position.set(17.5, 9.2, 14.5); controls.target.set(23.3, 3.8, 6.6); }
       else if (v === 'top') { camera.position.set(15.5, 34.0, 5.01); controls.target.set(15.5, 0.0, 5.0); }
       else if (v === 'iso') { camera.position.set(14.0, 22.0, 23.0); controls.target.set(17.5, 2.2, 5.2); }
