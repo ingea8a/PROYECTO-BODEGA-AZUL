@@ -1617,9 +1617,9 @@
     gOff.add(box(0.98, 0.16, 6.30, offSlabMat, 4.27, yOff - 0.08, 6.85));
     // Solo 3 columnas estructurales P1 (bodega P1 100% abierta sin muros divisorios!)
     for (let cz of [0.22, 4.72, 9.78]) gOff.add(box(0.22, yOff - 0.08, 0.22, M.darkSteel, 4.88, (yOff - 0.08)/2, cz));
-    // Baño P1 (pegado a fachada izq. X=0.05..1.75, Z=0.05..1.48, techo en Y=2.20, abierto a bodega +X)
+    // Baño P1 ampliado bajo toda la rampa de Tramo 1 (Z=0.05..3.62 m) con ExtrudeGeometry procedural
     gOff.add(box(1.70, 0.08, 1.43, offSlabMat, 0.90, 2.16, 0.765));
-    gOff.add(box(1.70, 2.12, 0.12, bathWall, 0.90, 1.06, 1.42));
+    gOff.add(box(0.71, 2.12, 0.12, bathWall, 1.395, 1.06, 1.42));
     gOff.add(box(0.12, 2.12, 0.37, bathWall, 1.69, 1.06, 0.235));
     gOff.add(box(0.12, 2.12, 0.36, bathWall, 1.69, 1.06, 1.30));
     gOff.add(box(0.12, 0.14, 0.70, bathWall, 1.69, 2.05, 0.77));
@@ -1633,12 +1633,33 @@
     gOff.add(doorP1Pivot);
     gOff.add(cyl(0.18, 0.15, 0.42, M.inox, 0.65, 0.21, 0.35));
     gOff.add(box(0.45, 0.35, 0.20, M.inox, 0.65, 0.62, 0.18));
-    gOff.add(box(0.40, 0.14, 0.36, M.inox, 1.25, 0.84, 0.28));
+    gOff.add(box(0.40, 0.14, 0.36, M.inox, 0.42, 0.82, 1.78));
+    const rampWallShape = new THREE.Shape();
+    rampWallShape.moveTo(0, 0);
+    rampWallShape.lineTo(2.14, 0);
+    rampWallShape.lineTo(2.14, 0.10);
+    rampWallShape.lineTo(0, 2.16);
+    rampWallShape.closePath();
+    const rampWallMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(rampWallShape, { depth: 0.12, bevelEnabled: false }), bathWall);
+    rampWallMesh.position.set(1.08, 0, 1.48);
+    rampWallMesh.rotation.y = -Math.PI / 2;
+    rampWallMesh.castShadow = true; rampWallMesh.receiveShadow = true;
+    gOff.add(rampWallMesh);
+    const rampSoffitShape = new THREE.Shape();
+    rampSoffitShape.moveTo(0, 2.06);
+    rampSoffitShape.lineTo(2.14, 0.00);
+    rampSoffitShape.lineTo(2.14, 0.14);
+    rampSoffitShape.lineTo(0, 2.20);
+    rampSoffitShape.closePath();
+    const rampSoffitMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(rampSoffitShape, { depth: 1.03, bevelEnabled: false }), offSlabMat);
+    rampSoffitMesh.position.set(1.08, 0, 1.48);
+    rampSoffitMesh.rotation.y = -Math.PI / 2;
+    rampSoffitMesh.castShadow = true; rampSoffitMesh.receiveShadow = true;
+    gOff.add(rampSoffitMesh);
     // Escalera real: Tramo 1 sube hasta techo Baño P1 -> pasillo recto hasta columna esquina (4.88,0.22) -> Tramo 2 sube derecho a la rejita
     for (let i = 0; i < 10; i++) {
       gOff.add(box(0.90, 0.22, 0.214, stMat, 0.57, 0.11 + i * 0.22, 3.513 - i * 0.214));
     }
-    gOff.add(box(0.08, 2.12, 0.08, M.darkSteel, 0.98, 1.06, 1.52));
     gOff.add(box(0.92, 0.03, 1.40, stMat, 0.57, 2.215, 0.78));
     gOff.add(box(0.72, 0.03, 0.95, stMat, 1.39, 2.215, 0.555));
     gOff.add(box(3.01, 0.10, 0.95, stMat, 3.255, 2.15, 0.555));

@@ -285,6 +285,11 @@
     <label class="chk-row"><input type="checkbox" id="chk-lbl-edt" checked onchange="updateLabelVis()" /> 🏷️ Etiquetas Rubros EDT</label>
     <label class="chk-row"><input type="checkbox" id="chk-lbl-rk" checked onchange="updateLabelVis()" /> 🔢 Numeración Racks (R-01 a R-17)</label>
     <label class="chk-row"><input type="checkbox" id="chk-anim" checked onchange="animOn = this.checked" /> ▶️ Animación Operación (Etapa 6)</label>
+    <div style="border-top:1px solid #cbd5e1;margin:5px 0 6px;"></div>
+    <div class="ptitle" style="margin-bottom:4px;font-size:9.8px;color:#1d4ed8;">✨ Gráficos GPU / PBR</div>
+    <label class="chk-row"><input type="checkbox" id="chk-atmo" checked onchange="toggleAtmo(this.checked)" /> 🌤️ Cielo Atmosférico (Rayleigh/Mie)</label>
+    <label class="chk-row"><input type="checkbox" id="chk-particles" checked onchange="toggleParticles(this.checked)" /> ✨ Partículas GPU (Flujo y Polvo)</label>
+    <label class="chk-row"><input type="checkbox" id="chk-waves" checked onchange="toggleWaves(this.checked)" /> 🌊 Ondas Derivadas (Aceite / Tolvas)</label>
 
     <div class="opt-box" id="op3-oil-box">
       <label class="chk-row" style="margin:0;">
@@ -1636,6 +1641,9 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.78;
+    renderer.outputEncoding = THREE.sRGBEncoding;
     wrap.appendChild(renderer.domElement);
 
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -1644,47 +1652,324 @@
     controls.target.set(17.5, 2.2, 5.2);
     controls.maxPolarAngle = Math.PI / 2 - 0.01;
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.70));
-    const sun = new THREE.DirectionalLight(0xffffff, 0.88);
-    sun.position.set(20, 35, 18);
+    // Iluminación física + Cielo con Atmospheric Scattering (Rayleigh + Mie GLSL)
+    scene.add(new THREE.HemisphereLight(0xdbeafe, 0x64748b, 0.36));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.16));
+    const sun = new THREE.DirectionalLight(0xfff6e5, 0.92);
+    sun.position.set(24, 34, 18);
     sun.castShadow = true;
+    sun.shadow.bias = -0.0004;
     sun.shadow.mapSize.set(2048, 2048);
     sun.shadow.camera.left = -22; sun.shadow.camera.right = 22;
     sun.shadow.camera.top = 22; sun.shadow.camera.bottom = -22;
     scene.add(sun);
-    const fill = new THREE.DirectionalLight(0x93c5fd, 0.36);
+    const fill = new THREE.DirectionalLight(0x93c5fd, 0.22);
     fill.position.set(-14, 15, -14);
     scene.add(fill);
 
+    // =========================================================================
+    // PILAR 3: ATMOSPHERIC SCATTERING (RAYLEIGH + MIE EN GLSL) + IBL PMREM
+    // =========================================================================
+    const sunDirNorm = sun.position.clone().normalize();
+    const skyMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      depthWrite: false,
+      uniforms: {
+        uSunDir: { value: sunDirNorm },
+        uRayleigh: { value: 1.0 },
+        uMie: { value: 1.0 }
+      },
+      vertexShader: `
+        varying vec3 vWorldDir;
+        void main() {
+          vWorldDir = normalize(position);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uSunDir;
+        uniform float uRayleigh;
+        uniform float uMie;
+        varying vec3 vWorldDir;
+        void main() {
+          vec3 dir = normalize(vWorldDir);
+          float cosTheta = clamp(dir.y, -0.25, 1.0);
+          float horizon = pow(max(1.0 - max(cosTheta, 0.0), 0.001), 3.6);
+          // Dispersión Rayleigh (cenit azul -> horizonte luminoso)
+          vec3 zenithCol = vec3(0.32, 0.58, 0.92);
+          vec3 horizCol = vec3(0.86, 0.92, 0.98);
+          vec3 groundCol = vec3(0.76, 0.81, 0.87);
+          vec3 sky = mix(zenithCol, horizCol, horizon) * uRayleigh;
+          sky = mix(groundCol, sky, smoothstep(-0.08, 0.04, cosTheta));
+          // Dispersión Mie (aureola solar cálida)
+          float sunDot = max(dot(dir, normalize(uSunDir)), 0.001);
+          float mieHalo = pow(sunDot, 10.0) * 0.24 + pow(sunDot, 180.0) * 0.95;
+          sky += vec3(1.0, 0.94, 0.82) * mieHalo * uMie * smoothstep(-0.05, 0.08, cosTheta);
+          gl_FragColor = vec4(clamp(sky, 0.0, 2.0), 1.0);
+        }
+      `
+    });
+    const skyMesh = new THREE.Mesh(new THREE.SphereGeometry(135, 32, 20), skyMat);
+    skyMesh.frustumCulled = false;
+    scene.add(skyMesh);
+
+    // Hornear entorno IBL PBR con PMREMGenerator (geometría básica segura en WebGL1/SwiftShader)
+    let skyEnvTex = null;
+    try {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0xdbeafe);
+      envScene.add(new THREE.Mesh(new THREE.SphereGeometry(20, 16, 12), new THREE.MeshBasicMaterial({ color: 0xe0efff, side: THREE.BackSide })));
+      const sunPanel = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.MeshBasicMaterial({ color: 0xfff7e6, side: THREE.DoubleSide }));
+      sunPanel.position.set(12, 16, 10); sunPanel.lookAt(0, 0, 0);
+      envScene.add(sunPanel);
+      skyEnvTex = pmrem.fromScene(envScene, 0.04).texture;
+      scene.environment = skyEnvTex;
+      pmrem.dispose();
+    } catch (e) { /* fallback sin PMREM */ }
+    const atmoFog = new THREE.FogExp2(0xdde8f5, 0.0020);
+    scene.fog = atmoFog;
+
+    // =========================================================================
+    // PILAR 2: TEXTURAS PBR PROCEDURALES (CANVAS: ALBEDO + ROUGHNESS + BUMP)
+    // =========================================================================
+    function createPBRTextures() {
+      const makeCanvas = (w, h, fn) => {
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        fn(c.getContext('2d'), w, h); return c;
+      };
+      const toTex = (c, rx, ry, isSRGB) => {
+        const t = new THREE.CanvasTexture(c);
+        t.wrapS = t.wrapT = THREE.RepeatWrapping;
+        t.repeat.set(rx, ry);
+        t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+        if (isSRGB) t.encoding = THREE.sRGBEncoding;
+        return t;
+      };
+      const rand = (s) => { let x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+      // 1. Concreto industrial / epóxico con juntas y micro-agregado
+      const cFloorA = makeCanvas(256, 256, (g, w, h) => {
+        g.fillStyle = '#dfe6ee'; g.fillRect(0, 0, w, h);
+        for (let i = 0; i < 4200; i++) {
+          const v = 205 + Math.floor(rand(i) * 32);
+          g.fillStyle = `rgb(${v},${v + 3},${v + 7})`;
+          g.fillRect(rand(i + 1.3) * w, rand(i + 7.1) * h, 2, 2);
+        }
+        g.strokeStyle = 'rgba(100,116,139,0.34)'; g.lineWidth = 2;
+        g.strokeRect(0, 0, w, h);
+        g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+      });
+      const cFloorB = makeCanvas(256, 256, (g, w, h) => {
+        g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+        for (let i = 0; i < 3600; i++) {
+          const v = 105 + Math.floor(rand(i + 5) * 48);
+          g.fillStyle = `rgb(${v},${v},${v})`;
+          g.fillRect(rand(i + 2.1) * w, rand(i + 9.4) * h, 2, 2);
+        }
+        g.strokeStyle = '#383838'; g.lineWidth = 3;
+        g.strokeRect(0, 0, w, h);
+        g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+      });
+      const cFloorR = makeCanvas(256, 256, (g, w, h) => {
+        g.fillStyle = '#929292'; g.fillRect(0, 0, w, h);
+        for (let i = 0; i < 180; i++) {
+          const v = 120 + Math.floor(rand(i + 11) * 75);
+          g.fillStyle = `rgba(${v},${v},${v},0.35)`;
+          g.beginPath(); g.arc(rand(i * 3.1) * w, rand(i * 5.7) * h, 10 + rand(i) * 26, 0, Math.PI * 2); g.fill();
+        }
+      });
+
+      // 2. Acero inoxidable 304 cepillado anisotrópico
+      const cInoxA = makeCanvas(256, 256, (g, w, h) => {
+        g.fillStyle = '#e5ebf2'; g.fillRect(0, 0, w, h);
+        for (let y = 0; y < h; y++) {
+          const v = 216 + Math.floor(rand(y * 1.7) * 28);
+          g.fillStyle = `rgb(${v},${v + 2},${v + 5})`;
+          g.fillRect(0, y, w, 1);
+        }
+      });
+      const cInoxR = makeCanvas(256, 256, (g, w, h) => {
+        g.fillStyle = '#3e3e3e'; g.fillRect(0, 0, w, h);
+        for (let y = 0; y < h; y++) {
+          const v = 42 + Math.floor(rand(y * 3.3) * 40);
+          g.fillStyle = `rgb(${v},${v},${v})`;
+          g.fillRect(0, y, w, 1);
+        }
+      });
+
+      // 3. Lámina alfajor antideslizante (plataformas / tapas)
+      const cDiamB = makeCanvas(128, 128, (g, w, h) => {
+        g.fillStyle = '#606060'; g.fillRect(0, 0, w, h);
+        g.fillStyle = '#d8d8d8';
+        for (let y = 8; y < h; y += 16) for (let x = 8; x < w; x += 16) {
+          g.save(); g.translate(x, y); g.rotate(((x + y) / 16) % 2 === 0 ? 0.785 : -0.785);
+          g.beginPath(); g.ellipse(0, 0, 5.2, 1.8, 0, 0, Math.PI * 2); g.fill();
+          g.restore();
+        }
+      });
+
+      // 4. Esmalte electrostático (micro-grano)
+      const cPaintB = makeCanvas(128, 128, (g, w, h) => {
+        g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+        for (let i = 0; i < 2200; i++) {
+          const v = 114 + Math.floor(rand(i + 3) * 28);
+          g.fillStyle = `rgb(${v},${v},${v})`;
+          g.fillRect(rand(i + 4.7) * w, rand(i + 8.3) * h, 2, 2);
+        }
+      });
+
+      // 5. Madera / estibas
+      const cWoodA = makeCanvas(256, 256, (g, w, h) => {
+        g.fillStyle = '#c4915e'; g.fillRect(0, 0, w, h);
+        for (let y = 0; y < h; y += 2) {
+          const d = Math.floor(Math.sin(y * 0.17) * 14 + (rand(y) - 0.5) * 18);
+          g.fillStyle = `rgb(${194 + d},${142 + Math.floor(d * 0.8)},${90 + Math.floor(d * 0.6)})`;
+          g.fillRect(0, y, w, 2);
+        }
+        g.strokeStyle = 'rgba(72,40,16,0.45)'; g.lineWidth = 2;
+        for (let y = 64; y < h; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+      });
+
+      // 6. Rafia tejida (sacos y Big Bags)
+      const cBagB = makeCanvas(128, 128, (g, w, h) => {
+        g.fillStyle = '#757575'; g.fillRect(0, 0, w, h);
+        for (let y = 0; y < h; y += 8) for (let x = 0; x < w; x += 8) {
+          g.fillStyle = ((x + y) / 8) % 2 === 0 ? '#a8a8a8' : '#585858';
+          g.fillRect(x, y, 7, 3);
+          g.fillStyle = ((x + y) / 8) % 2 === 0 ? '#585858' : '#a8a8a8';
+          g.fillRect(x, y + 4, 3, 4);
+        }
+      });
+
+      // 7. Enchape cerámico baño
+      const cTileA = makeCanvas(256, 256, (g, w, h) => {
+        g.fillStyle = '#e6f3fb'; g.fillRect(0, 0, w, h);
+        g.strokeStyle = '#b4c9dc'; g.lineWidth = 3;
+        for (let i = 0; i <= 4; i++) {
+          g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.stroke();
+          g.beginPath(); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke();
+        }
+      });
+      const cTileB = makeCanvas(256, 256, (g, w, h) => {
+        g.fillStyle = '#d8d8d8'; g.fillRect(0, 0, w, h);
+        g.strokeStyle = '#404040'; g.lineWidth = 4;
+        for (let i = 0; i <= 4; i++) {
+          g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.stroke();
+          g.beginPath(); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke();
+        }
+      });
+
+      return {
+        floorMap: toTex(cFloorA, 10, 4, true),
+        floorBump: toTex(cFloorB, 10, 4, false),
+        floorRough: toTex(cFloorR, 10, 4, false),
+        yardMap: toTex(cFloorA, 28, 28, true),
+        yardBump: toTex(cFloorB, 28, 28, false),
+        inoxMap: toTex(cInoxA, 2, 2, true),
+        inoxRough: toTex(cInoxR, 2, 2, false),
+        diamBump: toTex(cDiamB, 6, 6, false),
+        paintBump: toTex(cPaintB, 3, 3, false),
+        woodMap: toTex(cWoodA, 1.5, 1.5, true),
+        bagBump: toTex(cBagB, 4, 4, false),
+        tileMap: toTex(cTileA, 3, 2, true),
+        tileBump: toTex(cTileB, 3, 2, false)
+      };
+    }
+    const PBR = createPBRTextures();
+
+    // =========================================================================
+    // PILAR 4: DERIVED WAVES (ONDAS DERIVADAS ANALÍTICAS EN GLSL)
+    // =========================================================================
+    const waveTimeUniform = { value: 0 };
+    const waveMeshes = [];
+    function createDerivedWaveMaterial(baseHex, specHex, amp, freq, speed, opacity) {
+      return new THREE.ShaderMaterial({
+        transparent: opacity < 1.0,
+        uniforms: {
+          uTime: waveTimeUniform,
+          uBase: { value: new THREE.Color(baseHex) },
+          uSpec: { value: new THREE.Color(specHex) },
+          uSunDir: { value: sunDirNorm },
+          uAmp: { value: amp },
+          uFreq: { value: freq },
+          uSpeed: { value: speed },
+          uOpacity: { value: opacity }
+        },
+        vertexShader: `
+          uniform float uTime, uAmp, uFreq, uSpeed;
+          varying vec3 vWorldPos;
+          varying vec2 vLocalXZ;
+          void main() {
+            vLocalXZ = position.xz;
+            float w1 = sin(position.x * uFreq + uTime * uSpeed);
+            float w2 = sin((position.x * 0.65 + position.z * 0.85) * uFreq * 1.45 - uTime * uSpeed * 1.3);
+            float w3 = cos(position.z * uFreq * 1.9 + uTime * uSpeed * 0.9);
+            vec3 p = position;
+            p.y += (w1 * 0.45 + w2 * 0.35 + w3 * 0.20) * uAmp;
+            vec4 wp = modelMatrix * vec4(p, 1.0);
+            vWorldPos = wp.xyz;
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime, uAmp, uFreq, uSpeed, uOpacity;
+          uniform vec3 uBase, uSpec, uSunDir;
+          varying vec3 vWorldPos;
+          varying vec2 vLocalXZ;
+          void main() {
+            vec2 p = vLocalXZ;
+            float f1 = uFreq, f2 = uFreq * 1.45, f3 = uFreq * 1.9;
+            float p1 = p.x * f1 + uTime * uSpeed;
+            float p2 = (p.x * 0.65 + p.y * 0.85) * f2 - uTime * uSpeed * 1.3;
+            float p3 = p.y * f3 + uTime * uSpeed * 0.9;
+            // Derivadas parciales analíticas exactas dH/dx y dH/dz
+            float dhdx = (cos(p1) * 0.45 * f1 + cos(p2) * 0.35 * 0.65 * f2) * uAmp * 3.8;
+            float dhdz = (cos(p2) * 0.35 * 0.85 * f2 - sin(p3) * 0.20 * f3) * uAmp * 3.8;
+            vec3 N = normalize(vec3(-dhdx, 1.0, -dhdz));
+            vec3 L = normalize(uSunDir);
+            vec3 V = normalize(cameraPosition - vWorldPos);
+            vec3 H = normalize(L + V);
+            float diff = 0.48 + 0.52 * max(dot(N, L), 0.0);
+            float fres = pow(max(1.0 - max(dot(N, V), 0.0), 0.001), 3.0);
+            float spec = pow(max(dot(N, H), 0.001), 48.0) * 0.72;
+            vec3 col = uBase * diff + uSpec * (spec + fres * 0.38);
+            gl_FragColor = vec4(col, uOpacity);
+          }
+        `
+      });
+    }
+
     const M = {
-      floor: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.58, metalness: 0.05 }),
-      steelPlate: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.40, metalness: 0.75 }),
-      ral7035: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.38, metalness: 0.45 }),
-      ral5002: new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.35, metalness: 0.35 }),
-      darkSteel: new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.48, metalness: 0.62 }),
-      deckBlue: new THREE.MeshStandardMaterial({ color: 0x0369a1, roughness: 0.45, metalness: 0.35 }),
-      inox: new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.20, metalness: 0.88 }),
-      inoxWarm: new THREE.MeshStandardMaterial({ color: 0xdbe4ee, roughness: 0.28, metalness: 0.78 }),
-      yellow: new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.32 }),
-      amberPipe: new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.35 }),
-      rackOrange: new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.45 }),
-      rackBlue: new THREE.MeshStandardMaterial({ color: 0x1e40af, roughness: 0.45 }),
-      bag: new THREE.MeshStandardMaterial({ color: 0xfefce8, roughness: 0.78 }),
-      bigbag: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.68 }),
-      powder: new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.85 }),
-      wood: new THREE.MeshStandardMaterial({ color: 0xc28e5c, roughness: 0.85 }),
-      belt: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.75 }),
-      greenEq: new THREE.MeshStandardMaterial({ color: 0x059669, roughness: 0.38, metalness: 0.3 }),
-      lightGreen: new THREE.MeshStandardMaterial({ color: 0x34d399, roughness: 0.35, metalness: 0.3 }),
-      wall: new THREE.MeshStandardMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.25, side: THREE.DoubleSide }),
-      roofSheet: new THREE.MeshStandardMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.30, side: THREE.DoubleSide }),
-      officeWall: new THREE.MeshStandardMaterial({ color: 0xfef3c7, transparent: true, opacity: 0.48, side: THREE.DoubleSide }),
+      floor: new THREE.MeshStandardMaterial({ color: 0xdfe6ee, map: PBR.floorMap, bumpMap: PBR.floorBump, bumpScale: 0.022, roughnessMap: PBR.floorRough, roughness: 0.72, metalness: 0.04, envMapIntensity: 0.24 }),
+      yardFloor: new THREE.MeshStandardMaterial({ color: 0xbec9d6, map: PBR.yardMap, bumpMap: PBR.yardBump, bumpScale: 0.02, roughness: 0.90, metalness: 0.02, envMapIntensity: 0.18 }),
+      steelPlate: new THREE.MeshStandardMaterial({ color: 0x64748b, bumpMap: PBR.diamBump, bumpScale: 0.032, roughness: 0.38, metalness: 0.78, envMapIntensity: 1.0 }),
+      ral7035: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, bumpMap: PBR.paintBump, bumpScale: 0.008, roughness: 0.36, metalness: 0.48, envMapIntensity: 0.85 }),
+      ral5002: new THREE.MeshStandardMaterial({ color: 0x1d4ed8, bumpMap: PBR.paintBump, bumpScale: 0.01, roughness: 0.34, metalness: 0.38, envMapIntensity: 0.85 }),
+      darkSteel: new THREE.MeshStandardMaterial({ color: 0x334155, bumpMap: PBR.paintBump, bumpScale: 0.012, roughness: 0.44, metalness: 0.66, envMapIntensity: 0.9 }),
+      deckBlue: new THREE.MeshStandardMaterial({ color: 0x0369a1, bumpMap: PBR.diamBump, bumpScale: 0.028, roughness: 0.42, metalness: 0.40, envMapIntensity: 0.85 }),
+      inox: new THREE.MeshStandardMaterial({ color: 0xf4f7fb, map: PBR.inoxMap, roughnessMap: PBR.inoxRough, bumpMap: PBR.inoxRough, bumpScale: 0.008, roughness: 0.22, metalness: 0.90, envMapIntensity: 1.18 }),
+      inoxWarm: new THREE.MeshStandardMaterial({ color: 0xdce6f0, map: PBR.inoxMap, roughnessMap: PBR.inoxRough, bumpMap: PBR.inoxRough, bumpScale: 0.008, roughness: 0.28, metalness: 0.80, envMapIntensity: 1.05 }),
+      yellow: new THREE.MeshStandardMaterial({ color: 0xfacc15, bumpMap: PBR.paintBump, bumpScale: 0.008, roughness: 0.30, metalness: 0.12, envMapIntensity: 0.75 }),
+      amberPipe: new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.32, metalness: 0.18, envMapIntensity: 0.8 }),
+      rackOrange: new THREE.MeshStandardMaterial({ color: 0xea580c, bumpMap: PBR.paintBump, bumpScale: 0.01, roughness: 0.40, metalness: 0.28, envMapIntensity: 0.7 }),
+      rackBlue: new THREE.MeshStandardMaterial({ color: 0x1e40af, bumpMap: PBR.paintBump, bumpScale: 0.01, roughness: 0.40, metalness: 0.32, envMapIntensity: 0.75 }),
+      bag: new THREE.MeshStandardMaterial({ color: 0xfefce8, bumpMap: PBR.bagBump, bumpScale: 0.018, roughness: 0.82, envMapIntensity: 0.35 }),
+      bigbag: new THREE.MeshStandardMaterial({ color: 0xffffff, bumpMap: PBR.bagBump, bumpScale: 0.022, roughness: 0.74, envMapIntensity: 0.42 }),
+      powder: new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.88, envMapIntensity: 0.3 }),
+      wood: new THREE.MeshStandardMaterial({ color: 0xd8b08a, map: PBR.woodMap, bumpMap: PBR.woodMap, bumpScale: 0.016, roughness: 0.84, envMapIntensity: 0.32 }),
+      belt: new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.78, bumpMap: PBR.paintBump, bumpScale: 0.014, envMapIntensity: 0.4 }),
+      greenEq: new THREE.MeshStandardMaterial({ color: 0x059669, bumpMap: PBR.paintBump, bumpScale: 0.01, roughness: 0.36, metalness: 0.32, envMapIntensity: 0.8 }),
+      lightGreen: new THREE.MeshStandardMaterial({ color: 0x34d399, bumpMap: PBR.paintBump, bumpScale: 0.008, roughness: 0.34, metalness: 0.28, envMapIntensity: 0.8 }),
+      wall: new THREE.MeshStandardMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.25, side: THREE.DoubleSide, envMapIntensity: 0.4 }),
+      roofSheet: new THREE.MeshStandardMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.30, side: THREE.DoubleSide, metalness: 0.55, roughness: 0.42 }),
+      officeWall: new THREE.MeshStandardMaterial({ color: 0xfef3c7, bumpMap: PBR.paintBump, bumpScale: 0.01, transparent: true, opacity: 0.48, side: THREE.DoubleSide }),
       pvcCeiling: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.30, transparent: true, opacity: 0.82, side: THREE.DoubleSide }),
-      glass: new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45, roughness: 0.1, side: THREE.DoubleSide, depthWrite: false }),
-      redCab: new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.38, metalness: 0.25 }),
-      drywall: new THREE.MeshStandardMaterial({ color: 0xede9fe, roughness: 0.7 }),
-      pvcPipe: new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }),
-      galvPipe: new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.75, roughness: 0.28 }),
+      glass: new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45, roughness: 0.08, metalness: 0.15, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 1.2 }),
+      redCab: new THREE.MeshStandardMaterial({ color: 0xdc2626, bumpMap: PBR.paintBump, bumpScale: 0.01, roughness: 0.36, metalness: 0.28, envMapIntensity: 0.8 }),
+      drywall: new THREE.MeshStandardMaterial({ color: 0xede9fe, bumpMap: PBR.paintBump, bumpScale: 0.01, roughness: 0.72, envMapIntensity: 0.35 }),
+      pvcPipe: new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.28, envMapIntensity: 0.6 }),
+      galvPipe: new THREE.MeshStandardMaterial({ color: 0x94a3b8, map: PBR.inoxMap, roughnessMap: PBR.inoxRough, metalness: 0.78, roughness: 0.28, envMapIntensity: 1.0 }),
       ledGlow: new THREE.MeshBasicMaterial({ color: 0xe0f2fe }),
       ledBeam: new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.14, side: THREE.DoubleSide }),
       skin: new THREE.MeshStandardMaterial({ color: 0xfdba74, roughness: 0.7 }),
@@ -1692,6 +1977,68 @@
       fence: new THREE.MeshStandardMaterial({ color: 0x2563eb, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false }),
       film: new THREE.MeshStandardMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.42, roughness: 0.15, depthWrite: false })
     };
+
+    // Helpers de Geometría Procedural (Big Bag LatheGeometry + Codos TubeGeometry)
+    function createProceduralBigBag(mat, scaleW, scaleH) {
+      const grp = new THREE.Group();
+      const pts = [
+        new THREE.Vector2(0.01, 0.0),
+        new THREE.Vector2(0.42 * scaleW, 0.0),
+        new THREE.Vector2(0.50 * scaleW, 0.18 * scaleH),
+        new THREE.Vector2(0.53 * scaleW, 0.50 * scaleH),
+        new THREE.Vector2(0.48 * scaleW, 0.80 * scaleH),
+        new THREE.Vector2(0.38 * scaleW, 0.94 * scaleH),
+        new THREE.Vector2(0.20 * scaleW, 0.98 * scaleH),
+        new THREE.Vector2(0.18 * scaleW, 1.09 * scaleH),
+        new THREE.Vector2(0.01, 1.09 * scaleH)
+      ];
+      const lathe = new THREE.Mesh(new THREE.LatheGeometry(pts, 20), mat);
+      lathe.castShadow = true; lathe.receiveShadow = true;
+      grp.add(lathe);
+      // 4 asas superiores azules de izaje procedurales
+      for (let i = 0; i < 4; i++) {
+        const ang = Math.PI / 4 + i * Math.PI / 2;
+        const rBase = 0.36 * scaleW;
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(Math.cos(ang - 0.18) * rBase, 0.90 * scaleH, Math.sin(ang - 0.18) * rBase),
+          new THREE.Vector3(Math.cos(ang) * (rBase * 1.12), 1.18 * scaleH, Math.sin(ang) * (rBase * 1.12)),
+          new THREE.Vector3(Math.cos(ang + 0.18) * rBase, 0.90 * scaleH, Math.sin(ang + 0.18) * rBase)
+        ]);
+        grp.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 12, 0.022, 6, false), M.ral5002));
+      }
+      return grp;
+    }
+
+    function addCurvedElbow(parent, p1, pMid, p2, radius, mat) {
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(...p1),
+        new THREE.Vector3(...pMid),
+        new THREE.Vector3(...p2)
+      ]);
+      const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, radius, 12, false), mat);
+      m.castShadow = true;
+      parent.add(m);
+      return m;
+    }
+
+    // Patio exterior procedural bajo el cielo atmosférico
+    const yardFloor = box(130, 0.12, 130, M.yardFloor, 15, -0.24, 5);
+    yardFloor.castShadow = false;
+    scene.add(yardFloor);
+
+    function toggleAtmo(on) {
+      skyMesh.visible = on;
+      yardFloor.visible = on;
+      scene.fog = on ? atmoFog : null;
+      scene.environment = on ? skyEnvTex : null;
+      scene.background = new THREE.Color(0xe6eef6);
+    }
+    function toggleParticles(on) {
+      gpuParticlesGroup.visible = on;
+    }
+    function toggleWaves(on) {
+      waveMeshes.forEach(w => { w.visible = on; });
+    }
 
     const layers = {
       outerWalls: new THREE.Group(),
@@ -1842,8 +2189,8 @@
     // =========================================================================
     const gOffBase = new THREE.Group();
     const yOff = 4.55; // Base inferior 4,47 m -> 17 cm libre encima del portón de 4,30 m!
-    const offSlabMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.65 });
-    const bathWall = new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.55, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
+    const offSlabMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, bumpMap: PBR.floorBump, bumpScale: 0.012, roughness: 0.65, envMapIntensity: 0.4 });
+    const bathWall = new THREE.MeshStandardMaterial({ color: 0xd8ecfa, map: PBR.tileMap, bumpMap: PBR.tileBump, bumpScale: 0.022, roughness: 0.48, transparent: true, opacity: 0.94, side: THREE.DoubleSide, envMapIntensity: 0.28 });
     const offGlassMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.34, roughness: 0.1, side: THREE.DoubleSide, depthWrite: false });
     const deskMat = new THREE.MeshStandardMaterial({ color: 0xdbeafe, roughness: 0.45 });
     const woodDesk = new THREE.MeshStandardMaterial({ color: 0xc28e5c, roughness: 0.6 });
@@ -1860,9 +2207,9 @@
       gOffBase.add(box(0.22, yOff - 0.08, 0.22, M.darkSteel, 4.88, (yOff - 0.08) / 2, cz));
     }
 
-    // Baño Piso 1 (esquina izq. pegado a fachada: X=0.05..1.75, Z=0.05..1.48, techo en Y=2.20, abierto a bodega +X)
-    gOffBase.add(box(1.70, 0.08, 1.43, offSlabMat, 0.90, 2.16, 0.765)); // Techo Baño P1 (cara sup. Y=2.20)
-    gOffBase.add(box(1.70, 2.12, 0.12, bathWall, 0.90, 1.06, 1.42));    // Muro lateral der. (cara ext. Z=1.48)
+    // Baño Piso 1 ampliado bajo toda la rampa de Tramo 1 (Z=0.05..3.62 m) con ExtrudeGeometry procedural
+    gOffBase.add(box(1.70, 0.08, 1.43, offSlabMat, 0.90, 2.16, 0.765)); // Techo plano zona alta (Y=2.16..2.20)
+    gOffBase.add(box(0.71, 2.12, 0.12, bathWall, 1.395, 1.06, 1.42));   // Solo tramo X=1.04..1.75; X=0.05..1.04 ABIERTO hacia rampa!
     gOffBase.add(box(0.12, 2.12, 0.37, bathWall, 1.69, 1.06, 0.235));   // Muro fondo izq. (X=1.63..1.75)
     gOffBase.add(box(0.12, 2.12, 0.36, bathWall, 1.69, 1.06, 1.30));    // Muro fondo der.
     gOffBase.add(box(0.12, 0.14, 0.70, bathWall, 1.69, 2.05, 0.77));    // Dintel puerta
@@ -1876,14 +2223,41 @@
     gOffBase.add(doorP1Pivot);
     gOffBase.add(cyl(0.18, 0.15, 0.42, M.inox, 0.65, 0.21, 0.35));
     gOffBase.add(box(0.45, 0.35, 0.20, M.inox, 0.65, 0.62, 0.18));
-    gOffBase.add(box(0.40, 0.14, 0.36, M.inox, 1.25, 0.84, 0.28));
+    gOffBase.add(box(0.40, 0.14, 0.36, M.inox, 0.42, 0.82, 1.78)); // Lavamanos bajo rampa aprovechada!
+
+    // Pared triangular inclinada procedural extendida hasta el inicio de la rampa (Z=1.48..3.62, X=0.96..1.08)
+    const rampWallShape = new THREE.Shape();
+    rampWallShape.moveTo(0, 0);
+    rampWallShape.lineTo(2.14, 0);
+    rampWallShape.lineTo(2.14, 0.10);
+    rampWallShape.lineTo(0, 2.16);
+    rampWallShape.closePath();
+    const rampWallGeo = new THREE.ExtrudeGeometry(rampWallShape, { depth: 0.12, bevelEnabled: false });
+    const rampWallMesh = new THREE.Mesh(rampWallGeo, bathWall);
+    rampWallMesh.position.set(1.08, 0, 1.48);
+    rampWallMesh.rotation.y = -Math.PI / 2;
+    rampWallMesh.castShadow = true; rampWallMesh.receiveShadow = true;
+    gOffBase.add(rampWallMesh);
+
+    // Losa inclinada / cielorraso bajo peldaños Tramo 1 (X=0.05..1.08, Z=1.48..3.62)
+    const rampSoffitShape = new THREE.Shape();
+    rampSoffitShape.moveTo(0, 2.06);
+    rampSoffitShape.lineTo(2.14, 0.00);
+    rampSoffitShape.lineTo(2.14, 0.14);
+    rampSoffitShape.lineTo(0, 2.20);
+    rampSoffitShape.closePath();
+    const rampSoffitGeo = new THREE.ExtrudeGeometry(rampSoffitShape, { depth: 1.03, bevelEnabled: false });
+    const rampSoffitMesh = new THREE.Mesh(rampSoffitGeo, offSlabMat);
+    rampSoffitMesh.position.set(1.08, 0, 1.48);
+    rampSoffitMesh.rotation.y = -Math.PI / 2;
+    rampSoffitMesh.castShadow = true; rampSoffitMesh.receiveShadow = true;
+    gOffBase.add(rampSoffitMesh);
 
     // Escalera real: Tramo 1 sube hasta techo Baño P1 -> pasillo recto hasta columna esquina (4.88,0.22) -> Tramo 2 sube derecho a la rejita
     // Tramo 1: 10 peldaños pegados a fachada (X=0.12..1.02, Z=3.62 -> 1.48, Y=0.00 -> 2.20)
     for (let i = 0; i < 10; i++) {
       gOffBase.add(box(0.90, 0.22, 0.214, stMat, 0.57, 0.11 + i * 0.22, 3.513 - i * 0.214));
     }
-    gOffBase.add(box(0.08, 2.12, 0.08, M.darkSteel, 0.98, 1.06, 1.52)); // Paral de apoyo llegada a Baño P1
     // Huella de paso sobre techo Baño P1 (giro en esquina frontal-izq.) + pasillo recto (Z=0.08..1.03) hasta columna esquina
     gOffBase.add(box(0.92, 0.03, 1.40, stMat, 0.57, 2.215, 0.78));
     gOffBase.add(box(0.72, 0.03, 0.95, stMat, 1.39, 2.215, 0.555));
@@ -2015,13 +2389,24 @@
     }
     registerItem(g33, 'edt_3_3', '3.3a', 'EDT 3.3a/b · 6 Reflectores LED Bodega Cota', 'Suministro e instalación eléctrica de 6 reflectores LED industriales de alto flujo sobre nave principal.', [15.0, 9.5, 15.0], [17.5, 7.0, 5.0], '<b>3.3</b> 6 Reflectores LED', 'civil');
 
-    // EDT 3.4a / 3.4b — Cuarto Herramientas Drywall doble cara (R-07, obligatorio)
+    // EDT 3.4a / 3.4b — Cuarto Herramientas Drywall doble cara (R-07) + Isotanque IBC con Ondas Derivadas (Aceite Vegetal)
     const g34 = getEdtGroup('3.4a');
     g34.add(box(2.35, 2.44, 1.30, M.drywall, 25.6, 1.22, 0.68));
     g34.add(box(0.95, 2.05, 0.06, M.ral5002, 25.2, 1.025, 1.34));
-    g34.add(box(1.02, 1.12, 1.02, M.pvcPipe, 26.15, 3.05, 0.68));
+    // Isotanque IBC translúcido con jaula metálica y superficie de aceite animada por Derived-Wave GLSL
+    const ibcShellMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.28, roughness: 0.15, depthWrite: false });
+    g34.add(box(1.02, 1.12, 1.02, ibcShellMat, 26.15, 3.05, 0.68));
+    g34.add(box(1.05, 1.14, 1.05, new THREE.MeshBasicMaterial({ color: 0x64748b, wireframe: true }), 26.15, 3.05, 0.68));
+    g34.add(box(0.92, 0.62, 0.92, new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.86 }), 26.15, 2.82, 0.68));
+    const oilWaveMat = createDerivedWaveMaterial(0xf59e0b, 0xfffbeb, 0.032, 7.5, 2.2, 0.96);
+    const oilWaveGeo = new THREE.PlaneGeometry(0.92, 0.92, 14, 14);
+    oilWaveGeo.rotateX(-Math.PI / 2);
+    const oilWaveMesh = new THREE.Mesh(oilWaveGeo, oilWaveMat);
+    oilWaveMesh.position.set(26.15, 3.15, 0.68);
+    g34.add(oilWaveMesh);
+    waveMeshes.push(oilWaveMesh);
     g34.add(cyl(0.26, 0.26, 0.92, M.ral5002, 24.95, 2.80, 0.68, 0, Math.PI / 2));
-    registerItem(g34, 'edt_3_4', '3.4a', 'EDT 3.4a/b · Cuarto Herramientas Drywall (R-07)', 'Cuarto hermético en Drywall doble cara (2,40×1,30 m) + Compresor + Isotanque. Obligatorio en las 5 opciones.', [22.0, 5.8, 5.8], [25.6, 3.7, 0.68], '<b>3.4</b> Cuarto Drywall R-07', 'civil');
+    registerItem(g34, 'edt_3_4', '3.4a', 'EDT 3.4a/b · Cuarto Herramientas Drywall (R-07)', 'Cuarto hermético en Drywall doble cara (2,40×1,30 m) + Compresor + Isotanque IBC con nivel de aceite animado (Derived Waves).', [22.0, 5.8, 5.8], [25.6, 3.7, 0.68], '<b>3.4</b> Cuarto Drywall R-07', 'civil');
 
     // =========================================================================
     // ETAPA 2: CAP. 1 — RACKS (1.2) Y EQUIPOS PESADOS (1.7)
@@ -2258,16 +2643,22 @@
     g15.add(gOp);
     registerItem(g15, 'edt_1_5', '1.5', 'EDT 1.5 · Mezcladora 1.600 kg (90 cm exp.) + Tolvas', 'Overhaul y montaje de Mezcladora horizontal empotrada en Tolva B (90 cm sobre plataforma) + Tolva A.', [20.5, 8.6, 13.5], [xTB, yPlat + 1.1, zTB], '<b>1.5</b> Mezcladora (90cm)', 'edt');
 
-    // EDT 4.3 — Tolva de Relleno Mezcladora 1,25×1,04 m Inox (Op1/Op2)
+    // EDT 4.3 — Tolva de Relleno Mezcladora 1,25×1,04 m Inox + lecho de premezcla con Derived Waves
     const g43 = getEdtGroup('4.3');
     const hopperFill = new THREE.Mesh(new THREE.ConeGeometry(0.74, 0.36, 4), M.inox);
     hopperFill.position.set(xTB, yPlat + 1.10, zTB); hopperFill.rotation.set(Math.PI, Math.PI / 4, 0);
     g43.add(hopperFill);
     g43.add(box(1.04, 0.20, 1.25, M.inoxWarm, xTB, yPlat + 1.36, zTB));
     g43.add(box(0.92, 0.03, 1.12, M.powder, xTB, yPlat + 1.42, zTB));
-    registerItem(g43, 'edt_4_3', '4.3', 'EDT 4.3 · Tolva de Relleno Mezcladora Inox', 'Tolva superior 1,25×1,04 m en Acero Inox con cortina y malla de seguridad. Incluida en Op1 y Op2.', [20.2, 8.2, 12.2], [xTB, yPlat + 1.65, zTB], '<b>4.3</b> Tolva Dosis Inox', 'edt');
+    const powderWaveMat = createDerivedWaveMaterial(0xfacc15, 0xffffff, 0.022, 9.0, 3.1, 0.98);
+    const pWave43Geo = new THREE.PlaneGeometry(0.92, 1.12, 14, 14); pWave43Geo.rotateX(-Math.PI / 2);
+    const pWave43 = new THREE.Mesh(pWave43Geo, powderWaveMat);
+    pWave43.position.set(xTB, yPlat + 1.45, zTB);
+    g43.add(pWave43);
+    waveMeshes.push(pWave43);
+    registerItem(g43, 'edt_4_3', '4.3', 'EDT 4.3 · Tolva de Relleno Mezcladora Inox', 'Tolva superior 1,25×1,04 m en Acero Inox con cortina, malla y simulación de lecho vibrante (Derived Waves).', [20.2, 8.2, 12.2], [xTB, yPlat + 1.65, zTB], '<b>4.3</b> Tolva Dosis Inox', 'edt');
 
-    // EDT 4.4 — Red Superior Aspiración de Polvos Ø6" + Capturador Compacto (Op1/Op2)
+    // EDT 4.4 — Red Superior Aspiración de Polvos Ø6" + Codos Curvos Procedurales (TubeGeometry) + Capturador Compacto
     const g44 = getEdtGroup('4.4');
     const xEx = 29.25, zEx = 9.15;
     for (let dx of [-0.36, 0.36]) for (let dz of [-0.36, 0.36]) {
@@ -2277,13 +2668,17 @@
     g44.add(cyl(0.38, 0.10, 0.65, M.greenEq, xEx, 0.85, zEx));
     g44.add(cyl(0.38, 0.38, 1.25, M.greenEq, xEx, 1.80, zEx));
     g44.add(box(0.45, 0.42, 0.38, M.ral5002, xEx, 2.64, zEx));
-    g44.add(cyl(0.065, 0.065, 4.1, M.galvPipe, xEx, 4.85, zEx));
-    g44.add(cyl(0.065, 0.065, 5.4, M.galvPipe, 26.6, 6.85, zEx, 0, Math.PI / 2));
-    g44.add(cyl(0.06, 0.06, 1.7, M.galvPipe, xTB, 6.85, 8.30, Math.PI / 2, 0));
-    g44.add(cyl(0.06, 0.06, 1.05, M.galvPipe, xTB, 6.32, zTB));
-    g44.add(cyl(0.055, 0.055, 2.70, M.galvPipe, xTA + 0.35, 6.85, 6.10, Math.PI / 2, 0));
-    g44.add(cyl(0.055, 0.055, 1.50, M.galvPipe, xTA + 0.35, 6.10, zTA));
-    registerItem(g44, 'edt_4_4', '4.4', 'EDT 4.4 · Red Aspiración Polvos Ø6" + Capturador', 'Capturador de polvos compacto en esquina trasera derecha (X=29,25, Z=9,15) + ductería superior Ø6". Incluido en Op1 y Op2.', [24.2, 6.2, 6.0], [xEx, 2.5, zEx], '<b>4.4</b> Aspiración Ø6"', 'edt');
+    g44.add(cyl(0.065, 0.065, 3.7, M.galvPipe, xEx, 4.65, zEx));
+    addCurvedElbow(g44, [xEx, 6.48, zEx], [xEx - 0.12, 6.82, zEx], [xEx - 0.45, 6.85, zEx], 0.065, M.galvPipe);
+    g44.add(cyl(0.065, 0.065, 5.05, M.galvPipe, 26.35, 6.85, zEx, 0, Math.PI / 2));
+    addCurvedElbow(g44, [23.82, 6.85, zEx], [23.45, 6.85, zEx - 0.12], [xTB, 6.85, zEx - 0.42], 0.062, M.galvPipe);
+    g44.add(cyl(0.06, 0.06, 1.20, M.galvPipe, xTB, 6.85, 8.15, Math.PI / 2, 0));
+    addCurvedElbow(g44, [xTB, 6.85, 7.55], [xTB, 6.82, 7.30], [xTB, 6.56, zTB], 0.06, M.galvPipe);
+    g44.add(cyl(0.06, 0.06, 0.80, M.galvPipe, xTB, 6.18, zTB));
+    g44.add(cyl(0.055, 0.055, 2.40, M.galvPipe, xTA + 0.35, 6.85, 6.25, Math.PI / 2, 0));
+    addCurvedElbow(g44, [xTA + 0.35, 6.85, 5.05], [xTA + 0.35, 6.82, 4.82], [xTA + 0.35, 6.58, zTA], 0.055, M.galvPipe);
+    g44.add(cyl(0.055, 0.055, 1.25, M.galvPipe, xTA + 0.35, 5.98, zTA));
+    registerItem(g44, 'edt_4_4', '4.4', 'EDT 4.4 · Red Aspiración Polvos Ø6" + Capturador', 'Capturador de polvos compacto en esquina trasera derecha (X=29,25, Z=9,15) + ductería superior Ø6" con codos curvos procedurales.', [24.2, 6.2, 6.0], [xEx, 2.5, zEx], '<b>4.4</b> Aspiración Ø6"', 'edt');
 
     // EDT 4.5a/b — 5 Lámparas Herméticas LED IP65 bajo Torre (2 Norte ocultas en Op2)
     const g45 = getEdtGroup('4.5a');
@@ -2304,10 +2699,13 @@
     g41Cab.add(box(0.48, 1.46, 0.04, M.redCab, 21.38, yPlat + 0.83, 4.45));
     g41Cab.add(box(0.48, 1.46, 0.04, M.ral5002, 21.92, yPlat + 0.83, 4.45));
     g41.add(g41Cab);
-    g41.add(cyl(0.045, 0.045, 5.2, M.redCab, 9.0, 4.4, 0.35));
-    g41.add(cyl(0.045, 0.045, 12.65, M.redCab, 15.32, 6.95, 0.35, 0, Math.PI / 2));
-    g41.add(cyl(0.045, 0.045, 3.90, M.redCab, 21.65, 6.95, 2.30, Math.PI / 2, 0));
-    g41.add(cyl(0.045, 0.045, 1.35, M.redCab, 21.65, 6.28, 4.22));
+    g41.add(cyl(0.045, 0.045, 4.85, M.redCab, 9.0, 4.22, 0.35));
+    addCurvedElbow(g41, [9.0, 6.62, 0.35], [9.10, 6.92, 0.35], [9.42, 6.95, 0.35], 0.045, M.redCab);
+    g41.add(cyl(0.045, 0.045, 11.88, M.redCab, 15.36, 6.95, 0.35, 0, Math.PI / 2));
+    addCurvedElbow(g41, [21.28, 6.95, 0.35], [21.60, 6.95, 0.45], [21.65, 6.95, 0.78], 0.045, M.redCab);
+    g41.add(cyl(0.045, 0.045, 3.10, M.redCab, 21.65, 6.95, 2.32, Math.PI / 2, 0));
+    addCurvedElbow(g41, [21.65, 6.95, 3.87], [21.65, 6.92, 4.18], [21.65, 6.60, 4.22], 0.045, M.redCab);
+    g41.add(cyl(0.045, 0.045, 0.85, M.redCab, 21.65, 6.20, 4.22));
     registerItem(g41, 'edt_4_1', '4.1', 'EDT 4.1 / 6.1 · Red Eléctrica + Tablero T-MZ + Control', 'Instalación eléctrica de potencia, puente aéreo desde Gabinete hasta Tablero T-MZ (Norte P2) y cableado de sensores.', [17.5, 7.0, 1.8], [21.65, yPlat + 1.5, 4.22], '<b>4.1/6.1</b> Tablero T-MZ', 'net');
     focusMap['EDT_6.1'] = focusMap['edt_4_1'];
 
@@ -2343,6 +2741,11 @@
     g711.add(miniHopper);
     g711.add(box(1.14, 0.30, 1.14, M.lightGreen, xTA, yPlat + 0.78, zTA));
     g711.add(box(1.00, 0.04, 1.00, M.powder, xTA, yPlat + 0.90, zTA));
+    const pWave711Geo = new THREE.PlaneGeometry(0.98, 0.98, 12, 12); pWave711Geo.rotateX(-Math.PI / 2);
+    const pWave711 = new THREE.Mesh(pWave711Geo, powderWaveMat);
+    pWave711.position.set(xTA, yPlat + 0.93, zTA);
+    g711.add(pWave711);
+    waveMeshes.push(pWave711);
     registerItem(g711, 'edt_7_1_1', '7.1.1', 'EDT 7.1.1 · Mini-Tolva Reempaque Big Bag (H=90 cm)', 'Tolva superior verde de reempaque sobre Tolva A con extracción de polvos. Incluida en Opción 1.', [18.8, 6.8, 2.0], [xTA, yPlat + 1.0, zTA], '<b>7.1.1</b> Mini-Tolva 90cm', 'edt');
 
     // EDT 7.1.2 / 7.1.3 — Ensacadora 25 kg (coordenadas LOCALES: se ubica bajo Mezcladora en Op1/Op2 y bajo Tolva B en Op3/Op4/Op5!)
@@ -2372,7 +2775,8 @@
       g721.add(box(0.08, 2.76, 0.08, M.inox, bbx + dx, 1.38, bbz + dz));
     }
     g721.add(box(1.48, 0.10, 1.48, M.greenEq, bbx, 2.76, bbz));
-    const bbBody = box(0.90, 1.15, 0.90, M.bigbag, bbx, 1.15, bbz);
+    const bbBody = createProceduralBigBag(M.bigbag, 0.94, 1.15);
+    bbBody.position.set(bbx, 0.56, bbz);
     g721.add(bbBody);
     g721.add(box(1.12, 0.13, 1.08, M.wood, bbx, 0.48, bbz));
     g721.add(box(1.36, 0.18, 1.36, M.amberPipe, bbx, 0.24, bbz));
@@ -2411,16 +2815,37 @@
     g47.add(box(0.36, 0.28, 0.42, bypassBoxMat, 23.35, 2.34, 7.36));
     g47.add(box(0.26, 0.20, 0.08, cleanDoorMat, 23.35, 2.34, 7.60));
 
-    // Tubo sinfín inclinado Inox 304 (r=0.105m -> Ø8") desde P1(23.35,2.38,7.45) hasta P2(23.85,4.52,4.75)
+    // Tubo sinfín inclinado Inox 304 (r=0.105m -> Ø8") con ventana de inspección y HÉLICE PROCEDURAL giratoria
     const pAuger1 = new THREE.Vector3(23.35, 2.38, 7.45);
     const pAuger2 = new THREE.Vector3(23.85, 4.52, 4.75);
     const augerDir = pAuger2.clone().sub(pAuger1);
     const augerLen = augerDir.length();
-    const augerMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, augerLen, 20), M.inox);
+    const augerDirN = augerDir.clone().normalize();
+    const augerShellMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, map: PBR.inoxMap, roughness: 0.22, metalness: 0.72, transparent: true, opacity: 0.36, side: THREE.DoubleSide, depthWrite: false });
+    const augerMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.112, 0.112, augerLen, 20, 1, true), augerShellMat);
     augerMesh.position.copy(pAuger1).add(pAuger2).multiplyScalar(0.5);
-    augerMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), augerDir.clone().normalize());
-    augerMesh.castShadow = true; augerMesh.receiveShadow = true;
+    augerMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), augerDirN);
     g47.add(augerMesh);
+    // Collarines opacos en extremos + Hélice 3D procedural giratoria en el interior
+    const augerHelixGrp = new THREE.Group();
+    augerHelixGrp.position.copy(pAuger1).add(pAuger2).multiplyScalar(0.5);
+    augerHelixGrp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), augerDirN);
+    const augerSpin = new THREE.Group();
+    augerSpin.add(new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, augerLen - 0.1, 12), M.darkSteel));
+    const helixPts = [];
+    const turns = 11, hSegs = 120;
+    for (let i = 0; i <= hSegs; i++) {
+      const f = i / hSegs;
+      const ang = f * turns * Math.PI * 2;
+      const yy = (f - 0.5) * (augerLen - 0.18);
+      helixPts.push(new THREE.Vector3(Math.cos(ang) * 0.078, yy, Math.sin(ang) * 0.078));
+    }
+    const helixCurve = new THREE.CatmullRomCurve3(helixPts);
+    const helixMesh = new THREE.Mesh(new THREE.TubeGeometry(helixCurve, 130, 0.017, 6, false), M.inox);
+    helixMesh.castShadow = true;
+    augerSpin.add(helixMesh);
+    augerHelixGrp.add(augerSpin);
+    g47.add(augerHelixGrp);
 
     // Motorreductor superior azul + guarda amarilla + chute vertical hacia Tolva A
     g47.add(box(0.38, 0.36, 0.42, M.ral5002, xTA, 4.75, 4.65));
@@ -2464,7 +2889,8 @@
     }
     g731.add(box(1.74, 0.10, 1.68, M.ral7035, bbx, 3.30, bbz));
     g731.add(box(1.05, 0.68, 1.05, M.ral7035, bbx, 2.84, bbz));
-    const bbEnBody = box(0.90, 1.15, 0.90, M.bigbag, bbx, 1.22, bbz);
+    const bbEnBody = createProceduralBigBag(M.bigbag, 0.94, 1.15);
+    bbEnBody.position.set(bbx, 0.64, bbz);
     g731.add(bbEnBody);
     g731.add(box(1.12, 0.13, 1.06, M.wood, bbx, 0.56, bbz));
     g731.add(box(1.48, 0.44, 1.35, M.darkSteel, bbx, 0.22, bbz));
@@ -2519,6 +2945,153 @@
       animSacks.push(sb);
     }
     registerItem(g732, 'edt_7_3_2', '7.3.2', 'EDT 7.3.2 · Tren Automático ENESVAL (496,8k € EXW)', '2×BSB + Colocador Doble Boca (216k €) + Cinta/Fischbein/Vuelca 90° (61,1k €) + Paletizador PFT-900.1 (141,9k €) + Enfardadora ENF-500 (42,8k €).', [12.5, 9.5, 16.5], [13.5, 2.2, zs], '<b>7.3.2</b> Tren ENESVAL 496,8k€', 'enesval');
+
+    // =========================================================================
+    // PILAR 5: GPU PARTICLES (SIMULACIÓN 100 % EN VERTEX SHADER GLSL)
+    // =========================================================================
+    const gpuParticlesGroup = new THREE.Group();
+    scene.add(gpuParticlesGroup);
+    const particleTimeUniform = { value: 0 };
+
+    function makeSeededArray(count, dims, fn) {
+      const arr = new Float32Array(count * dims);
+      for (let i = 0; i < count; i++) fn(arr, i);
+      return arr;
+    }
+
+    // 1. Flujo Granular en Empaque (Ensacadora y Big Bag)
+    function createDropStreamParticles(count, colorHex, pSize, heightSpan, spread) {
+      const geo = new THREE.BufferGeometry();
+      const pos = new Float32Array(count * 3);
+      const aSeed = makeSeededArray(count, 3, (a, i) => {
+        a[i * 3] = Math.random();
+        a[i * 3 + 1] = Math.random();
+        a[i * 3 + 2] = Math.random();
+      });
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('aSeed', new THREE.BufferAttribute(aSeed, 3));
+      const mat = new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false,
+        uniforms: {
+          uTime: particleTimeUniform,
+          uColor: { value: new THREE.Color(colorHex) },
+          uSize: { value: pSize },
+          uHeight: { value: heightSpan },
+          uSpread: { value: spread }
+        },
+        vertexShader: `
+          attribute vec3 aSeed;
+          uniform float uTime, uSize, uHeight, uSpread;
+          varying float vAlpha;
+          void main() {
+            float life = fract(aSeed.x + uTime * (0.45 + aSeed.y * 0.35));
+            float ang = aSeed.z * 6.28318 + uTime * 2.0;
+            float r = sqrt(aSeed.y) * uSpread * (0.35 + life * 1.15);
+            vec3 p = vec3(cos(ang) * r, -life * uHeight, sin(ang) * r);
+            vAlpha = smoothstep(0.0, 0.12, life) * (1.0 - smoothstep(0.75, 1.0, life));
+            vec4 mv = modelViewMatrix * vec4(p, 1.0);
+            gl_Position = projectionMatrix * mv;
+            gl_PointSize = uSize * (28.0 / max(-mv.z, 1.0));
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uColor;
+          varying float vAlpha;
+          void main() {
+            float d = length(gl_PointCoord - vec2(0.5));
+            if (d > 0.5) discard;
+            float g = smoothstep(0.5, 0.05, d);
+            gl_FragColor = vec4(uColor, g * vAlpha * 0.85);
+          }
+        `
+      });
+      return new THREE.Points(geo, mat);
+    }
+    const pFlowPts = createDropStreamParticles(420, 0xfde047, 1.85, 1.35, 0.14);
+    pFlowPts.position.set(xTA, 2.55, zTA);
+    gpuParticlesGroup.add(pFlowPts);
+
+    const pBBFlowPts = createDropStreamParticles(280, 0xfef08a, 2.0, 1.15, 0.22);
+    pBBFlowPts.position.set(bbx, 2.75, bbz);
+    gpuParticlesGroup.add(pBBFlowPts);
+
+    // 2. Flujo Helicoidal GPU dentro del Sinfín A->B (Op3)
+    const pAugerGeo = new THREE.BufferGeometry();
+    pAugerGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(360 * 3), 3));
+    pAugerGeo.setAttribute('aSeed', new THREE.BufferAttribute(makeSeededArray(360, 3, (a, i) => {
+      a[i * 3] = Math.random(); a[i * 3 + 1] = Math.random(); a[i * 3 + 2] = Math.random();
+    }), 3));
+    const pAugerMat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false,
+      uniforms: { uTime: particleTimeUniform, uP1: { value: pAuger1 }, uP2: { value: pAuger2 } },
+      vertexShader: `
+        attribute vec3 aSeed;
+        uniform float uTime;
+        uniform vec3 uP1, uP2;
+        varying float vAlpha;
+        void main() {
+          float t = fract(aSeed.x + uTime * (0.28 + aSeed.y * 0.08));
+          vec3 axis = normalize(uP2 - uP1);
+          vec3 side = normalize(cross(axis, vec3(0.0, 1.0, 0.0)));
+          vec3 upv = cross(side, axis);
+          float ang = t * 11.0 * 6.28318 + aSeed.z * 6.28318;
+          float rad = 0.048 + aSeed.y * 0.032;
+          vec3 p = mix(uP1, uP2, t) + (side * cos(ang) + upv * sin(ang)) * rad;
+          vAlpha = smoothstep(0.0, 0.08, t) * (1.0 - smoothstep(0.9, 1.0, t));
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_Position = projectionMatrix * mv;
+          gl_PointSize = 2.0 * (28.0 / max(-mv.z, 1.0));
+        }
+      `,
+      fragmentShader: `
+        varying float vAlpha;
+        void main() {
+          float d = length(gl_PointCoord - vec2(0.5));
+          if (d > 0.5) discard;
+          gl_FragColor = vec4(vec3(0.20, 0.92, 0.58), smoothstep(0.5, 0.05, d) * vAlpha * 0.9);
+        }
+      `
+    });
+    const pAugerPts = new THREE.Points(pAugerGeo, pAugerMat);
+    gpuParticlesGroup.add(pAugerPts);
+
+    // 3. Motas ambientales de luz solar + polvo suspendido en bodega (450 partículas GPU)
+    const pDustGeo = new THREE.BufferGeometry();
+    pDustGeo.setAttribute('position', new THREE.BufferAttribute(makeSeededArray(450, 3, (a, i) => {
+      a[i * 3] = 2.0 + Math.random() * 27.0;
+      a[i * 3 + 1] = 0.6 + Math.random() * 6.2;
+      a[i * 3 + 2] = 0.6 + Math.random() * 8.8;
+    }), 3));
+    pDustGeo.setAttribute('aPhase', new THREE.BufferAttribute(makeSeededArray(450, 1, (a, i) => { a[i] = Math.random() * 6.28318; }), 1));
+    const pDustMat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false,
+      uniforms: { uTime: particleTimeUniform },
+      vertexShader: `
+        attribute float aPhase;
+        uniform float uTime;
+        varying float vAlpha;
+        void main() {
+          vec3 p = position;
+          p.x += sin(uTime * 0.25 + aPhase) * 0.35;
+          p.y += sin(uTime * 0.38 + aPhase * 1.7) * 0.22;
+          p.z += cos(uTime * 0.21 + aPhase * 1.3) * 0.28;
+          vAlpha = 0.28 + 0.22 * sin(uTime * 0.8 + aPhase);
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_Position = projectionMatrix * mv;
+          gl_PointSize = 1.65 * (24.0 / max(-mv.z, 1.0));
+        }
+      `,
+      fragmentShader: `
+        varying float vAlpha;
+        void main() {
+          float d = length(gl_PointCoord - vec2(0.5));
+          if (d > 0.5) discard;
+          gl_FragColor = vec4(vec3(1.0, 0.96, 0.84), smoothstep(0.5, 0.0, d) * vAlpha);
+        }
+      `
+    });
+    const pDustPts = new THREE.Points(pDustGeo, pDustMat);
+    gpuParticlesGroup.add(pDustPts);
 
     // Mapeo de visibilidad de cada grupo 3D respecto a su código EDT, etapa y capa
     const GROUP_RULES = [
@@ -2784,6 +3357,13 @@
         rule.group.visible = inc && (currentStage >= stageReq) && layerOn;
       });
 
+      // Sincronizar partículas GPU con los equipos activos
+      pFlowPts.visible = g712.visible && currentStage >= 6;
+      pFlowPts.position.set(isDirectMix ? xTB - 0.15 : xTA - 0.15, 2.65, isDirectMix ? zTB : zTA);
+      pBBFlowPts.visible = (g721.visible || g731.visible) && currentStage >= 6;
+      pAugerPts.visible = g47.visible && currentStage >= 6;
+      pDustPts.visible = currentStage >= 1;
+
       // 2. Calcular totales y acumulado por etapa
       let totalBase = 0, totalIva = 0, totalConIva = 0;
       let execBase = 0;
@@ -2881,15 +3461,18 @@
       }
 
       if (animOn && currentStage >= 6) {
+        waveTimeUniform.value = clock;
+        particleTimeUniform.value = clock;
         if (g712.visible) {
           simOutSacks.forEach((s, idx) => {
             const cycle = ((clock * 0.55 + idx * 0.33) % 1);
             s.position.x = -3.15 - cycle * 2.55;
           });
         }
-        if (g721.visible) bbBody.scale.y = 0.94 + 0.06 * Math.sin(clock * 2.2);
-        if (g731.visible) bbEnBody.scale.y = 0.94 + 0.06 * Math.sin(clock * 2.2);
+        if (g721.visible) bbBody.scale.y = 0.96 + 0.04 * Math.sin(clock * 2.2);
+        if (g731.visible) bbEnBody.scale.y = 0.96 + 0.04 * Math.sin(clock * 2.2);
         if (g47.visible) {
+          augerSpin.rotation.y += 0.09;
           const cyc = (Math.sin(clock * 2.0) * 0.5 + 0.5);
           sensorLedB.scale.setScalar(0.95 + 0.25 * cyc);
           sensorLedALow.scale.setScalar(cyc < 0.5 ? 1.35 : 0.85);
@@ -2943,6 +3526,8 @@
       else if (v === 'oficinas') { camera.position.set(11.8, 9.2, 12.6); controls.target.set(2.5, 4.2, 5.0); }
       else if (v === 'oficinas_top') { camera.position.set(2.8, 13.8, 3.6); controls.target.set(2.4, 2.8, 2.9); }
       else if (v === 'oficinas_u') { camera.position.set(8.6, 10.2, 2.8); controls.target.set(2.1, 3.2, 2.3); }
+      else if (v === 'bano_rampa') { camera.position.set(-6.2, 3.6, 6.8); controls.target.set(0.9, 1.2, 2.2); }
+      else if (v === 'bano_rampa_int') { camera.position.set(5.2, 2.6, 4.6); controls.target.set(1.0, 1.1, 2.1); }
       else if (v === 'fachada') { camera.position.set(-10.5, 5.8, 12.2); controls.target.set(1.5, 3.6, 4.8); }
       else if (v === 'tapas') { camera.position.set(13.8, 2.2, 3.8); controls.target.set(12.4, 0.05, 0.62); }
       else if (v === 'empaque') { camera.position.set(13.5, 5.6, 13.2); controls.target.set(20.6, 1.8, 6.8); }
