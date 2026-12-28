@@ -193,7 +193,6 @@
     <button class="rbtn mode" id="rm-Op3" onclick="setOption('Op3')">Op 3</button>
     <button class="rbtn mode" id="rm-Op4A" onclick="setOption('Op4A')">Op 4A</button>
     <button class="rbtn mode" id="rm-Op4B" onclick="setOption('Op4B')">Op 4B*</button>
-    <button class="rbtn mode" id="rm-Op5A" onclick="setOption('Op5A')">Op 5A Bypass</button>
     <button class="rbtn mode" id="rm-Op5B" onclick="setOption('Op5B')">Op 5B Sinfín</button>
   </div>
 
@@ -213,7 +212,6 @@
       <button class="mbtn" id="m-Op3" onclick="setOption('Op3')">Op 3 · Intermedia ($81,7M)</button>
       <button class="mbtn" id="m-Op4A" onclick="setOption('Op4A')">Op 4A · Base Amp. ($70M)</button>
       <button class="mbtn" id="m-Op4B" onclick="setOption('Op4B')">Op 4B* · Mínima ($37,8M)</button>
-      <button class="mbtn" id="m-Op5A" onclick="setOption('Op5A')" style="color:#7dd3fc;">Op 5A · Bypass ($88,5M)</button>
       <button class="mbtn" id="m-Op5B" onclick="setOption('Op5B')" style="color:#6ee7b7;">Op 5B · Sinfín Trasp. ($98,7M)</button>
     </div>
 
@@ -2223,12 +2221,15 @@
     // MOTOR DE OPCIONES Y SECUENCIA CONSTRUCTIVA (TIMELINE EDT)
     // =========================================================================
     function setOption(op) {
+      if (op === 'Op5A') op = 'Op5B';
       currentOption = op;
-      ['Op1', 'Op2', 'Op3', 'Op4A', 'Op4B', 'Op5A', 'Op5B'].forEach(o => {
-        document.getElementById('m-' + o).classList.toggle('active', o === op);
-        document.getElementById('rm-' + o).classList.toggle('active', o === op);
+      ['Op1', 'Op2', 'Op3', 'Op4A', 'Op4B', 'Op5B'].forEach(o => {
+        const mEl = document.getElementById('m-' + o);
+        const rmEl = document.getElementById('rm-' + o);
+        if (mEl) mEl.classList.toggle('active', o === op);
+        if (rmEl) rmEl.classList.toggle('active', o === op);
       });
-      document.getElementById('op3-oil-box').style.display = (op === 'Op3' || op === 'Op5A' || op === 'Op5B') ? 'block' : 'none';
+      document.getElementById('op3-oil-box').style.display = (op === 'Op3' || op === 'Op5B') ? 'block' : 'none';
       refreshScene();
     }
 
