@@ -6,162 +6,164 @@
   <title>Visor CAD 3D — Planta NOVAMIX (Mezcladora Empotrada 90cm, Escalera Caracol, Pantógrafo y Propuesta ENESVAL)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: #0b1120; color: #f8fafc; }
+    html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif; background: #e6eef6; color: #0f172a; }
     #canvas-wrap { position: fixed; inset: 0; }
     #labels-wrap { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 10; }
 
     .lbl3d {
       position: absolute; transform: translate(-50%, -100%);
-      background: rgba(15, 23, 42, 0.90); color: #f8fafc;
-      border: 1px solid #475569; border-radius: 5px; padding: 2px 6px;
-      font-size: 9.8px; font-weight: 800; white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.45); pointer-events: auto; cursor: pointer;
+      background: rgba(255, 255, 255, 0.94); color: #0f172a;
+      border: 1.5px solid #0f172a; border-radius: 7px; padding: 3px 7px;
+      font-size: 10.6px; font-weight: 800; white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16); pointer-events: auto; cursor: pointer;
       transition: transform 0.1s;
     }
-    .lbl3d:hover { transform: translate(-50%, -105%) scale(1.06); z-index: 15; border-color: #fde047; }
-    .lbl3d.rack { background: rgba(154, 52, 18, 0.88); border-color: #fb923c; font-size: 8.8px; padding: 1px 4px; }
-    .lbl3d.enesval { background: rgba(30, 58, 138, 0.92); border-color: #60a5fa; }
-    .lbl3d.enesval b { color: #fde047; }
-    .lbl3d.torre { background: rgba(6, 78, 59, 0.94); border-color: #34d399; color: #ecfdf5; }
-    .lbl3d.torre b { color: #fde047; }
+    .lbl3d:hover { transform: translate(-50%, -105%) scale(1.06); z-index: 15; border-color: #1a73e8; background: #ffffff; }
+    .lbl3d.rack { background: #fff7ed; border-color: #c2410c; color: #7c2d12; font-size: 9.4px; padding: 1.5px 5px; }
+    .lbl3d.enesval { background: #eff6ff; border-color: #1e40af; color: #1e3a8a; }
+    .lbl3d.enesval b { color: #1d4ed8; }
+    .lbl3d.torre { background: #ecfdf5; border-color: #065f46; color: #064e3b; }
+    .lbl3d.torre b { color: #047857; }
 
-    /* Barra superior */
+    /* Barra superior — Estilo claro Google/iOS con contorno oscuro */
     .topbar {
       position: fixed; top: 8px; left: 8px; right: 8px; z-index: 30;
       display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
-      background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(8px);
-      border: 1px solid #334155; border-radius: 10px; padding: 6px 11px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(14px);
+      border: 1.8px solid #0f172a; border-radius: 12px; padding: 7px 12px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
     }
-    .brand .kicker { font-size: 9px; font-weight: 800; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.5px; }
-    .brand h1 { font-size: 12.5px; font-weight: 900; color: #ffffff; }
+    .brand .kicker { font-size: 9.8px; font-weight: 800; color: #1d4ed8; text-transform: uppercase; letter-spacing: 0.4px; }
+    .brand h1 { font-size: 13.5px; font-weight: 900; color: #0f172a; }
 
-    .mode-switch { display: flex; gap: 3px; background: #0f172a; padding: 3px; border-radius: 7px; border: 1px solid #334155; }
+    .mode-switch { display: flex; gap: 3px; background: #eef2f7; padding: 3px; border-radius: 9px; border: 1.4px solid #334155; }
     .mbtn {
-      border: none; background: transparent; color: #94a3b8;
-      padding: 4.5px 8px; border-radius: 5px; font-size: 10px; font-weight: 800; cursor: pointer;
+      border: 1.2px solid transparent; background: transparent; color: #334155;
+      padding: 5px 9px; border-radius: 7px; font-size: 10.6px; font-weight: 800; cursor: pointer;
     }
-    .mbtn.active { background: #2563eb; color: #ffffff; }
-    .mbtn.active-grn { background: #059669; color: #ffffff; }
+    .mbtn.active { background: #1d4ed8; color: #ffffff; border-color: #0f172a; }
+    .mbtn.active-grn { background: #059669; color: #ffffff; border-color: #064e3b; }
 
     .sim-btn {
-      border: 1.8px solid #fde047; background: linear-gradient(135deg, #d97706, #b45309);
-      color: #ffffff; border-radius: 6px; padding: 4.5px 9px; font-size: 10.3px; font-weight: 900;
-      cursor: pointer; box-shadow: 0 0 10px rgba(245, 158, 11, 0.35);
+      border: 1.6px solid #78350f; background: #f59e0b;
+      color: #0f172a; border-radius: 7px; padding: 5px 9.5px; font-size: 10.6px; font-weight: 900;
+      cursor: pointer; box-shadow: 0 2px 0 #78350f;
     }
-    .sim-btn.alt { background: linear-gradient(135deg, #059669, #047857); border-color: #6ee7b7; }
-    .sim-btn.running { background: linear-gradient(135deg, #dc2626, #991b1b) !important; border-color: #fca5a5 !important; }
+    .sim-btn.alt { background: #10b981; border-color: #064e3b; color: #064e3b; box-shadow: 0 2px 0 #064e3b; }
+    .sim-btn.running { background: #dc2626 !important; border-color: #7f1d1d !important; color: #ffffff !important; }
 
     .cam-btns { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
     .btn {
-      border: 1px solid #475569; background: #1e293b; color: #e2e8f0;
-      border-radius: 6px; padding: 4.5px 7.5px; font-size: 10px; font-weight: 700; cursor: pointer;
+      border: 1.4px solid #1e293b; background: #ffffff; color: #0f172a;
+      border-radius: 7px; padding: 5px 8.5px; font-size: 10.6px; font-weight: 800; cursor: pointer;
     }
-    .btn:hover { background: #334155; border-color: #38bdf8; }
-    .btn.active { background: #0284c7; border-color: #7dd3fc; color: #ffffff; }
+    .btn:hover { background: #eff6ff; border-color: #1d4ed8; }
+    .btn.active { background: #1d4ed8; border-color: #0f172a; color: #ffffff; }
 
     /* Banner flotante de simulación */
     .sim-banner {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 35;
-      background: rgba(15, 23, 42, 0.95); border: 2px solid #f59e0b; border-radius: 10px;
-      padding: 8px 16px; min-width: 500px; max-width: 720px; text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6); display: none;
+      background: rgba(255, 255, 255, 0.96); border: 2px solid #92400e; border-radius: 12px;
+      padding: 9px 18px; min-width: 500px; max-width: 720px; text-align: center;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.2); display: none;
     }
-    .sim-banner .st-step { font-size: 10px; font-weight: 900; color: #fde047; text-transform: uppercase; letter-spacing: 0.6px; }
-    .sim-banner .st-msg { font-size: 11.8px; font-weight: 700; color: #ffffff; margin-top: 2px; }
-    .sim-bar-bg { width: 100%; height: 6px; background: #1e293b; border-radius: 4px; margin-top: 6px; overflow: hidden; }
-    .sim-bar-fill { height: 100%; width: 0%; background: #10b981; transition: width 0.08s linear; }
+    .sim-banner .st-step { font-size: 10.2px; font-weight: 900; color: #92400e; text-transform: uppercase; letter-spacing: 0.5px; }
+    .sim-banner .st-msg { font-size: 12.2px; font-weight: 800; color: #0f172a; margin-top: 2px; }
+    .sim-bar-bg { width: 100%; height: 7px; background: #e2e8f0; border-radius: 4px; margin-top: 6px; overflow: hidden; border: 1px solid #94a3b8; }
+    .sim-bar-fill { height: 100%; width: 0%; background: #059669; transition: width 0.08s linear; }
 
-    /* Botón flotante para restaurar barra superior / menús cuando están minimizados */
+    /* Botón flotante para restaurar barra superior / menús */
     .topbar-restore {
       position: fixed; top: 8px; left: 8px; z-index: 32; display: none;
       align-items: center; gap: 5px; flex-wrap: wrap;
-      background: rgba(15, 23, 42, 0.90); backdrop-filter: blur(6px);
-      border: 1.5px solid #38bdf8; border-radius: 8px; padding: 4px 8px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+      border: 1.8px solid #0f172a; border-radius: 10px; padding: 5px 9px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
     }
     .topbar-restore .rbtn {
-      border: 1px solid #475569; background: #1e293b; color: #fde047;
-      border-radius: 5px; padding: 3.5px 8px; font-size: 10.5px; font-weight: 900; cursor: pointer;
+      border: 1.3px solid #1e293b; background: #f8fafc; color: #0f172a;
+      border-radius: 6px; padding: 4px 8px; font-size: 10.8px; font-weight: 800; cursor: pointer;
     }
-    .topbar-restore .rbtn:hover { background: #334155; border-color: #fde047; }
-    .topbar-restore .rbtn.mode { color: #e2e8f0; font-weight: 800; font-size: 9.8px; }
-    .topbar-restore .rbtn.mode.active { background: #059669; border-color: #6ee7b7; color: #ffffff; }
-    .topbar-restore .rbtn.mode.active-blue { background: #2563eb; border-color: #93c5fd; color: #ffffff; }
+    .topbar-restore .rbtn:hover { background: #e2e8f0; }
+    .topbar-restore .rbtn.mode { color: #334155; font-weight: 800; font-size: 10.4px; }
+    .topbar-restore .rbtn.mode.active { background: #059669; border-color: #064e3b; color: #ffffff; }
+    .topbar-restore .rbtn.mode.active-blue { background: #1d4ed8; border-color: #0f172a; color: #ffffff; }
 
     .restore-left-btn {
       position: fixed; left: 8px; z-index: 26; display: none;
-      background: rgba(15, 23, 42, 0.92); color: #fde047; border: 1.5px solid #38bdf8;
-      border-radius: 8px; padding: 5px 10px; font-size: 10.5px; font-weight: 900; cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+      background: rgba(255, 255, 255, 0.96); color: #0f172a; border: 1.8px solid #1d4ed8;
+      border-radius: 9px; padding: 6px 11px; font-size: 11px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
     }
     .restore-right-btn {
       position: fixed; right: 8px; z-index: 26; display: none;
-      background: rgba(15, 23, 42, 0.92); color: #fde047; border: 1.5px solid #d97706;
-      border-radius: 8px; padding: 5px 10px; font-size: 10.5px; font-weight: 900; cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+      background: rgba(255, 255, 255, 0.96); color: #0f172a; border: 1.8px solid #92400e;
+      border-radius: 9px; padding: 6px 11px; font-size: 11px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
     }
 
     /* Panel Izquierdo minimizable */
     .panel-left {
-      position: fixed; top: 96px; left: 8px; z-index: 25; width: 272px; max-height: calc(100vh - 106px);
-      overflow-y: auto; background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(8px);
-      border: 1px solid #334155; border-radius: 10px; padding: 9px 11px; font-size: 11px;
+      position: fixed; top: 108px; left: 8px; z-index: 25; width: 280px; max-height: calc(100vh - 118px);
+      overflow-y: auto; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
+      border: 1.8px solid #0f172a; border-radius: 12px; padding: 10px 12px; font-size: 11.4px;
+      color: #0f172a; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
     }
     .ptitle-row {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #334155;
+      margin-bottom: 7px; padding-bottom: 5px; border-bottom: 1.5px solid #cbd5e1;
     }
-    .ptitle { font-size: 10.3px; font-weight: 900; color: #fde047; text-transform: uppercase; }
+    .ptitle { font-size: 10.8px; font-weight: 900; color: #0f172a; text-transform: uppercase; letter-spacing: 0.3px; }
     .min-btn {
-      background: #1e293b; color: #93c5fd; border: 1px solid #475569; border-radius: 4px;
-      padding: 1px 6px; font-size: 9.5px; font-weight: 800; cursor: pointer;
+      background: #f1f5f9; color: #1e293b; border: 1.3px solid #334155; border-radius: 6px;
+      padding: 2px 7px; font-size: 10px; font-weight: 800; cursor: pointer;
     }
-    .min-btn:hover { background: #334155; color: #ffffff; }
+    .min-btn:hover { background: #e2e8f0; }
 
-    .chk-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; cursor: pointer; font-size: 10.5px; }
-    .chk-row input { accent-color: #38bdf8; }
+    .chk-row { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; cursor: pointer; font-size: 11px; font-weight: 700; color: #1e293b; }
+    .chk-row input { accent-color: #1d4ed8; width: 15px; height: 15px; }
 
-    .flow-box { margin-top: 8px; padding-top: 7px; border-top: 1px solid #334155; }
+    .flow-box { margin-top: 8px; padding-top: 7px; border-top: 1.5px solid #cbd5e1; }
     .step-card {
-      background: #1e293b; border-left: 3px solid #10b981; border-radius: 4px;
-      padding: 4.5px 6px; margin-bottom: 4px; cursor: pointer; font-size: 9.8px; line-height: 1.3;
+      background: #f8fafc; border: 1.2px solid #cbd5e1; border-left: 4px solid #059669; border-radius: 6px;
+      padding: 5.5px 7px; margin-bottom: 5px; cursor: pointer; font-size: 10.4px; line-height: 1.32; color: #334155;
     }
-    .step-card:hover { background: #334155; }
-    .step-card strong { color: #fde047; display: block; }
+    .step-card:hover { background: #eff6ff; }
+    .step-card strong { color: #0f172a; display: block; font-size: 10.6px; }
 
     .inspector {
-      margin-top: 7px; padding: 7px; border-radius: 7px;
-      background: #0f172a; border: 1.5px solid #38bdf8;
+      margin-top: 8px; padding: 9px; border-radius: 9px;
+      background: #f0f9ff; border: 1.6px solid #1d4ed8;
     }
-    .inspector h3 { font-size: 11px; color: #38bdf8; margin-bottom: 2px; }
-    .inspector .price { font-size: 11.8px; font-weight: 900; color: #fde047; margin-bottom: 3px; }
-    .inspector p { font-size: 9.8px; color: #cbd5e1; line-height: 1.34; }
+    .inspector h3 { font-size: 11.8px; color: #0f172a; margin-bottom: 2px; font-weight: 900; }
+    .inspector .price { font-size: 12px; font-weight: 900; color: #065f46; margin-bottom: 3px; }
+    .inspector p { font-size: 10.5px; color: #334155; line-height: 1.36; }
 
     /* Panel Derecho */
     .panel-right {
-      position: fixed; top: 96px; right: 8px; z-index: 25; width: 320px; max-height: calc(100vh - 106px);
-      overflow-y: auto; background: rgba(15, 23, 42, 0.93); backdrop-filter: blur(8px);
-      border: 1.5px solid #d97706; border-radius: 10px; padding: 9px 11px; font-size: 10.3px;
+      position: fixed; top: 108px; right: 8px; z-index: 25; width: 326px; max-height: calc(100vh - 118px);
+      overflow-y: auto; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
+      border: 1.8px solid #92400e; border-radius: 12px; padding: 10px 12px; font-size: 10.8px;
+      color: #0f172a; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
     }
-    .phdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; padding-bottom: 4px; border-bottom: 1px solid #475569; }
-    .phdr h2 { font-size: 10.8px; font-weight: 900; color: #fde047; }
+    .phdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; padding-bottom: 5px; border-bottom: 1.5px solid #cbd5e1; }
+    .phdr h2 { font-size: 11.2px; font-weight: 900; color: #78350f; }
 
-    table.ptbl { width: 100%; border-collapse: collapse; font-size: 9.6px; }
-    table.ptbl td { padding: 2.8px 4px; border-bottom: 1px solid #1e293b; color: #e2e8f0; }
-    table.ptbl td.num { text-align: right; font-weight: 700; white-space: nowrap; }
-    table.ptbl tr.sec td { background: #1e3a8a; color: #93c5fd; font-weight: 900; }
-    table.ptbl tr.sub td { background: #1e293b; color: #38bdf8; font-weight: 900; }
-    table.ptbl tr.tot td { background: #064e3b; color: #6ee7b7; font-weight: 900; font-size: 10.2px; padding: 4px; }
+    table.ptbl { width: 100%; border-collapse: collapse; font-size: 10.2px; }
+    table.ptbl td { padding: 3.5px 4px; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+    table.ptbl td.num { text-align: right; font-weight: 800; white-space: nowrap; color: #0f172a; }
+    table.ptbl tr.sec td { background: #dbeafe; color: #1e3a8a; font-weight: 900; }
+    table.ptbl tr.sub td { background: #fef3c7; color: #78350f; font-weight: 900; }
+    table.ptbl tr.tot td { background: #d1fae5; color: #064e3b; font-weight: 900; font-size: 10.8px; padding: 5px 4px; }
     table.ptbl tr.item { cursor: pointer; }
-    table.ptbl tr.item:hover { background: rgba(56, 189, 248, 0.18); }
+    table.ptbl tr.item:hover { background: #eff6ff; }
 
     .torre-audit {
-      margin-bottom: 6px; padding: 6px 8px; border-radius: 6px;
-      background: rgba(6, 78, 59, 0.55); border: 1px solid #34d399;
-      font-size: 9.6px; color: #d1fae5; line-height: 1.34;
+      margin-bottom: 7px; padding: 7px 9px; border-radius: 8px;
+      background: #ecfdf5; border: 1.4px solid #065f46;
+      font-size: 10.2px; color: #064e3b; line-height: 1.38;
     }
-    .torre-audit strong { color: #fde047; }
+    .torre-audit strong { color: #0f172a; }
   </style>
 </head>
 <body>
@@ -211,8 +213,8 @@
       <button class="btn" onclick="setView('extractor', this)">🌪️ Extractor Fondo</button>
       <button class="btn" onclick="toggleLeftPanel()">🗂️ Capas</button>
       <button class="btn" onclick="toggleRightPanel()">💰 Precios</button>
-      <button class="btn" style="border-color:#38bdf8;color:#fde047;" onclick="toggleTopbar(false)" title="Minimizar barra superior">➖ Barra</button>
-      <button class="btn" style="border-color:#10b981;color:#6ee7b7;" onclick="minimizeAllPanels()" title="Ocultar barra superior y paneles laterales">🖥️ Vista Limpia</button>
+      <button class="btn" style="border-color:#0f172a;background:#fef3c7;color:#78350f;" onclick="toggleTopbar(false)" title="Minimizar barra superior">➖ Barra</button>
+      <button class="btn" style="border-color:#065f46;background:#d1fae5;color:#064e3b;" onclick="minimizeAllPanels()" title="Ocultar barra superior y paneles laterales">🖥️ Vista Limpia</button>
     </div>
   </div>
 
@@ -1400,7 +1402,7 @@
     const labelsWrap = document.getElementById('labels-wrap');
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b1120);
+    scene.background = new THREE.Color(0xe6eef6);
 
     const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 180);
     camera.position.set(14.0, 22.0, 23.0);
@@ -1536,23 +1538,81 @@
     scene.add(northMarker);
     registerItem(northMarker, 'norte', '↑ NORTE (Costado Izquierdo)', 'Corredor Libre 2,75 m', 'Sentido Norte arriba en vista de planta.', [15.5, 34, 5.01], [16.0, 0.3, -0.8], '↑ NORTE', '');
 
-    // Muros y Oficinas Piso 2 (50 m²)
+    // Muros y Oficinas Piso 2 (50 m²) — Portón vehicular 4,8×4,3m 100% despejado, Puerta peatonal, Escalera L, Baño P2 y Gerencia
     groups.walls.add(box(30, 7.4, 0.14, M.wall, 15, 3.7, -0.07));
     groups.walls.add(box(30, 7.4, 0.14, M.wall, 15, 3.7, 10.07));
     groups.walls.add(box(0.14, 7.4, 10, M.wall, 30.07, 3.7, 5));
-    groups.walls.add(box(0.14, 7.4, 4.5, M.wall, -0.07, 3.7, 2.25));
-    groups.walls.add(box(0.14, 2.9, 5.0, M.wall, -0.07, 5.95, 7.0));
-    groups.walls.add(box(0.18, 4.5, 0.16, M.yellow, 0, 2.25, 4.5));
-    groups.walls.add(box(0.18, 4.5, 0.16, M.yellow, 0, 2.25, 9.5));
-    groups.walls.add(box(0.18, 0.18, 5.16, M.yellow, 0, 4.5, 7.0));
+    groups.walls.add(box(0.14, 4.45, 0.70, M.wall, -0.07, 2.225, 0.35));
+    groups.walls.add(box(0.14, 2.25, 1.05, M.wall, -0.07, 3.325, 1.225));
+    groups.walls.add(box(0.14, 4.45, 3.05, M.wall, -0.07, 2.225, 3.275));
+    groups.walls.add(box(0.18, 2.20, 0.08, M.ral5002, 0, 1.10, 0.70));
+    groups.walls.add(box(0.18, 2.20, 0.08, M.ral5002, 0, 1.10, 1.75));
+    groups.walls.add(box(0.18, 0.08, 1.13, M.ral5002, 0, 2.20, 1.225));
+    groups.walls.add(box(0.06, 2.15, 0.96, M.glass, 0.42, 1.08, 1.18));
+    // Portón Vehicular Sur (Z=4.80..9.60, Y=0..4.30 -> SIN losa atravesada!)
+    groups.walls.add(box(0.14, 4.45, 0.40, M.wall, -0.07, 2.225, 9.80));
+    groups.walls.add(box(0.18, 4.30, 0.16, M.yellow, 0, 2.15, 4.80));
+    groups.walls.add(box(0.18, 4.30, 0.16, M.yellow, 0, 2.15, 9.60));
+    groups.walls.add(box(0.18, 0.18, 4.96, M.yellow, 0, 4.30, 7.20));
+    groups.walls.add(cyl(0.16, 0.16, 4.80, M.darkSteel, -0.10, 4.22, 7.20, Math.PI/2, 0));
+    scene.add(box(5.6, 0.015, 0.10, M.yellow, 2.8, 0.01, 4.90));
+    scene.add(box(5.6, 0.015, 0.10, M.yellow, 2.8, 0.01, 9.50));
+    groups.walls.add(box(0.14, 2.95, 10.0, M.officeWall, -0.07, 5.925, 5.0));
+    groups.walls.add(box(0.18, 1.25, 2.45, M.glass, 0, 5.92, 4.72));
+    groups.walls.add(box(0.18, 1.25, 2.50, M.glass, 0, 5.92, 8.15));
 
     const gOff = new THREE.Group();
-    gOff.add(box(5.0, 0.18, 10.0, M.ral7035, 2.5, 3.2, 5.0));
-    gOff.add(box(5.0, 3.2, 0.12, M.officeWall, 2.5, 1.6, 4.2));
-    gOff.add(box(0.12, 3.2, 4.2, M.officeWall, 5.0, 1.6, 2.1));
-    gOff.add(box(0.12, 3.2, 10.0, M.officeWall, 5.0, 4.8, 5.0));
-    gOff.add(box(0.16, 1.0, 1.5, M.glass, 5.0, 4.7, 6.5));
+    const yOff = 4.55;
+    const offSlabMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.65 });
+    const offWallSolid = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.72, transparent: true, opacity: 0.86, side: THREE.DoubleSide });
+    const offGlassMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.34, roughness: 0.1, side: THREE.DoubleSide });
+    const deskMat = new THREE.MeshStandardMaterial({ color: 0xdbeafe, roughness: 0.45 });
+    const woodDesk = new THREE.MeshStandardMaterial({ color: 0xc28e5c, roughness: 0.6 });
+    const bathWall = new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.55, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
+    const stMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.55 });
+    const railRed = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 });
+    // Losa entrepiso 50 m² con hueco de escalera
+    gOff.add(box(5.0, 0.16, 7.80, offSlabMat, 2.5, yOff - 0.08, 6.10));
+    gOff.add(box(1.15, 0.16, 2.20, offSlabMat, 4.425, yOff - 0.08, 1.10));
+    for (let cz of [0.22, 4.45, 9.78]) gOff.add(box(0.22, yOff - 0.08, 0.22, M.darkSteel, 4.88, (yOff - 0.08)/2, cz));
+    gOff.add(box(3.75, yOff - 0.14, 0.14, offWallSolid, 1.88, (yOff - 0.14)/2, 4.45));
+    gOff.add(box(0.14, yOff - 0.14, 1.05, offWallSolid, 4.88, (yOff - 0.14)/2, 3.92));
+    gOff.add(box(0.95, 2.15, 0.08, M.ral5002, 4.22, 1.075, 4.45));
+    // Escalera L de acceso P1 -> P2
+    for (let i = 0; i < 9; i++) gOff.add(box(0.30, 0.25, 0.90, stMat, 1.25 + i*0.30, 0.125 + i*0.25, 0.65));
+    gOff.add(box(1.10, 0.14, 2.05, stMat, 4.40, 2.25, 1.15));
+    for (let i = 0; i < 9; i++) gOff.add(box(0.30, 0.25, 0.90, stMat, 3.70 - i*0.30, 2.38 + i*0.25, 1.70));
+    gOff.add(box(3.85, 0.06, 0.06, railRed, 2.0, yOff + 0.95, 2.22));
+    for (let rx of [0.25, 1.5, 2.75, 3.85]) gOff.add(box(0.05, 0.95, 0.05, railRed, rx, yOff + 0.475, 2.22));
+    // Baño P2 + sanitario + lavamanos + puerta + ventanita alta
+    gOff.add(box(1.65, 2.45, 0.12, bathWall, 4.10, yOff + 1.225, 2.30));
+    gOff.add(box(1.65, 2.45, 0.12, bathWall, 4.10, yOff + 1.225, 4.05));
+    gOff.add(box(0.12, 2.45, 0.95, bathWall, 3.28, yOff + 1.225, 3.57));
+    gOff.add(box(0.06, 2.05, 0.72, M.ral7035, 3.28, yOff + 1.025, 2.72));
+    gOff.add(cyl(0.18, 0.15, 0.42, M.inox, 4.42, yOff + 0.21, 3.55));
+    gOff.add(box(0.45, 0.35, 0.20, M.inox, 4.65, yOff + 0.62, 3.55));
+    gOff.add(box(0.42, 0.14, 0.38, M.inox, 4.55, yOff + 0.85, 2.85));
+    gOff.add(box(0.16, 0.55, 0.75, offGlassMat, 4.95, yOff + 1.85, 3.15));
+    // Estación café + 5 puestos + archivo
+    gOff.add(box(0.60, 0.90, 1.15, M.yellow, 2.90, yOff + 0.45, 3.15));
+    for (let [px, pz] of [[1.65, 4.35], [1.65, 5.55], [2.45, 4.35], [2.45, 5.55], [1.55, 2.95]]) {
+      gOff.add(box(0.68, 0.74, 1.12, deskMat, px, yOff + 0.37, pz));
+      gOff.add(box(0.08, 0.32, 0.46, M.darkSteel, px, yOff + 0.90, pz));
+    }
+    gOff.add(box(0.55, 1.20, 1.20, M.ral7035, 4.45, yOff + 0.60, 5.55));
+    // División vidrio + puerta + Gerencia + ventana supervisión bodega
+    gOff.add(box(3.55, 2.45, 0.08, offGlassMat, 3.15, yOff + 1.225, 6.40));
+    gOff.add(box(0.45, 2.45, 0.08, offGlassMat, 0.25, yOff + 1.225, 6.40));
+    gOff.add(box(0.88, 2.12, 0.06, M.ral5002, 0.92, yOff + 1.06, 6.40));
+    gOff.add(box(1.55, 0.75, 0.75, woodDesk, 1.55, yOff + 0.375, 8.95));
+    gOff.add(box(0.70, 0.75, 1.35, woodDesk, 1.10, yOff + 0.375, 8.15));
+    gOff.add(cyl(0.52, 0.52, 0.74, woodDesk, 3.45, yOff + 0.37, 8.20));
+    gOff.add(box(0.45, 0.85, 1.75, M.ral7035, 4.55, yOff + 0.425, 8.95));
+    gOff.add(box(0.14, 2.45, 6.40, offWallSolid, 4.98, yOff + 1.225, 3.20));
+    gOff.add(box(0.14, 2.45, 2.60, offWallSolid, 4.98, yOff + 1.225, 8.70));
+    gOff.add(box(0.18, 1.15, 2.2, offGlassMat, 5.0, 5.95, 8.10));
     groups.walls.add(gOff);
+    registerItem(gOff, 'oficinas_cota', 'Oficinas 2° Piso (50 m²) + Accesos Despejados', 'Portón 4,8×4,3 m Libre', 'Portón vehicular despejado bajo losa a +4,55 m, puerta peatonal Norte, escalera L P1→P2, Baño P2, 5 puestos y Oficina Gerencial.', [11.8, 7.6, 12.2], [2.5, 4.8, 5.2], '🏢 Oficinas 50 m²', '');
 
     // CAPA SEPARADA DE TECHO Y CERCHAS (groups.roof)
     for (let x = 5; x <= 30; x += 5) {

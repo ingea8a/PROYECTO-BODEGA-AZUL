@@ -6,179 +6,181 @@
   <title>Visor CAD 3D — Montaje Planta NOVAMIX por EDT (Bodega Azul Cota 30×10 m)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: #0b1120; color: #f8fafc; }
+    html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif; background: #e6eef6; color: #0f172a; }
     #canvas-wrap { position: fixed; inset: 0; }
     #labels-wrap { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 10; }
 
     .lbl3d {
       position: absolute; transform: translate(-50%, -100%);
-      background: rgba(15, 23, 42, 0.90); color: #f8fafc;
-      border: 1px solid #475569; border-radius: 5px; padding: 2px 6px;
-      font-size: 9.6px; font-weight: 800; white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.45); pointer-events: auto; cursor: pointer;
+      background: rgba(255, 255, 255, 0.94); color: #0f172a;
+      border: 1.5px solid #0f172a; border-radius: 7px; padding: 3px 7px;
+      font-size: 10.6px; font-weight: 800; white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16); pointer-events: auto; cursor: pointer;
       transition: transform 0.1s;
     }
-    .lbl3d:hover { transform: translate(-50%, -105%) scale(1.06); z-index: 15; border-color: #fde047; }
-    .lbl3d.rack { background: rgba(154, 52, 18, 0.88); border-color: #fb923c; font-size: 8.6px; padding: 1px 4px; }
-    .lbl3d.edt { background: rgba(6, 78, 59, 0.94); border-color: #34d399; color: #ecfdf5; }
-    .lbl3d.edt b { color: #fde047; }
-    .lbl3d.civil { background: rgba(30, 58, 138, 0.92); border-color: #60a5fa; color: #eff6ff; }
-    .lbl3d.civil b { color: #fde047; }
-    .lbl3d.net { background: rgba(120, 53, 15, 0.92); border-color: #f59e0b; color: #fef3c7; }
+    .lbl3d:hover { transform: translate(-50%, -105%) scale(1.06); z-index: 15; border-color: #1a73e8; background: #ffffff; }
+    .lbl3d.rack { background: #fff7ed; border-color: #c2410c; color: #7c2d12; font-size: 9.4px; padding: 1.5px 5px; }
+    .lbl3d.edt { background: #ecfdf5; border-color: #065f46; color: #064e3b; }
+    .lbl3d.edt b { color: #047857; }
+    .lbl3d.civil { background: #eff6ff; border-color: #1e40af; color: #1e3a8a; }
+    .lbl3d.civil b { color: #1d4ed8; }
+    .lbl3d.net { background: #fef3c7; border-color: #92400e; color: #451a03; }
 
-    /* Barra superior */
+    /* Barra superior — Estilo claro Google/iOS con contorno oscuro */
     .topbar {
       position: fixed; top: 8px; left: 8px; right: 8px; z-index: 30;
       display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
-      background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(8px);
-      border: 1px solid #334155; border-radius: 10px; padding: 6px 11px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(14px);
+      border: 1.8px solid #0f172a; border-radius: 12px; padding: 7px 12px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
     }
-    .brand .kicker { font-size: 9px; font-weight: 800; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.5px; }
-    .brand h1 { font-size: 12.4px; font-weight: 900; color: #ffffff; }
+    .brand .kicker { font-size: 9.8px; font-weight: 800; color: #1d4ed8; text-transform: uppercase; letter-spacing: 0.4px; }
+    .brand h1 { font-size: 13.5px; font-weight: 900; color: #0f172a; }
 
-    .mode-switch { display: flex; gap: 3px; background: #0f172a; padding: 3px; border-radius: 7px; border: 1px solid #334155; flex-wrap: wrap; }
+    .mode-switch { display: flex; gap: 3px; background: #eef2f7; padding: 3px; border-radius: 9px; border: 1.4px solid #334155; flex-wrap: wrap; }
     .mbtn {
-      border: none; background: transparent; color: #94a3b8;
-      padding: 4.5px 7.5px; border-radius: 5px; font-size: 9.8px; font-weight: 800; cursor: pointer;
+      border: 1.2px solid transparent; background: transparent; color: #334155;
+      padding: 5px 8.5px; border-radius: 7px; font-size: 10.6px; font-weight: 800; cursor: pointer;
     }
-    .mbtn:hover { color: #ffffff; background: #1e293b; }
-    .mbtn.active { background: #059669; color: #ffffff; box-shadow: 0 0 8px rgba(16,185,129,0.4); }
+    .mbtn:hover { color: #0f172a; background: rgba(255,255,255,0.8); }
+    .mbtn.active { background: #059669; color: #ffffff; border-color: #064e3b; box-shadow: 0 2px 5px rgba(5,150,105,0.28); }
 
     .cam-btns { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
     .btn {
-      border: 1px solid #475569; background: #1e293b; color: #e2e8f0;
-      border-radius: 6px; padding: 4.5px 7.5px; font-size: 9.8px; font-weight: 700; cursor: pointer;
+      border: 1.4px solid #1e293b; background: #ffffff; color: #0f172a;
+      border-radius: 7px; padding: 5px 8.5px; font-size: 10.6px; font-weight: 800; cursor: pointer;
     }
-    .btn:hover { background: #334155; border-color: #38bdf8; }
-    .btn.active { background: #0284c7; border-color: #7dd3fc; color: #ffffff; }
+    .btn:hover { background: #eff6ff; border-color: #1d4ed8; }
+    .btn.active { background: #1d4ed8; border-color: #0f172a; color: #ffffff; }
 
     /* Restaurar barra/paneles */
     .topbar-restore {
       position: fixed; top: 8px; left: 8px; z-index: 32; display: none;
       align-items: center; gap: 4px; flex-wrap: wrap;
-      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(6px);
-      border: 1.5px solid #38bdf8; border-radius: 8px; padding: 4px 8px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+      border: 1.8px solid #0f172a; border-radius: 10px; padding: 5px 9px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
     }
     .topbar-restore .rbtn {
-      border: 1px solid #475569; background: #1e293b; color: #fde047;
-      border-radius: 5px; padding: 3px 7px; font-size: 10px; font-weight: 900; cursor: pointer;
+      border: 1.3px solid #1e293b; background: #f8fafc; color: #0f172a;
+      border-radius: 6px; padding: 4px 8px; font-size: 10.8px; font-weight: 800; cursor: pointer;
     }
-    .topbar-restore .rbtn.mode { color: #e2e8f0; font-weight: 800; font-size: 9.5px; }
-    .topbar-restore .rbtn.mode.active { background: #059669; border-color: #6ee7b7; color: #ffffff; }
+    .topbar-restore .rbtn.mode { color: #334155; font-weight: 800; font-size: 10.4px; }
+    .topbar-restore .rbtn.mode.active { background: #059669; border-color: #064e3b; color: #ffffff; }
 
     .restore-left-btn, .restore-right-btn {
       position: fixed; z-index: 26; display: none;
-      background: rgba(15, 23, 42, 0.92); color: #fde047;
-      border-radius: 8px; padding: 5px 10px; font-size: 10.2px; font-weight: 900; cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+      background: rgba(255, 255, 255, 0.96); color: #0f172a;
+      border-radius: 9px; padding: 6px 11px; font-size: 11px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
     }
-    .restore-left-btn { left: 8px; border: 1.5px solid #38bdf8; }
-    .restore-right-btn { right: 8px; border: 1.5px solid #10b981; }
+    .restore-left-btn { left: 8px; border: 1.8px solid #1d4ed8; }
+    .restore-right-btn { right: 8px; border: 1.8px solid #059669; }
 
     /* Panel Izquierdo */
     .panel-left {
-      position: fixed; top: 96px; left: 8px; z-index: 25; width: 274px;
-      overflow-y: auto; background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(8px);
-      border: 1px solid #334155; border-radius: 10px; padding: 9px 11px; font-size: 10.8px;
+      position: fixed; top: 96px; left: 8px; z-index: 25; width: 282px;
+      overflow-y: auto; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
+      border: 1.8px solid #0f172a; border-radius: 12px; padding: 10px 12px; font-size: 11.4px;
+      color: #0f172a; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
     }
     .ptitle-row {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #334155;
+      margin-bottom: 7px; padding-bottom: 5px; border-bottom: 1.5px solid #cbd5e1;
     }
-    .ptitle { font-size: 10.2px; font-weight: 900; color: #fde047; text-transform: uppercase; }
+    .ptitle { font-size: 10.8px; font-weight: 900; color: #0f172a; text-transform: uppercase; letter-spacing: 0.3px; }
     .min-btn {
-      background: #1e293b; color: #93c5fd; border: 1px solid #475569; border-radius: 4px;
-      padding: 1px 6px; font-size: 9.5px; font-weight: 800; cursor: pointer;
+      background: #f1f5f9; color: #1e293b; border: 1.3px solid #334155; border-radius: 6px;
+      padding: 2px 7px; font-size: 10px; font-weight: 800; cursor: pointer;
     }
-    .min-btn:hover { background: #334155; color: #ffffff; }
+    .min-btn:hover { background: #e2e8f0; color: #0f172a; }
 
-    .chk-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; cursor: pointer; font-size: 10.3px; }
-    .chk-row input { accent-color: #38bdf8; }
+    .chk-row { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; cursor: pointer; font-size: 11px; font-weight: 700; color: #1e293b; }
+    .chk-row input { accent-color: #1d4ed8; width: 15px; height: 15px; }
 
     .opt-box {
-      margin: 7px 0; padding: 6px 8px; border-radius: 6px;
-      background: rgba(217, 119, 6, 0.16); border: 1px solid #f59e0b; display: none;
+      margin: 7px 0; padding: 7px 9px; border-radius: 8px;
+      background: #fef3c7; border: 1.5px solid #92400e; display: none;
     }
-    .opt-box label { color: #fde047; font-weight: 800; font-size: 10px; }
+    .opt-box label { color: #78350f; font-weight: 800; font-size: 10.6px; }
 
     .inspector {
-      margin-top: 7px; padding: 8px; border-radius: 7px;
-      background: #0f172a; border: 1.5px solid #38bdf8;
+      margin-top: 8px; padding: 9px; border-radius: 9px;
+      background: #f0f9ff; border: 1.6px solid #1d4ed8;
     }
-    .inspector .badge { display: inline-block; background: #0284c7; color: #ffffff; font-size: 9px; font-weight: 900; padding: 1px 6px; border-radius: 4px; margin-bottom: 4px; }
-    .inspector h3 { font-size: 11px; color: #38bdf8; margin-bottom: 3px; }
-    .inspector .price { font-size: 11.4px; font-weight: 900; color: #fde047; margin-bottom: 3px; }
-    .inspector .resp { font-size: 9.5px; color: #6ee7b7; font-weight: 700; margin-bottom: 4px; }
-    .inspector p { font-size: 9.7px; color: #cbd5e1; line-height: 1.35; }
+    .inspector .badge { display: inline-block; background: #1d4ed8; color: #ffffff; font-size: 9.5px; font-weight: 900; padding: 2px 7px; border-radius: 5px; margin-bottom: 4px; }
+    .inspector h3 { font-size: 11.8px; color: #0f172a; margin-bottom: 3px; font-weight: 900; }
+    .inspector .price { font-size: 12px; font-weight: 900; color: #065f46; margin-bottom: 3px; }
+    .inspector .resp { font-size: 10.2px; color: #1e40af; font-weight: 700; margin-bottom: 4px; }
+    .inspector p { font-size: 10.5px; color: #334155; line-height: 1.38; }
 
-    .stage-list { margin-top: 8px; padding-top: 7px; border-top: 1px solid #334155; }
+    .stage-list { margin-top: 8px; padding-top: 7px; border-top: 1.5px solid #cbd5e1; }
     .stage-card {
-      background: #1e293b; border-left: 3px solid #475569; border-radius: 4px;
-      padding: 4.5px 6px; margin-bottom: 4px; cursor: pointer; font-size: 9.6px; line-height: 1.28;
+      background: #f8fafc; border: 1.2px solid #cbd5e1; border-left: 4px solid #64748b; border-radius: 6px;
+      padding: 5.5px 7px; margin-bottom: 5px; cursor: pointer; font-size: 10.4px; line-height: 1.32; color: #334155;
     }
-    .stage-card:hover { background: #334155; }
-    .stage-card.done { border-left-color: #10b981; }
-    .stage-card.current { background: rgba(2, 132, 199, 0.28); border-left-color: #fde047; }
-    .stage-card strong { color: #fde047; display: block; }
+    .stage-card:hover { background: #eff6ff; border-color: #93c5fd; }
+    .stage-card.done { border-left-color: #059669; background: #f0fdf4; }
+    .stage-card.current { background: #dbeafe; border-left-color: #1d4ed8; color: #0f172a; }
+    .stage-card strong { color: #0f172a; display: block; font-size: 10.6px; }
 
     /* Panel Derecho EDT */
     .panel-right {
       position: fixed; top: 96px; right: 8px; z-index: 25; width: 356px;
-      overflow-y: auto; background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(8px);
-      border: 1.5px solid #10b981; border-radius: 10px; padding: 9px 11px; font-size: 10px;
+      overflow-y: auto; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
+      border: 1.8px solid #065f46; border-radius: 12px; padding: 10px 12px; font-size: 10.8px;
+      color: #0f172a; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
     }
-    .phdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; padding-bottom: 4px; border-bottom: 1px solid #475569; }
-    .phdr h2 { font-size: 10.6px; font-weight: 900; color: #6ee7b7; }
+    .phdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; padding-bottom: 5px; border-bottom: 1.5px solid #cbd5e1; }
+    .phdr h2 { font-size: 11.4px; font-weight: 900; color: #064e3b; }
 
-    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 6px; }
-    .kpi-box { background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 5px 7px; }
-    .kpi-box .klbl { font-size: 8.6px; color: #94a3b8; font-weight: 800; text-transform: uppercase; }
-    .kpi-box .kval { font-size: 11.4px; color: #fde047; font-weight: 900; margin-top: 1px; }
-    .kpi-box .ksub { font-size: 8.5px; color: #6ee7b7; }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 7px; }
+    .kpi-box { background: #f8fafc; border: 1.4px solid #1e293b; border-radius: 8px; padding: 6px 8px; }
+    .kpi-box .klbl { font-size: 9px; color: #475569; font-weight: 800; text-transform: uppercase; }
+    .kpi-box .kval { font-size: 12.6px; color: #0f172a; font-weight: 900; margin-top: 1px; }
+    .kpi-box .ksub { font-size: 9.2px; color: #065f46; font-weight: 700; }
 
-    table.ptbl { width: 100%; border-collapse: collapse; font-size: 9.2px; }
-    table.ptbl td { padding: 3px 4px; border-bottom: 1px solid #1e293b; color: #e2e8f0; vertical-align: top; }
-    table.ptbl td.code { font-weight: 900; color: #38bdf8; white-space: nowrap; width: 38px; }
-    table.ptbl td.num { text-align: right; font-weight: 700; white-space: nowrap; }
-    table.ptbl tr.sec td { background: #1e3a8a; color: #bfdbfe; font-weight: 900; font-size: 9.3px; }
+    table.ptbl { width: 100%; border-collapse: collapse; font-size: 10px; }
+    table.ptbl td { padding: 3.5px 4px; border-bottom: 1px solid #e2e8f0; color: #1e293b; vertical-align: top; }
+    table.ptbl td.code { font-weight: 900; color: #1d4ed8; white-space: nowrap; width: 40px; }
+    table.ptbl td.num { text-align: right; font-weight: 800; white-space: nowrap; color: #0f172a; }
+    table.ptbl tr.sec td { background: #dbeafe; color: #1e3a8a; font-weight: 900; font-size: 10px; border-bottom: 1px solid #93c5fd; }
     table.ptbl tr.item { cursor: pointer; }
-    table.ptbl tr.item:hover { background: rgba(56, 189, 248, 0.18); }
-    table.ptbl tr.item.excluded td { color: #64748b; text-decoration: line-through; opacity: 0.58; }
-    table.ptbl tr.item.active-stage td { background: rgba(16, 185, 129, 0.15); }
-    table.ptbl tr.item.pending-stage td { opacity: 0.45; }
-    table.ptbl tr.tot td { background: #064e3b; color: #6ee7b7; font-weight: 900; font-size: 9.8px; padding: 4px; }
-    table.ptbl tr.sub td { background: #1e293b; color: #fde047; font-weight: 800; }
+    table.ptbl tr.item:hover { background: #eff6ff; }
+    table.ptbl tr.item.excluded td { color: #94a3b8; text-decoration: line-through; opacity: 0.65; }
+    table.ptbl tr.item.active-stage td { background: #ecfdf5; }
+    table.ptbl tr.item.pending-stage td { opacity: 0.55; }
+    table.ptbl tr.tot td { background: #d1fae5; color: #064e3b; font-weight: 900; font-size: 10.6px; padding: 5px 4px; }
+    table.ptbl tr.sub td { background: #fef3c7; color: #78350f; font-weight: 800; }
 
     /* Barra inferior Timeline EDT */
     .timeline-bar {
       position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 30;
-      width: min(920px, calc(100vw - 16px));
-      background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px);
-      border: 1.5px solid #38bdf8; border-radius: 10px; padding: 7px 12px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+      width: min(950px, calc(100vw - 16px));
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+      border: 1.8px solid #0f172a; border-radius: 12px; padding: 8px 13px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
     }
     .tl-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
     .tl-controls { display: flex; align-items: center; gap: 5px; }
     .tl-btn {
-      border: 1px solid #475569; background: #1e293b; color: #f8fafc;
-      border-radius: 6px; padding: 4px 9px; font-size: 10px; font-weight: 800; cursor: pointer;
+      border: 1.4px solid #1e293b; background: #f8fafc; color: #0f172a;
+      border-radius: 7px; padding: 4.5px 10px; font-size: 10.8px; font-weight: 800; cursor: pointer;
     }
-    .tl-btn:hover { background: #334155; border-color: #38bdf8; }
-    .tl-btn.play { background: linear-gradient(135deg, #059669, #047857); border-color: #6ee7b7; }
-    .tl-btn.play.running { background: linear-gradient(135deg, #dc2626, #991b1b); border-color: #fca5a5; }
-    .tl-title { font-size: 11px; font-weight: 900; color: #fde047; }
-    .tl-cost { font-size: 10.2px; font-weight: 800; color: #6ee7b7; }
-    .tl-steps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .tl-btn:hover { background: #e2e8f0; border-color: #1d4ed8; }
+    .tl-btn.play { background: #059669; border-color: #064e3b; color: #ffffff; }
+    .tl-btn.play.running { background: #dc2626; border-color: #7f1d1d; color: #ffffff; }
+    .tl-title { font-size: 11.8px; font-weight: 900; color: #0f172a; }
+    .tl-cost { font-size: 11px; font-weight: 900; color: #065f46; }
+    .tl-steps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
     .tl-chip {
-      border: 1px solid #334155; background: #0f172a; color: #94a3b8;
-      border-radius: 6px; padding: 4px 5px; font-size: 9px; font-weight: 800;
+      border: 1.3px solid #64748b; background: #f8fafc; color: #334155;
+      border-radius: 7px; padding: 5px 5px; font-size: 9.8px; font-weight: 800;
       text-align: center; cursor: pointer; transition: all 0.12s;
     }
-    .tl-chip:hover { border-color: #38bdf8; color: #ffffff; }
-    .tl-chip.done { background: rgba(6, 78, 59, 0.65); border-color: #10b981; color: #d1fae5; }
-    .tl-chip.current { background: #0284c7; border-color: #fde047; color: #ffffff; box-shadow: 0 0 8px rgba(56,189,248,0.45); }
+    .tl-chip:hover { border-color: #1d4ed8; color: #0f172a; background: #eff6ff; }
+    .tl-chip.done { background: #d1fae5; border-color: #065f46; color: #064e3b; }
+    .tl-chip.current { background: #1d4ed8; border-color: #0f172a; color: #ffffff; box-shadow: 0 2px 6px rgba(29,78,216,0.3); }
   </style>
 </head>
 <body>
@@ -212,7 +214,7 @@
       <button class="mbtn" id="m-Op3" onclick="setOption('Op3')">Op 3 · Intermedia ($81,7M)</button>
       <button class="mbtn" id="m-Op4A" onclick="setOption('Op4A')">Op 4A · Base Amp. ($70M)</button>
       <button class="mbtn" id="m-Op4B" onclick="setOption('Op4B')">Op 4B* · Mínima ($37,8M)</button>
-      <button class="mbtn" id="m-Op5B" onclick="setOption('Op5B')" style="color:#6ee7b7;">Op 5B · Sinfín Trasp. ($98,7M)</button>
+      <button class="mbtn" id="m-Op5B" onclick="setOption('Op5B')" style="color:#065f46;">Op 5B · Sinfín Trasp. ($98,7M)</button>
     </div>
 
     <div class="cam-btns">
@@ -224,8 +226,8 @@
       <button class="btn" onclick="setView('oficinas', this)">🏢 Oficinas / Cota</button>
       <button class="btn" onclick="toggleLeftPanel()">🗂️ Capas</button>
       <button class="btn" onclick="toggleRightPanel()">📋 EDT</button>
-      <button class="btn" style="border-color:#38bdf8;color:#fde047;" onclick="toggleTopbar(false)">➖ Barra</button>
-      <button class="btn" style="border-color:#10b981;color:#6ee7b7;" onclick="minimizeAllPanels()">🖥️ Vista Limpia</button>
+      <button class="btn" style="border-color:#0f172a;background:#fef3c7;color:#78350f;" onclick="toggleTopbar(false)">➖ Barra</button>
+      <button class="btn" style="border-color:#065f46;background:#d1fae5;color:#064e3b;" onclick="minimizeAllPanels()">🖥️ Vista Limpia</button>
     </div>
   </div>
 
@@ -1483,7 +1485,7 @@
     const labelsWrap = document.getElementById('labels-wrap');
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b1120);
+    scene.background = new THREE.Color(0xe6eef6);
 
     const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 180);
     camera.position.set(14.0, 22.0, 23.0);
@@ -1624,22 +1626,111 @@
     northMarker.add(nArrow);
     scene.add(northMarker);
 
-    // Muros perimetrales y Portón Oeste
+    // Muros perimetrales Oeste (con Puerta Peatonal Norte + Portón Vehicular Sur DESPEJADO)
     layers.walls.add(box(30, 7.4, 0.14, M.wall, 15, 3.7, -0.07));
     layers.walls.add(box(30, 7.4, 0.14, M.wall, 15, 3.7, 10.07));
     layers.walls.add(box(0.14, 7.4, 10, M.wall, 30.07, 3.7, 5));
-    layers.walls.add(box(0.14, 7.4, 4.5, M.wall, -0.07, 3.7, 2.25));
-    layers.walls.add(box(0.14, 2.9, 5.0, M.wall, -0.07, 5.95, 7.0));
-    layers.walls.add(box(0.18, 4.5, 0.16, M.yellow, 0, 2.25, 4.5));
-    layers.walls.add(box(0.18, 4.5, 0.16, M.yellow, 0, 2.25, 9.5));
-    layers.walls.add(box(0.18, 0.18, 5.16, M.yellow, 0, 4.5, 7.0));
+    // Tramo Norte fachada Oeste: muro alrededor de puerta peatonal (Z=0.70..1.75, Y=0..2.20)
+    layers.walls.add(box(0.14, 4.45, 0.70, M.wall, -0.07, 2.225, 0.35));
+    layers.walls.add(box(0.14, 2.25, 1.05, M.wall, -0.07, 3.325, 1.225));
+    layers.walls.add(box(0.14, 4.45, 3.05, M.wall, -0.07, 2.225, 3.275));
+    // Marco puerta peatonal (azul oscuro) + hoja vidrio semi-abierta
+    layers.walls.add(box(0.18, 2.20, 0.08, M.ral5002, 0, 1.10, 0.70));
+    layers.walls.add(box(0.18, 2.20, 0.08, M.ral5002, 0, 1.10, 1.75));
+    layers.walls.add(box(0.18, 0.08, 1.13, M.ral5002, 0, 2.20, 1.225));
+    layers.walls.add(box(0.06, 2.15, 0.96, M.glass, 0.42, 1.08, 1.18));
+    // Portón Vehicular Sur (Z=4.80..9.60, Y=0..4.30 -> 100% DESPEJADO, sin losa atravesada!)
+    layers.walls.add(box(0.14, 4.45, 0.40, M.wall, -0.07, 2.225, 9.80));
+    layers.walls.add(box(0.18, 4.30, 0.16, M.yellow, 0, 2.15, 4.80));
+    layers.walls.add(box(0.18, 4.30, 0.16, M.yellow, 0, 2.15, 9.60));
+    layers.walls.add(box(0.18, 0.18, 4.96, M.yellow, 0, 4.30, 7.20));
+    // Cortina enrollable recogida sobre el portón vehicular
+    layers.walls.add(cyl(0.16, 0.16, 4.80, M.darkSteel, -0.10, 4.22, 7.20, Math.PI / 2, 0));
+    // Demarcación amarilla carril vehicular despejado bajo P2
+    scene.add(box(5.6, 0.015, 0.10, M.yellow, 2.8, 0.01, 4.90));
+    scene.add(box(5.6, 0.015, 0.10, M.yellow, 2.8, 0.01, 9.50));
+    // Muro alto fachada Oeste en P2 (alrededor de 2 grandes ventanales exteriores)
+    layers.walls.add(box(0.14, 2.95, 10.0, M.officeWall, -0.07, 5.925, 5.0));
+    layers.walls.add(box(0.18, 1.25, 2.45, M.glass, 0, 5.92, 4.72));
+    layers.walls.add(box(0.18, 1.25, 2.50, M.glass, 0, 5.92, 8.15));
 
-    // Placa base existente de oficinas 2° piso (50 m²)
+    // =========================================================================
+    // OFICINAS 2° PISO (5.00 × 10.00 m = 50 m²) A Y = +4,55 m (LIBERA PORTÓN 4,30 m!)
+    // Con escalera L de acceso P1→P2, Baño P2, 5 puestos y Oficina Gerencial
+    // =========================================================================
     const gOffBase = new THREE.Group();
-    gOffBase.add(box(5.0, 0.18, 10.0, M.ral7035, 2.5, 3.2, 5.0));
-    gOffBase.add(box(5.0, 3.2, 0.12, M.officeWall, 2.5, 1.6, 4.2));
-    gOffBase.add(box(0.12, 3.2, 4.2, M.officeWall, 5.0, 1.6, 2.1));
+    const yOff = 4.55; // Base inferior 4,47 m -> 17 cm libre encima del portón de 4,30 m!
+    const offSlabMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.65 });
+    const offWallSolid = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.72, transparent: true, opacity: 0.86, side: THREE.DoubleSide });
+    const offGlassMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.34, roughness: 0.1, side: THREE.DoubleSide });
+    const deskMat = new THREE.MeshStandardMaterial({ color: 0xdbeafe, roughness: 0.45 });
+    const woodDesk = new THREE.MeshStandardMaterial({ color: 0xc28e5c, roughness: 0.6 });
+    const bathWall = new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.55, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
+
+    // Losa entrepiso (50 m² con hueco de escalera en esquina Norte X=0.15..3.85, Z=0.15..2.20)
+    gOffBase.add(box(5.0, 0.16, 7.80, offSlabMat, 2.5, yOff - 0.08, 6.10));
+    gOffBase.add(box(1.15, 0.16, 2.20, offSlabMat, 4.425, yOff - 0.08, 1.10));
+    // Columnas estructurales P1 (fuera del carril vehicular!)
+    for (let cz of [0.22, 4.45, 9.78]) {
+      gOffBase.add(box(0.22, yOff - 0.08, 0.22, M.darkSteel, 4.88, (yOff - 0.08) / 2, cz));
+    }
+    // Muro divisor P1 (separa lobby peatonal/escalera del paso de montacargas) + puerta interior P1
+    gOffBase.add(box(3.75, yOff - 0.14, 0.14, offWallSolid, 1.88, (yOff - 0.14) / 2, 4.45));
+    gOffBase.add(box(0.14, yOff - 0.14, 1.05, offWallSolid, 4.88, (yOff - 0.14) / 2, 3.92));
+    gOffBase.add(box(0.95, 2.15, 0.08, M.ral5002, 4.22, 1.075, 4.45)); // Puerta bodega ←→ lobby
+
+    // Escalera L de acceso P1 -> P2 (Tramo 1 sube Este, Descanso, Tramo 2 sube Oeste al 2° piso)
+    const stMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.55 });
+    const railRed = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.4 });
+    const nSteps1 = 9;
+    for (let i = 0; i < nSteps1; i++) {
+      gOffBase.add(box(0.30, 0.25, 0.90, stMat, 1.25 + i * 0.30, 0.125 + i * 0.25, 0.65));
+    }
+    // Descanso intermedio (Y = 2.27 m)
+    gOffBase.add(box(1.10, 0.14, 2.05, stMat, 4.40, 2.25, 1.15));
+    const nSteps2 = 9;
+    for (let i = 0; i < nSteps2; i++) {
+      gOffBase.add(box(0.30, 0.25, 0.90, stMat, 3.70 - i * 0.30, 2.38 + i * 0.25, 1.70));
+    }
+    // Baranda roja de protección en vacío de escalera P2
+    gOffBase.add(box(3.85, 0.06, 0.06, railRed, 2.0, yOff + 0.95, 2.22));
+    for (let rx of [0.25, 1.5, 2.75, 3.85]) {
+      gOffBase.add(box(0.05, 0.95, 0.05, railRed, rx, yOff + 0.475, 2.22));
+    }
+
+    // Baño P2 existente (1.60 × 1.75 m contra muro interior bodega, X=3.25..4.92, Z=2.30..4.05)
+    gOffBase.add(box(1.65, 2.45, 0.12, bathWall, 4.10, yOff + 1.225, 2.30));
+    gOffBase.add(box(1.65, 2.45, 0.12, bathWall, 4.10, yOff + 1.225, 4.05));
+    gOffBase.add(box(0.12, 2.45, 0.95, bathWall, 3.28, yOff + 1.225, 3.57));
+    gOffBase.add(box(0.06, 2.05, 0.72, M.ral7035, 3.28, yOff + 1.025, 2.72)); // Puerta baño
+    // Sanitario + lavamanos + ventanita alta a bodega
+    gOffBase.add(cyl(0.18, 0.15, 0.42, M.inox, 4.42, yOff + 0.21, 3.55));
+    gOffBase.add(box(0.45, 0.35, 0.20, M.inox, 4.65, yOff + 0.62, 3.55));
+    gOffBase.add(box(0.42, 0.14, 0.38, M.inox, 4.55, yOff + 0.85, 2.85));
+    gOffBase.add(box(0.16, 0.55, 0.75, offGlassMat, 4.95, yOff + 1.85, 3.15)); // Ventanita baño P2
+
+    // Estación café / agua adosada al muro húmedo del baño
+    gOffBase.add(box(0.60, 0.90, 1.15, M.yellow, 2.90, yOff + 0.45, 3.15));
+
+    // 5 Puestos operativos en P2 (isla de 4 + puesto coordinación)
+    for (let [px, pz] of [[1.65, 4.35], [1.65, 5.55], [2.45, 4.35], [2.45, 5.55], [1.55, 2.95]]) {
+      gOffBase.add(box(0.68, 0.74, 1.12, deskMat, px, yOff + 0.37, pz));
+      gOffBase.add(box(0.08, 0.32, 0.46, M.darkSteel, px, yOff + 0.90, pz)); // Monitor
+    }
+    // Archivo + impresora
+    gOffBase.add(box(0.55, 1.20, 1.20, M.ral7035, 4.45, yOff + 0.60, 5.55));
+
+    // Oficina Gerencial Privada (Z=6.40..9.95, X=0..5.0 -> 18 m²)
+    gOffBase.add(box(3.55, 2.45, 0.08, offGlassMat, 3.15, yOff + 1.225, 6.40)); // División vidrio templado
+    gOffBase.add(box(0.45, 2.45, 0.08, offGlassMat, 0.25, yOff + 1.225, 6.40));
+    gOffBase.add(box(0.88, 2.12, 0.06, M.ral5002, 0.92, yOff + 1.06, 6.40));   // Puerta Gerencia
+    // Escritorio gerencial en L + mesa juntas 4p + credenza
+    gOffBase.add(box(1.55, 0.75, 0.75, woodDesk, 1.55, yOff + 0.375, 8.95));
+    gOffBase.add(box(0.70, 0.75, 1.35, woodDesk, 1.10, yOff + 0.375, 8.15));
+    gOffBase.add(cyl(0.52, 0.52, 0.74, woodDesk, 3.45, yOff + 0.37, 8.20));
+    gOffBase.add(box(0.45, 0.85, 1.75, M.ral7035, 4.55, yOff + 0.425, 8.95));
     layers.walls.add(gOffBase);
+    registerItem(gOffBase, 'oficinas_cota', '3.2b', 'Oficinas 2° Piso (50 m²) + Accesos Despejados', 'Portón vehicular (4,8×4,3 m) 100% libre bajo losa a +4,55 m, puerta peatonal Norte, escalera L P1→P2, Baño P2, 5 puestos y Oficina Gerencial en vidrio.', [11.8, 7.6, 12.2], [2.5, 4.8, 5.2], '<b>P2</b> Oficinas 50 m²', 'civil');
 
     // Techo y cerchas (capa separada, apagada por defecto)
     for (let x = 5; x <= 30; x += 5) {
@@ -1659,19 +1750,21 @@
     }
     registerItem(g31, 'edt_3_1', '3.1', 'EDT 3.1 · Sellado Rejillas Piso Cota', 'Láminas de acero soldadas sobre rejillas de piso para tránsito limpio de montacargas y evitar pérdida de premezclas.', [12.0, 7.5, 11.5], [11.5, 0.4, 5.0], '<b>3.1</b> Sellado Rejillas', 'civil');
 
-    // EDT 3.2a — Techo Falso PVC blanco 7mm (Oficinas)
+    // EDT 3.2a — Techo Falso PVC blanco 7mm (Oficinas P2 a Y=7.02m)
     const g32a = getEdtGroup('3.2a');
-    g32a.add(box(4.88, 0.07, 9.8, M.pvcCeiling, 2.5, 6.25, 5.0));
-    g32a.add(box(4.88, 0.05, 4.1, M.pvcCeiling, 2.5, 3.05, 2.1));
-    registerItem(g32a, 'edt_3_2a', '3.2a', 'EDT 3.2a · Techo Falso PVC Blanco 7mm', 'Cielo raso en lámina PVC blanco 7 mm en área de oficinas Piso 1 y Piso 2 (50 m²). Incluido en Op1, Op2 y Op3.', [9.5, 8.2, 11.5], [2.5, 6.3, 5.0], '<b>3.2a</b> Cielo Raso PVC', 'civil');
+    g32a.add(box(4.88, 0.06, 9.8, M.pvcCeiling, 2.5, 7.02, 5.0));
+    g32a.add(box(4.88, 0.05, 4.3, M.pvcCeiling, 2.5, 4.36, 2.2));
+    registerItem(g32a, 'edt_3_2a', '3.2a', 'EDT 3.2a · Techo Falso PVC Blanco 7mm', 'Cielo raso en lámina PVC blanco 7 mm en área de oficinas Piso 1 y Piso 2 (50 m²). Incluido en Op1, Op2 y Op3.', [9.5, 8.2, 11.5], [2.5, 7.02, 5.0], '<b>3.2a</b> Cielo Raso PVC', 'civil');
 
-    // EDT 3.2b — División Mixta Oficina Gerencia + Ventana Supervisión
+    // EDT 3.2b — División Mixta Oficina Gerencia + Ventana Supervisión (sobre losa +4.55m)
     const g32b = getEdtGroup('3.2b');
-    g32b.add(box(0.14, 3.1, 10.0, M.drywall, 5.0, 4.78, 5.0));
-    g32b.add(box(0.18, 1.25, 2.8, M.glass, 5.0, 4.95, 6.5));
-    g32b.add(box(0.20, 0.08, 2.88, M.darkSteel, 5.0, 5.58, 6.5));
-    g32b.add(box(0.20, 0.08, 2.88, M.darkSteel, 5.0, 4.32, 6.5));
-    registerItem(g32b, 'edt_3_2b', '3.2b', 'EDT 3.2b · División Oficina Gerencia + Ventana', 'Cerramiento mixto Drywall/vidrio en 2° piso con ventana panorámica de supervisión directa sobre la planta.', [11.5, 6.8, 11.0], [5.0, 5.1, 6.5], '<b>3.2b</b> Oficinas + Ventana', 'civil');
+    g32b.add(box(0.14, 2.45, 3.0, M.drywall, 5.0, 5.775, 1.50));
+    g32b.add(box(0.14, 2.45, 3.4, M.drywall, 5.0, 5.775, 5.70));
+    g32b.add(box(0.14, 2.45, 2.6, M.drywall, 5.0, 5.775, 8.70));
+    g32b.add(box(0.18, 1.15, 2.2, M.glass, 5.0, 5.95, 8.10));
+    g32b.add(box(0.20, 0.08, 2.28, M.darkSteel, 5.0, 6.53, 8.10));
+    g32b.add(box(0.20, 0.08, 2.28, M.darkSteel, 5.0, 5.37, 8.10));
+    registerItem(g32b, 'edt_3_2b', '3.2b', 'EDT 3.2b · División Oficina Gerencia + Ventana', 'Cerramiento mixto Drywall/vidrio en 2° piso (+4,55 m) con ventana panorámica de supervisión directa sobre la planta.', [11.5, 7.4, 11.0], [5.0, 5.95, 8.10], '<b>3.2b</b> Oficinas + Ventana', 'civil');
 
     // EDT 3.3a / 3.3b — 6 Reflectores LED Refuerzo Bodega Cota
     const g33 = getEdtGroup('3.3a');
@@ -2417,6 +2510,12 @@
     } else if (params.get('view') === 'traspaso') {
       camera.position.set(17.2, 3.7, 4.9);
       controls.target.set(23.5, 3.3, 6.2);
+    } else if (params.get('view') === 'oficinas') {
+      camera.position.set(11.8, 9.2, 12.6);
+      controls.target.set(2.5, 4.2, 5.0);
+    } else if (params.get('view') === 'fachada') {
+      camera.position.set(-10.5, 5.8, 12.2);
+      controls.target.set(1.5, 3.6, 4.8);
     }
 
     animate();
