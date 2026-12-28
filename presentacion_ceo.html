@@ -215,7 +215,7 @@
       animation: winIn 0.2s ease;
     }
     .slide.active { display: block; }
-    .slide.cad-slide {
+      .slide.cad-slide {
       max-width: 1560px;
       padding: 10px 12px;
       height: calc(100vh - 156px);
@@ -225,6 +225,17 @@
       gap: 8px;
     }
     .slide.cad-slide.active { display: flex; }
+    body.cad-max .topbar, body.cad-max .bottombar, body.cad-max .edit-banner { display: none !important; }
+    body.cad-max .app-shell { padding: 4px; gap: 0; }
+    body.cad-max .stage { padding: 0; }
+    body.cad-max .slide.cad-slide { height: calc(100vh - 8px); max-width: 100%; border-radius: 12px; padding: 6px 8px; }
+    .cad-tb-restore {
+      display: none; position: fixed; top: 10px; right: 12px; z-index: 45;
+      background: rgba(255,255,255,0.95); border: 1.8px solid var(--outline-strong);
+      border-radius: 999px; padding: 5px 12px; gap: 6px; align-items: center;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.18);
+    }
+    .cad-tb-restore.show { display: inline-flex; }
 
     @keyframes winIn {
       from { opacity: 0; transform: translateY(5px) scale(0.996); }
@@ -1092,6 +1103,9 @@
             <div class="cs-lbl">Opción Seleccionada</div>
             <div class="cs-val" id="cs-name" style="font-size:1.15rem;">Opción 3 · Dos Tolvas + Sinfín (Línea B Lista)</div>
             <div id="cs-desc" style="font-size:0.82rem;color:var(--ink-soft);margin-top:2px;"></div>
+            <div style="margin-top:8px;">
+              <button class="cbtn blue" id="cs-cad-btn" onclick="openCadPreset(selectedPathId)" style="padding:6px 12px;font-size:0.82rem;">📐 Abrir Opción Seleccionada en CAD 3D →</button>
+            </div>
           </div>
           <div>
             <div class="cs-lbl">Fase 1 Base (Sin IVA)</div>
@@ -1236,8 +1250,8 @@
                 Llenadora Big Bag 600 kg (±600 g) con doble tornillo — mismo principio de la ensacadora actual de NOVAMIX. Soporte y repuestos en Colombia sin aduana.
               </p>
               <div class="prov-actions">
-                <button class="cbtn active" onclick="openCadPreset('5b')">📐 Ver Op. 3 (Sinfín) en 3D</button>
-                <button class="cbtn" onclick="openCadPreset('1')">🏭 Ver Op. 4 (Pesa Pack) en 3D</button>
+                <button class="cbtn active" onclick="openCadPreset('Op3')">📐 Ver Op. 3 (Sinfín) en 3D</button>
+                <button class="cbtn" onclick="openCadPreset('Op4')">🏭 Ver Op. 4 (Pesa Pack) en 3D</button>
                 <a class="cbtn amber" href="05_Cotizaciones_Renders_y_Fotos/Cotizacion_Tecnisol_Ensacadora_27.7M.pdf" target="_blank">📄 Tecnisol PDF ($27,7M)</a>
               </div>
             </div>
@@ -1267,8 +1281,8 @@
                 Estación Big Bag en acero carbono RAL 7035 (+opcionales Alim./Mesa +22,2k €). Opción 6 automatiza toda la Línea A: sacos, paletizador PFT-900.1 y enfardadora ENF-500.
               </p>
               <div class="prov-actions">
-                <button class="cbtn blue" onclick="openCadPreset('enesval_bb')">📐 Ver Op. 5 (Big Bag) en 3D</button>
-                <button class="cbtn blue" onclick="openCadPreset('enesval_full')">📐 Ver Op. 6 (Full) en 3D</button>
+                <button class="cbtn blue" onclick="openCadPreset('Op5')">📐 Ver Op. 5 (Big Bag) en 3D</button>
+                <button class="cbtn blue" onclick="openCadPreset('Op6')">📐 Ver Op. 6 (Full) en 3D</button>
                 <a class="cbtn amber" href="05_Cotizaciones_Renders_y_Fotos/Oferta_ENESVAL_3322026.pdf" target="_blank">📄 Oferta ENESVAL PDF</a>
               </div>
             </div>
@@ -1330,36 +1344,38 @@
            LÁMINA 5 (id=s4): VISOR CAD 3D (VENTANA CLARA + CONTORNO NEGRITO)
            =================================================================== -->
       <section class="slide cad-slide" data-slide-id="s4" data-title="5. CAD 3D">
-        <div class="cad-toolbar">
+        <div class="cad-tb-restore" id="cad-tb-restore">
+          <span id="cad-tb-restore-lbl" style="font-size:0.75rem;font-weight:900;color:var(--ink);">Op. 3</span>
+          <button class="tbtn" onclick="toggleCadToolbar(true)">➕ Opciones</button>
+          <button class="tbtn" id="btn-cad-unmax" onclick="toggleCadMaximize(false)" style="display:none;">↙ Salir</button>
+        </div>
+        <div class="cad-toolbar" id="cad-toolbar">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;">
-            <!-- GRUPO PESA PACK (COLOMBIA) -->
+            <!-- LAS 6 OPCIONES EN UN SOLO VISOR CAD 3D UNIFICADO -->
             <div class="cad-group">
-              <span class="cad-grp-lbl">🇨🇴 Pesa Pack</span>
-              <button class="cad-seg-btn co" id="cad-b-op1" onclick="loadCadPreset('op1')">Op. 1 · Tal Cual</button>
-              <button class="cad-seg-btn co active" id="cad-b-5b" onclick="loadCadPreset('5b')">Op. 3 · Sinfín A→B</button>
-              <button class="cad-seg-btn co" id="cad-b-1" onclick="loadCadPreset('1')">Op. 4 · Pesa Pack</button>
+              <span class="cad-grp-lbl">🇨🇴 Pesa Pack / Local</span>
+              <button class="cad-seg-btn co" id="cad-b-Op1" onclick="loadCadPreset('Op1')">Op. 1 · Tal Cual</button>
+              <button class="cad-seg-btn co" id="cad-b-Op2" onclick="loadCadPreset('Op2')">Op. 2 · 1 Tolva</button>
+              <button class="cad-seg-btn co active" id="cad-b-Op3" onclick="loadCadPreset('Op3')">Op. 3 ★ · Sinfín A→B</button>
+              <button class="cad-seg-btn co" id="cad-b-Op4" onclick="loadCadPreset('Op4')">Op. 4 · Pesa Pack</button>
             </div>
 
-            <!-- GRUPO ENESVAL (ESPAÑA) -->
             <div class="cad-group">
-              <span class="cad-grp-lbl">🇪🇸 Español</span>
-              <button class="cad-seg-btn es" id="cad-b-en-bb" onclick="loadCadPreset('enesval_bb')">Op. 5 · Big Bag (48k €)</button>
-              <button class="cad-seg-btn es" id="cad-b-en-full" onclick="loadCadPreset('enesval_full')">Op. 6 · Full (544,8k €)</button>
-            </div>
-
-            <!-- SIMULACIÓN PANTÓGRAFO -->
-            <div class="cad-group">
-              <button class="cad-seg-btn" id="cad-b-en-nv" onclick="loadCadPreset('enesval_nv')" title="Simulación 1–2: Carga Mezcladora y Big Bag">🚜 Pantógrafo / Sim. 1–2</button>
+              <span class="cad-grp-lbl">🇪🇸 ENESVAL</span>
+              <button class="cad-seg-btn es" id="cad-b-Op5" onclick="loadCadPreset('Op5')">Op. 5 · Big Bag</button>
+              <button class="cad-seg-btn es" id="cad-b-Op6" onclick="loadCadPreset('Op6')">Op. 6 · Full</button>
             </div>
           </div>
 
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;flex-shrink:0;">
-            <span id="cad-mode-label" class="cad-mode-pill">Rota: clic izq. · Zoom: rueda</span>
-            <a class="cbtn blue" id="cad-open-ext" href="01_Visor_CAD_3D/Visor_CAD_3D_Montaje_EDT_NOVAMIX.html?op=Op5B&step=6&view=traspaso" target="_blank" style="padding:5px 10px;font-size:0.78rem;white-space:nowrap;">⛶ Pantalla Completa</a>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:nowrap;flex-shrink:0;">
+            <span id="cad-mode-label" class="cad-mode-pill">Op. 3 ★ · Sinfín A→B</span>
+            <button class="cbtn" onclick="toggleCadToolbar(false)" style="padding:5px 8px;font-size:0.75rem;white-space:nowrap;" title="Ocultar barra de opciones CAD">➖ Ocultar Barra</button>
+            <button class="cbtn amber" id="btn-cad-max" onclick="toggleCadMaximize()" style="padding:5px 9px;font-size:0.75rem;white-space:nowrap;" title="Maximizar CAD dentro de la ventana">⛶ Maximizar</button>
+            <a class="cbtn blue" id="cad-open-ext" href="01_Visor_CAD_3D/Visor_CAD_3D_Montaje_EDT_NOVAMIX.html?op=Op3&step=6" target="_blank" style="padding:5px 9px;font-size:0.75rem;white-space:nowrap;">↗ Abrir Solo</a>
           </div>
         </div>
         <div class="cad-frame-wrap">
-          <iframe id="cad-iframe" title="Visor CAD 3D NOVAMIX" src="about:blank"></iframe>
+          <iframe id="cad-iframe" title="Visor CAD 3D Unificado NOVAMIX (6 Opciones)" src="about:blank"></iframe>
         </div>
       </section>
 
@@ -1522,23 +1538,24 @@
         base: 99480000, iva: 17424900, cotaIncluded: true, oilIncluded: false, carbonDelta: 0,
         f2Base: 326300000, f2Label: 'Fase 2: Reubicar + Big Bag',
         variants: null,
-        note: 'Mismo mueble + San Isidro ($10,7M) + Fletes ($9,75M) + Mueble ($5M) + Sensores ($2M) ($89,8M sin acab. Cota)',
+        note: 'Ensacadora DIRECTO bajo tolva de Mezcladora (Línea A) · Tolva B libre',
         desc: 'Incluye todos los fijos reales: Entrega San Isidro ($10,7M), camiones/grúa ($9,75M), instalación y pintura del mueble ($5,0M), cableado sensores ($2,0M), overhaul ($2,0M) y Tecnisol.',
         svg: `<svg class="pcard-svg" viewBox="0 0 280 80" xmlns="http://www.w3.org/2000/svg">
           <line x1="12" y1="70" x2="268" y2="70" stroke="#94a3b8" stroke-width="1.5"/>
-          <rect x="44" y="34" width="192" height="6" rx="1.5" fill="#475569" stroke="#0f172a" stroke-width="1.2"/>
-          <rect x="48" y="40" width="6" height="30" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+          <rect x="34" y="34" width="212" height="6" rx="1.5" fill="#475569" stroke="#0f172a" stroke-width="1.2"/>
+          <rect x="38" y="40" width="6" height="30" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
           <rect x="137" y="40" width="6" height="30" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
-          <rect x="226" y="40" width="6" height="30" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
-          <rect x="64" y="12" width="52" height="22" rx="3" fill="#dbeafe" stroke="#0f172a" stroke-width="1.4"/>
-          <text x="90" y="26" text-anchor="middle" font-size="8.2" font-weight="900" fill="#0c4a6e">Mezcladora</text>
-          <polygon points="72,40 108,40 100,56 80,56" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.2"/>
-          <text x="90" y="66" text-anchor="middle" font-size="7.5" font-weight="800" fill="#334155">Línea A</text>
-          <polygon points="168,20 212,20 202,44 178,44" fill="#d1fae5" stroke="#0f172a" stroke-width="1.2"/>
-          <rect x="166" y="46" width="48" height="22" rx="3" fill="#a7f3d0" stroke="#0f172a" stroke-width="1.3"/>
-          <text x="190" y="59" text-anchor="middle" font-size="7.8" font-weight="900" fill="#064e3b">Ensac. 25k</text>
-          <text x="190" y="14" text-anchor="middle" font-size="7.5" font-weight="800" fill="#047857">Línea B</text>
-          <text x="140" y="77.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="#64748b">VISTA FRONTAL · MUEBLE ORIGINAL INTACTO</text>
+          <rect x="236" y="40" width="6" height="30" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+          <rect x="54" y="8" width="68" height="19" rx="3" fill="#dbeafe" stroke="#0f172a" stroke-width="1.3"/>
+          <text x="88" y="20.5" text-anchor="middle" font-size="7.6" font-weight="900" fill="#0c4a6e">Mezcladora</text>
+          <polygon points="62,27 114,27 104,44 72,44" fill="#bfdbfe" stroke="#0f172a" stroke-width="1.2"/>
+          <text x="88" y="38.5" text-anchor="middle" font-size="6.4" font-weight="900" fill="#0c4a6e">Tolva A</text>
+          <rect x="60" y="46" width="56" height="22" rx="3" fill="#a7f3d0" stroke="#065f46" stroke-width="1.4"/>
+          <text x="88" y="59.5" text-anchor="middle" font-size="7.6" font-weight="900" fill="#064e3b">Ensac. 25k</text>
+          <polygon points="168,20 216,20 206,42 178,42" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <text x="192" y="34" text-anchor="middle" font-size="6.8" font-weight="800" fill="#475569">Tolva B</text>
+          <text x="192" y="57" text-anchor="middle" font-size="6.8" font-weight="800" fill="#64748b">(Libre / Sin máq.)</text>
+          <text x="140" y="77.5" text-anchor="middle" font-size="6.7" font-weight="700" fill="#64748b">TAL CUAL HOY · ENSACADORA BAJO MEZCLADORA</text>
         </svg>`
       },
       {
@@ -1546,22 +1563,24 @@
         base: 100700000, iva: 17656700, cotaIncluded: true, oilIncluded: false, carbonDelta: 0,
         f2Base: 317800000, f2Label: 'Fase 2: Reubicar + Big Bag',
         variants: null,
-        note: 'Mueble cortado a la mitad (+$1,22M) · Libera espacio lateral',
-        desc: 'Incluye todos los fijos (Overhaul + San Isidro + Racks + Redes + Tecnisol) y recorta el mezzanine por la mitad dejando 1 sola tolva alimentando la ensacadora.',
+        note: 'Mueble cortado a la mitad (+$1,22M) · Mezcladora + 1 Tolva + Ensac. debajo',
+        desc: 'Incluye todos los fijos y recorta el mezzanine por la mitad dejando únicamente la Mezcladora con 1 sola tolva alimentando la ensacadora directamente debajo.',
         svg: `<svg class="pcard-svg" viewBox="0 0 280 80" xmlns="http://www.w3.org/2000/svg">
           <line x1="12" y1="70" x2="268" y2="70" stroke="#94a3b8" stroke-width="1.5"/>
           <rect x="26" y="20" width="96" height="48" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
           <text x="74" y="42" text-anchor="middle" font-size="8" font-weight="800" fill="#64748b">Zona libre</text>
           <text x="74" y="54" text-anchor="middle" font-size="7" font-weight="700" fill="#94a3b8">✂ Corte mitad</text>
           <line x1="130" y1="12" x2="130" y2="68" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>
-          <rect x="138" y="34" width="108" height="6" rx="1.5" fill="#475569" stroke="#0f172a" stroke-width="1.2"/>
+          <rect x="138" y="34" width="112" height="6" rx="1.5" fill="#475569" stroke="#0f172a" stroke-width="1.2"/>
           <rect x="142" y="40" width="6" height="30" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
-          <rect x="236" y="40" width="6" height="30" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
-          <polygon points="168,14 216,14 205,40 179,40" fill="#d1fae5" stroke="#0f172a" stroke-width="1.4"/>
-          <text x="192" y="29" text-anchor="middle" font-size="7.5" font-weight="900" fill="#064e3b">1 TOLVA</text>
-          <rect x="166" y="43" width="52" height="25" rx="3" fill="#a7f3d0" stroke="#0f172a" stroke-width="1.3"/>
-          <text x="192" y="58" text-anchor="middle" font-size="8" font-weight="900" fill="#064e3b">Ensac. 25k</text>
-          <text x="140" y="77.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="#64748b">VISTA FRONTAL · MEZZANINE CORTADO (1 TOLVA)</text>
+          <rect x="240" y="40" width="6" height="30" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
+          <rect x="160" y="6" width="68" height="17" rx="3" fill="#dbeafe" stroke="#0f172a" stroke-width="1.3"/>
+          <text x="194" y="17.5" text-anchor="middle" font-size="7.2" font-weight="900" fill="#0c4a6e">Mezcladora</text>
+          <polygon points="168,23 220,23 209,43 179,43" fill="#d1fae5" stroke="#0f172a" stroke-width="1.3"/>
+          <text x="194" y="35.5" text-anchor="middle" font-size="6.8" font-weight="900" fill="#064e3b">1 TOLVA</text>
+          <rect x="166" y="45" width="56" height="23" rx="3" fill="#a7f3d0" stroke="#065f46" stroke-width="1.3"/>
+          <text x="194" y="59" text-anchor="middle" font-size="7.6" font-weight="900" fill="#064e3b">Ensac. 25k</text>
+          <text x="140" y="77.5" text-anchor="middle" font-size="6.7" font-weight="700" fill="#64748b">CORTADA · MEZCL. + 1 TOLVA + ENSAC. DEBAJO</text>
         </svg>`
       },
       {
@@ -1687,37 +1706,15 @@
     ];
 
     const CAD_PRESETS = {
-      'op1': {
-        btnId: 'cad-b-op1',
-        url: '01_Visor_CAD_3D/Visor_CAD_3D_Montaje_EDT_NOVAMIX.html?op=Op1&step=6',
-        label: 'Opción 1 · Traslado Tal Cual ($99,5M Base)'
-      },
-      '5b': {
-        btnId: 'cad-b-5b',
-        url: '01_Visor_CAD_3D/Visor_CAD_3D_Montaje_EDT_NOVAMIX.html?op=Op3&step=6&view=traspaso',
-        label: 'Opción 3 · Sinfín Traspaso (Línea A → B)'
-      },
-      '1': {
-        btnId: 'cad-b-1',
-        url: '01_Visor_CAD_3D/Visor_CAD_3D_Montaje_EDT_NOVAMIX.html?op=Op4&step=6',
-        label: 'Opción 4 · Pesa Pack Completa (Inox / Carbono)'
-      },
-      'enesval_bb': {
-        btnId: 'cad-b-en-bb',
-        url: '01_Visor_CAD_3D/Visor_CAD_3D_ENESVAL_NOVAMIX.html?mode=bb_only',
-        label: 'Opción 5 · ENESVAL Solo Big Bag (48k €)'
-      },
-      'enesval_full': {
-        btnId: 'cad-b-en-full',
-        url: '01_Visor_CAD_3D/Visor_CAD_3D_ENESVAL_NOVAMIX.html?mode=full',
-        label: 'Opción 6 · ENESVAL Línea Completa (544,8k €)'
-      },
-      'enesval_nv': {
-        btnId: 'cad-b-en-nv',
-        url: '01_Visor_CAD_3D/Visor_CAD_3D_ENESVAL_NOVAMIX.html?mode=novamix',
-        label: 'Pesa Pack + Simulaciones Pantógrafo'
-      }
+      'Op1': { btnId: 'cad-b-Op1', op: 'Op1', label: 'Op. 1 · Tal Cual (Ensac. bajo Mezcladora)' },
+      'Op2': { btnId: 'cad-b-Op2', op: 'Op2', label: 'Op. 2 · 1 Tolva Cortada' },
+      'Op3': { btnId: 'cad-b-Op3', op: 'Op3', label: 'Op. 3 ★ · Sinfín A→B' },
+      'Op4': { btnId: 'cad-b-Op4', op: 'Op4', label: 'Op. 4 · Big Bag Pesa Pack' },
+      'Op5': { btnId: 'cad-b-Op5', op: 'Op5', label: 'Op. 5 · ENESVAL Big Bag (48k €)' },
+      'Op6': { btnId: 'cad-b-Op6', op: 'Op6', label: 'Op. 6 · ENESVAL Full (544,8k €)' }
     };
+    const UNIFIED_CAD = '01_Visor_CAD_3D/Visor_CAD_3D_Montaje_EDT_NOVAMIX.html';
+    const CAD_ALIASES = { 'op1': 'Op1', '5b': 'Op3', '5a': 'Op3', '1': 'Op4', 'enesval_bb': 'Op5', 'enesval_full': 'Op6', 'enesval_nv': 'Op4' };
 
     let selectedPathId = 'Op3';
     function fmtCOP(v) { return '$' + Math.round(v).toLocaleString('es-CO'); }
@@ -1767,6 +1764,7 @@
             ${varsHtml}
           </div>
           <div class="pnote">${p.note}</div>
+          <button class="cbtn ${p.rec ? 'active' : 'blue'}" style="padding:4px 8px;font-size:0.73rem;margin-top:3px;justify-content:center;" onclick="event.stopPropagation();openCadPreset('${p.id}')">📐 Ver ${p.id.replace('Op','Op. ')} en CAD 3D</button>
         </div>`;
       }).join('');
 
@@ -1812,8 +1810,11 @@
       document.querySelectorAll('.slide').forEach(s => {
         s.classList.toggle('active', s.dataset.slideId === id);
       });
+      if (id !== 's4' && document.body.classList.contains('cad-max')) {
+        toggleCadMaximize(false);
+      }
       if (id === 's4' && !cadLoaded) {
-        loadCadPreset('5b', true);
+        loadCadPreset(selectedPathId || 'Op3', true);
       }
       renderTabs();
       const vis = getVisibleSlides();
@@ -1821,19 +1822,51 @@
       document.getElementById('progress-info').textContent = `Lámina ${idx} de ${vis.length} · Usa ← y → para navegar`;
     }
 
+    function openCadPreset(presetKey) {
+      loadCadPreset(presetKey, false);
+    }
+
     function loadCadPreset(presetKey, stayOnCurrent) {
-      if (presetKey === '5a') presetKey = '5b';
-      const preset = CAD_PRESETS[presetKey] || CAD_PRESETS['5b'];
-      cadLoaded = true;
-      document.getElementById('cad-iframe').src = preset.url;
-      document.getElementById('cad-open-ext').href = preset.url;
+      const key = CAD_PRESETS[presetKey] ? presetKey : (CAD_ALIASES[presetKey] || 'Op3');
+      const preset = CAD_PRESETS[key];
+      const iframe = document.getElementById('cad-iframe');
+      const extUrl = `${UNIFIED_CAD}?op=${preset.op}&step=6`;
+      if (!cadLoaded || !iframe.src || iframe.src === 'about:blank') {
+        cadLoaded = true;
+        iframe.src = `${extUrl}&embed=1`;
+      } else {
+        try {
+          iframe.contentWindow.postMessage({ type: 'setOption', op: preset.op }, '*');
+        } catch (e) {
+          iframe.src = `${extUrl}&embed=1`;
+        }
+      }
+      document.getElementById('cad-open-ext').href = extUrl;
       document.getElementById('cad-mode-label').textContent = preset.label;
+      const rLbl = document.getElementById('cad-tb-restore-lbl');
+      if (rLbl) rLbl.textContent = preset.label;
       document.querySelectorAll('.cad-seg-btn').forEach(b => b.classList.remove('active'));
       const btn = document.getElementById(preset.btnId);
       if (btn) btn.classList.add('active');
       if (!stayOnCurrent && currentSlideId !== 's4') {
         goSlide('s4');
       }
+    }
+
+    function toggleCadToolbar(show) {
+      const tb = document.getElementById('cad-toolbar');
+      const rb = document.getElementById('cad-tb-restore');
+      tb.style.display = show ? 'flex' : 'none';
+      rb.classList.toggle('show', !show);
+    }
+
+    function toggleCadMaximize(forceOn) {
+      const on = (typeof forceOn === 'boolean') ? forceOn : !document.body.classList.contains('cad-max');
+      document.body.classList.toggle('cad-max', on);
+      const bMax = document.getElementById('btn-cad-max');
+      const bUn = document.getElementById('btn-cad-unmax');
+      if (bMax) bMax.textContent = on ? '↙ Normal' : '⛶ Maximizar';
+      if (bUn) bUn.style.display = on ? 'inline-block' : 'none';
     }
 
     function nextSlide() {
@@ -1961,7 +1994,7 @@
     const urlParams = new URLSearchParams(window.location.search);
     const urlCad = urlParams.get('cad');
     const urlSlide = urlParams.get('slide');
-    if (urlCad && CAD_PRESETS[urlCad]) {
+    if (urlCad && (CAD_PRESETS[urlCad] || CAD_ALIASES[urlCad])) {
       loadCadPreset(urlCad, false);
     } else {
       goSlide(urlSlide && slideOrder.includes(urlSlide) ? urlSlide : getVisibleSlides()[0]);

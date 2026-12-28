@@ -76,6 +76,28 @@
     }
     .restore-left-btn { left: 8px; border: 1.8px solid #1d4ed8; }
     .restore-right-btn { right: 8px; border: 1.8px solid #059669; }
+    .restore-timeline-btn {
+      position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%); z-index: 30; display: none;
+      background: rgba(255, 255, 255, 0.96); color: #0f172a;
+      border: 1.8px solid #0f172a; border-radius: 999px; padding: 6px 14px;
+      font-size: 11px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    }
+    .mbtn.enesval.active { background: #1d4ed8; border-color: #0f172a; color: #ffffff; box-shadow: 0 2px 5px rgba(29,78,216,0.28); }
+    .topbar-restore .rbtn.mode.enesval.active { background: #1d4ed8; border-color: #0f172a; color: #ffffff; }
+    .op-indicator {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #eff6ff; border: 1.4px solid #1d4ed8; color: #1e3a8a;
+      border-radius: 999px; padding: 2px 9px; font-size: 10px; font-weight: 900; white-space: nowrap;
+    }
+    .layer-presets { display: flex; gap: 4px; margin-bottom: 7px; flex-wrap: wrap; }
+    .lpbtn {
+      flex: 1; border: 1.3px solid #334155; background: #f8fafc; color: #0f172a;
+      border-radius: 6px; padding: 4px 5px; font-size: 9.8px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .lpbtn:hover { background: #dbeafe; border-color: #1d4ed8; }
+    .lbl3d.enesval { background: #eff6ff; border-color: #1e40af; color: #1e3a8a; }
+    .lbl3d.enesval b { color: #1d4ed8; }
 
     /* Panel Izquierdo */
     .panel-left {
@@ -189,28 +211,39 @@
 
   <!-- RESTAURAR BARRA SUPERIOR -->
   <div class="topbar-restore" id="topbar-restore">
-    <button class="rbtn" onclick="toggleTopbar(true)">➕ Barra</button>
+    <button class="rbtn" onclick="toggleTopbar(true)">➕ Barra / Vistas</button>
     <button class="rbtn mode" id="rm-Op1" onclick="setOption('Op1')">Op 1</button>
     <button class="rbtn mode" id="rm-Op2" onclick="setOption('Op2')">Op 2</button>
-    <button class="rbtn mode active" id="rm-Op3" onclick="setOption('Op3')">Op 3 Sinfín</button>
-    <button class="rbtn mode" id="rm-Op4" onclick="setOption('Op4')">Op 4 Pesa Pack</button>
+    <button class="rbtn mode active" id="rm-Op3" onclick="setOption('Op3')">Op 3 ★</button>
+    <button class="rbtn mode" id="rm-Op4" onclick="setOption('Op4')">Op 4</button>
+    <button class="rbtn mode enesval" id="rm-Op5" onclick="setOption('Op5')">Op 5</button>
+    <button class="rbtn mode enesval" id="rm-Op6" onclick="setOption('Op6')">Op 6</button>
+    <button class="rbtn" id="btn-toggle-labels" onclick="toggleAllLabels()" title="Mostrar u ocultar etiquetas 3D">🏷️ Etiquetas</button>
+    <button class="rbtn" onclick="restoreAllPanels()" title="Restaurar todos los paneles">🖥️ Todo</button>
   </div>
 
   <button class="restore-left-btn" id="btn-restore-left" onclick="toggleLeftPanel(true)">➕ Capas / Etapas</button>
   <button class="restore-right-btn" id="btn-restore-right" onclick="toggleRightPanel(true)">📋 EDT y Costos</button>
+  <button class="restore-timeline-btn" id="btn-restore-timeline" onclick="toggleTimeline(true)">➕ Montaje (Etapa 6/6)</button>
 
   <!-- BARRA SUPERIOR -->
   <div class="topbar" id="topbar">
     <div class="brand">
-      <div class="kicker">CAD 3D Escala 1:1 — Montaje Nueva Planta Bodega Azul Cota (30×10 m) · Vinculado a EDT Maestra</div>
-      <h1>Simulador de Montaje por EDT — NOVAMIX Animal Nutrition S.A.S.</h1>
+      <div class="kicker">CAD 3D Unificado Escala 1:1 · Las 6 Opciones (Pesa Pack + ENESVAL) · Bodega Azul Cota 30×10 m</div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a id="link-back-pres" href="../presentacion_ceo.html" class="btn" style="text-decoration:none;background:#eff6ff;border-color:#1d4ed8;color:#1e3a8a;padding:3px 8px;font-size:10.2px;">← Presentación</a>
+        <h1>Visor CAD 3D y Montaje — NOVAMIX</h1>
+        <span class="op-indicator" id="active-op-badge">Mostrando: Op 3 ★ · Sinfín A→B</span>
+      </div>
     </div>
 
     <div class="mode-switch">
       <button class="mbtn" id="m-Op1" onclick="setOption('Op1')">Op 1 · Tal Cual ($99,5M)</button>
       <button class="mbtn" id="m-Op2" onclick="setOption('Op2')">Op 2 · 1 Tolva ($100,7M)</button>
-      <button class="mbtn active" id="m-Op3" onclick="setOption('Op3')" style="color:#065f46;">Op 3 · Sinfín A→B ($116,5M)</button>
+      <button class="mbtn active" id="m-Op3" onclick="setOption('Op3')">Op 3 ★ · Sinfín A→B ($116,5M)</button>
       <button class="mbtn" id="m-Op4" onclick="setOption('Op4')">Op 4 · Pesa Pack ($411,8M)</button>
+      <button class="mbtn enesval" id="m-Op5" onclick="setOption('Op5')">Op 5 · ENESVAL BB (~$417,4M)</button>
+      <button class="mbtn enesval" id="m-Op6" onclick="setOption('Op6')">Op 6 · ENESVAL Full (~$2.769M)</button>
     </div>
 
     <div class="cam-btns">
@@ -234,12 +267,24 @@
       <button class="min-btn" onclick="toggleLeftPanel(false)">➖ Minimizar</button>
     </div>
 
-    <label class="chk-row"><input type="checkbox" id="chk-lbl-edt" checked onchange="updateLabelVis()" /> Etiquetas Rubros EDT</label>
-    <label class="chk-row"><input type="checkbox" id="chk-lbl-rk" checked onchange="updateLabelVis()" /> Numeración Racks (R-01 a R-17)</label>
-    <label class="chk-row"><input type="checkbox" id="chk-walls" checked onchange="toggleLayer('walls', this.checked)" /> Muros Perimetrales y Portón</label>
-    <label class="chk-row"><input type="checkbox" id="chk-roof" onchange="toggleLayer('roof', this.checked)" /> 🏗️ Techo y Cerchas (Separado)</label>
+    <div class="layer-presets">
+      <button class="lpbtn" onclick="applyLayerPreset('all')">👁️ Todo</button>
+      <button class="lpbtn" onclick="applyLayerPreset('no_racks')">📦 Sin Racks</button>
+      <button class="lpbtn" onclick="applyLayerPreset('process_only')">⚙️ Solo Proceso</button>
+    </div>
+
+    <label class="chk-row"><input type="checkbox" id="chk-racks" checked onchange="toggleLayer('racks', this.checked)" /> 📦 Racks (R-01 a R-17)</label>
+    <label class="chk-row"><input type="checkbox" id="chk-walls" checked onchange="toggleLayer('outerWalls', this.checked)" /> 🧱 Muros Perimetrales y Portón</label>
+    <label class="chk-row"><input type="checkbox" id="chk-offices" checked onchange="toggleLayer('offices', this.checked)" /> 🏢 Oficinas P2, Baños y Escalera</label>
+    <label class="chk-row"><input type="checkbox" id="chk-pvc" checked onchange="toggleLayer('pvc', this.checked)" /> ⬜ Techo Falso PVC (P2)</label>
+    <label class="chk-row"><input type="checkbox" id="chk-roof" onchange="toggleLayer('roof', this.checked)" /> 🏗️ Techo y Cerchas Bodega</label>
+    <label class="chk-row"><input type="checkbox" id="chk-heavy" checked onchange="toggleLayer('heavy', this.checked)" /> 🚜 Planta, Montacargas y R-07</label>
+    <label class="chk-row"><input type="checkbox" id="chk-process" checked onchange="toggleLayer('process', this.checked)" /> ⚙️ Torre, Mezcladora y Empaque</label>
     <label class="chk-row"><input type="checkbox" id="chk-conn" checked onchange="toggleLayer('redes', this.checked)" /> ⚡ Puentes Aéreos (Eléct./Aceite/Aire)</label>
-    <label class="chk-row"><input type="checkbox" id="chk-anim" checked onchange="animOn = this.checked" /> Animación Operación (Etapa 6)</label>
+    <div style="border-top:1px solid #cbd5e1;margin:5px 0 6px;"></div>
+    <label class="chk-row"><input type="checkbox" id="chk-lbl-edt" checked onchange="updateLabelVis()" /> 🏷️ Etiquetas Rubros EDT</label>
+    <label class="chk-row"><input type="checkbox" id="chk-lbl-rk" checked onchange="updateLabelVis()" /> 🔢 Numeración Racks (R-01 a R-17)</label>
+    <label class="chk-row"><input type="checkbox" id="chk-anim" checked onchange="animOn = this.checked" /> ▶️ Animación Operación (Etapa 6)</label>
 
     <div class="opt-box" id="op3-oil-box">
       <label class="chk-row" style="margin:0;">
@@ -257,7 +302,7 @@
     </div>
 
     <div class="stage-list">
-      <div class="ptitle" style="margin-bottom:5px;">Secuencia de Montaje (Clic)</div>
+      <div class="ptitle" style="margin-bottom:5px;">Orden de Montaje (Opción Activa)</div>
       <div id="stage-cards-wrap"></div>
     </div>
   </div>
@@ -265,7 +310,7 @@
   <!-- PANEL DERECHO: TABLA EDT -->
   <div class="panel-right" id="panel-right">
     <div class="phdr">
-      <h2 id="edt-panel-title">EDT MAESTRA — OPCIÓN 1</h2>
+      <h2 id="edt-panel-title">EDT MAESTRA — OPCIÓN 3</h2>
       <button class="min-btn" onclick="toggleRightPanel(false)">➖ Minimizar</button>
     </div>
 
@@ -292,11 +337,14 @@
     <div class="tl-top">
       <div class="tl-controls">
         <button class="tl-btn" onclick="stepStage(-1)">⏮ Anterior</button>
-        <button class="tl-btn play" id="btn-play" onclick="togglePlay()">▶️ Reproducir Montaje</button>
+        <button class="tl-btn play" id="btn-play" onclick="togglePlay()">▶️ Reproducir</button>
         <button class="tl-btn" onclick="stepStage(1)">⏭ Siguiente</button>
       </div>
       <div class="tl-title" id="tl-title">Etapa 6/6: Planta Operando (100% Montaje Completado)</div>
-      <div class="tl-cost" id="tl-cost">Acumulado montado: $0 Base</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="tl-cost" id="tl-cost">Acumulado montado: $0 Base</div>
+        <button class="min-btn" onclick="toggleTimeline(false)" title="Minimizar barra de montaje">➖</button>
+      </div>
     </div>
     <div class="tl-steps" id="tl-steps"></div>
   </div>
@@ -1357,40 +1405,118 @@
 } )();
   </script>
   <script>
-    const EDT_ITEMS = [{"edt": "1.1", "actividad": "Soplado y limpieza general en alturas San Isidro", "responsable": "Equipo propio NOVAMIX", "ivaRegimen": "N/A", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 0, "iva": 0, "total": 0}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}}}, {"edt": "1.2", "actividad": "Desmonte traslado y montaje 17 Racks", "responsable": "Contratista Estanteria", "ivaRegimen": "19%", "ops": {"Op1": {"base": 7000000, "iva": 1330000, "total": 8330000}, "Op2": {"base": 7000000, "iva": 1330000, "total": 8330000}, "Op3": {"base": 7000000, "iva": 1330000, "total": 8330000}, "Op4": {"base": 7000000, "iva": 1330000, "total": 8330000}, "Op4_SoloBB": {"base": 7000000, "iva": 1330000, "total": 8330000}}}, {"edt": "1.3", "actividad": "Desinstalacion electrica e hidraulica San Isidro (50% de 7M)", "responsable": "Victor Herrera y Javier Diaz", "ivaRegimen": "0% Exento", "ops": {"Op1": {"base": 3500000, "iva": 0, "total": 3500000}, "Op2": {"base": 3500000, "iva": 0, "total": 3500000}, "Op3": {"base": 3500000, "iva": 0, "total": 3500000}, "Op4": {"base": 3500000, "iva": 0, "total": 3500000}, "Op4_SoloBB": {"base": 3500000, "iva": 0, "total": 3500000}}}, {"edt": "1.4", "actividad": "Desconexion control G. Rendon (1.5M) + Desmonte mecanico Ensacadora Tecnisol (10M)", "responsable": "Gabriel Rendon / Tecnisol", "ivaRegimen": "19%", "ops": {"Op1": {"base": 11500000, "iva": 2185000, "total": 13685000}, "Op2": {"base": 11500000, "iva": 2185000, "total": 13685000}, "Op3": {"base": 11500000, "iva": 2185000, "total": 13685000}, "Op4": {"base": 11500000, "iva": 2185000, "total": 13685000}, "Op4_SoloBB": {"base": 11500000, "iva": 2185000, "total": 13685000}}}, {"edt": "1.5", "actividad": "Kit insumos overhaul y mantenimiento maquinas San Isidro", "responsable": "Ferreteria + MO Propia", "ivaRegimen": "19%", "ops": {"Op1": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op2": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op3": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op4": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op4_SoloBB": {"base": 2000000, "iva": 380000, "total": 2380000}}}, {"edt": "1.6", "actividad": "Instalacion del Mueble: materiales, pintura, soldadura y adecuacion", "responsable": "Taller / Ferreteria / MO", "ivaRegimen": "19%", "ops": {"Op1": {"base": 5000000, "iva": 950000, "total": 5950000}, "Op2": {"base": 5000000, "iva": 950000, "total": 5950000}, "Op3": {"base": 5000000, "iva": 950000, "total": 5950000}, "Op4": {"base": 5000000, "iva": 950000, "total": 5950000}, "Op4_SoloBB": {"base": 5000000, "iva": 950000, "total": 5950000}}}, {"edt": "1.6b", "actividad": "Corte y cierre estructural del Mueble a la mitad (1 sola tolva)", "responsable": "Ferreteria + MO Propia", "ivaRegimen": "19%", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 1220000, "iva": 231800, "total": 1451800}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 0, "iva": 0, "total": 0}, "Op4_SoloBB": {"base": 1220000, "iva": 231800, "total": 1451800}}}, {"edt": "1.7", "actividad": "Traslado especializado Montacargas Electrico (5.0M) + Grua Planta Electrica (0.5M)", "responsable": "Transporte Especializado", "ivaRegimen": "19%", "ops": {"Op1": {"base": 5500000, "iva": 1045000, "total": 6545000}, "Op2": {"base": 5500000, "iva": 1045000, "total": 6545000}, "Op3": {"base": 5500000, "iva": 1045000, "total": 6545000}, "Op4": {"base": 5500000, "iva": 1045000, "total": 6545000}, "Op4_SoloBB": {"base": 5500000, "iva": 1045000, "total": 6545000}}}, {"edt": "1.8", "actividad": "Fletes camiones: 2 viajes oficinas/enseres (1.0M) + 5 viajes maquinaria/estructura (3.25M)", "responsable": "Transporte Carga Sabana", "ivaRegimen": "19%", "ops": {"Op1": {"base": 4250000, "iva": 807500, "total": 5057500}, "Op2": {"base": 4250000, "iva": 807500, "total": 5057500}, "Op3": {"base": 4250000, "iva": 807500, "total": 5057500}, "Op4": {"base": 4250000, "iva": 807500, "total": 5057500}, "Op4_SoloBB": {"base": 4250000, "iva": 807500, "total": 5057500}}}, {"edt": "2.1", "actividad": "Arreglo y resane epoxico de piso bodega San Isidro + corte/sello pernos", "responsable": "Contratista Locativo", "ivaRegimen": "19%", "ops": {"Op1": {"base": 3000000, "iva": 570000, "total": 3570000}, "Op2": {"base": 3000000, "iva": 570000, "total": 3570000}, "Op3": {"base": 3000000, "iva": 570000, "total": 3570000}, "Op4": {"base": 3000000, "iva": 570000, "total": 3570000}, "Op4_SoloBB": {"base": 3000000, "iva": 570000, "total": 3570000}}}, {"edt": "2.2a", "actividad": "Tapar huecos de tuberias y resanes puntuales en muros San Isidro", "responsable": "Locativo / Ferreteria", "ivaRegimen": "19%", "ops": {"Op1": {"base": 400000, "iva": 76000, "total": 476000}, "Op2": {"base": 400000, "iva": 76000, "total": 476000}, "Op3": {"base": 400000, "iva": 76000, "total": 476000}, "Op4": {"base": 400000, "iva": 76000, "total": 476000}, "Op4_SoloBB": {"base": 400000, "iva": 76000, "total": 476000}}}, {"edt": "2.2b", "actividad": "Reparacion y pintura completa de oficinas San Isidro (materiales + MO)", "responsable": "Pintor + Ayudante Ext.", "ivaRegimen": "19%", "ops": {"Op1": {"base": 3800000, "iva": 722000, "total": 4522000}, "Op2": {"base": 3800000, "iva": 722000, "total": 4522000}, "Op3": {"base": 3800000, "iva": 722000, "total": 4522000}, "Op4": {"base": 3800000, "iva": 722000, "total": 4522000}, "Op4_SoloBB": {"base": 3800000, "iva": 722000, "total": 4522000}}}, {"edt": "2.3", "actividad": "Limpieza industrial completa entrega San Isidro (1 semana / 8 personas + insumos)", "responsable": "Cuadrilla Aseo Industrial", "ivaRegimen": "19%", "ops": {"Op1": {"base": 3500000, "iva": 665000, "total": 4165000}, "Op2": {"base": 3500000, "iva": 665000, "total": 4165000}, "Op3": {"base": 3500000, "iva": 665000, "total": 4165000}, "Op4": {"base": 3500000, "iva": 665000, "total": 4165000}, "Op4_SoloBB": {"base": 3500000, "iva": 665000, "total": 4165000}}}, {"edt": "3.1", "actividad": "Lamina sellado tapas de alcantarillado bajo estanteria izquierda Cota", "responsable": "Compra Acero + MO Propia", "ivaRegimen": "19%", "ops": {"Op1": {"base": 400000, "iva": 76000, "total": 476000}, "Op2": {"base": 400000, "iva": 76000, "total": 476000}, "Op3": {"base": 400000, "iva": 76000, "total": 476000}, "Op4": {"base": 400000, "iva": 76000, "total": 476000}, "Op4_SoloBB": {"base": 400000, "iva": 76000, "total": 476000}}}, {"edt": "3.2a", "actividad": "Techo Falso PVC blanco 7mm Oficinas P2 Cota (50 m2)", "responsable": "Instalador PVC", "ivaRegimen": "19%", "ops": {"Op1": {"base": 3380000, "iva": 642200, "total": 4022200}, "Op2": {"base": 3380000, "iva": 642200, "total": 4022200}, "Op3": {"base": 3380000, "iva": 642200, "total": 4022200}, "Op4": {"base": 3380000, "iva": 642200, "total": 4022200}, "Op4_SoloBB": {"base": 3380000, "iva": 642200, "total": 4022200}}}, {"edt": "3.2b", "actividad": "Division Mixta Oficina Gerencia + Ventana Supervision Cota", "responsable": "Contratista Drywall/Vidrio", "ivaRegimen": "19%", "ops": {"Op1": {"base": 3150000, "iva": 598500, "total": 3748500}, "Op2": {"base": 3150000, "iva": 598500, "total": 3748500}, "Op3": {"base": 3150000, "iva": 598500, "total": 3748500}, "Op4": {"base": 3150000, "iva": 598500, "total": 3748500}, "Op4_SoloBB": {"base": 3150000, "iva": 598500, "total": 3748500}}}, {"edt": "3.3a", "actividad": "Suministro 6 reflectores LED refuerzo Bodega Cota", "responsable": "Proveedor Iluminacion", "ivaRegimen": "19%", "ops": {"Op1": {"base": 1800000, "iva": 342000, "total": 2142000}, "Op2": {"base": 1800000, "iva": 342000, "total": 2142000}, "Op3": {"base": 1800000, "iva": 342000, "total": 2142000}, "Op4": {"base": 1800000, "iva": 342000, "total": 2142000}, "Op4_SoloBB": {"base": 1800000, "iva": 342000, "total": 2142000}}}, {"edt": "3.3b", "actividad": "MO conexion 6 reflectores Bodega Cota", "responsable": "Victor Herrera y Javier Diaz", "ivaRegimen": "0% Exento", "ops": {"Op1": {"base": 420000, "iva": 0, "total": 420000}, "Op2": {"base": 420000, "iva": 0, "total": 420000}, "Op3": {"base": 420000, "iva": 0, "total": 420000}, "Op4": {"base": 420000, "iva": 0, "total": 420000}, "Op4_SoloBB": {"base": 420000, "iva": 0, "total": 420000}}}, {"edt": "3.4a", "actividad": "Materiales Cuarto Herramientas Drywall doble cara Cota", "responsable": "Compra Livianos", "ivaRegimen": "19%", "ops": {"Op1": {"base": 2070000, "iva": 393300, "total": 2463300}, "Op2": {"base": 2070000, "iva": 393300, "total": 2463300}, "Op3": {"base": 2070000, "iva": 393300, "total": 2463300}, "Op4": {"base": 2070000, "iva": 393300, "total": 2463300}, "Op4_SoloBB": {"base": 2070000, "iva": 393300, "total": 2463300}}}, {"edt": "3.4b", "actividad": "MO construccion Cuarto Herramientas Drywall Cota", "responsable": "Instalador Drywall", "ivaRegimen": "19%", "ops": {"Op1": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op2": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op3": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op4": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op4_SoloBB": {"base": 1300000, "iva": 247000, "total": 1547000}}}, {"edt": "4.1", "actividad": "MO instalacion electrica neumatica e hidraulica en Cota (50% de 7M)", "responsable": "Victor Herrera y Javier Diaz", "ivaRegimen": "0% Exento", "ops": {"Op1": {"base": 3500000, "iva": 0, "total": 3500000}, "Op2": {"base": 3500000, "iva": 0, "total": 3500000}, "Op3": {"base": 3500000, "iva": 0, "total": 3500000}, "Op4": {"base": 3500000, "iva": 0, "total": 3500000}, "Op4_SoloBB": {"base": 3500000, "iva": 0, "total": 3500000}}}, {"edt": "4.2", "actividad": "Pernos y chazos de anclaje Mueble y maquinas", "responsable": "Ferreteria Industrial", "ivaRegimen": "19%", "ops": {"Op1": {"base": 380000, "iva": 72200, "total": 452200}, "Op2": {"base": 380000, "iva": 72200, "total": 452200}, "Op3": {"base": 380000, "iva": 72200, "total": 452200}, "Op4": {"base": 380000, "iva": 72200, "total": 452200}, "Op4_SoloBB": {"base": 380000, "iva": 72200, "total": 452200}}}, {"edt": "4.3", "actividad": "Tolva de Relleno Mezcladora 1.25x1.04m Inox + cortina + malla", "responsable": "Taller Inox", "ivaRegimen": "19%", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 4200000, "iva": 798000, "total": 4998000}, "Op4_SoloBB": {"base": 4200000, "iva": 798000, "total": 4998000}}}, {"edt": "4.4", "actividad": "Red Superior Aspiracion de Polvos 6 pulg a Extractor Finos", "responsable": "Ducteria Industrial", "ivaRegimen": "19%", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 2100000, "iva": 399000, "total": 2499000}, "Op4_SoloBB": {"base": 1100000, "iva": 209000, "total": 1309000}}}, {"edt": "4.5a", "actividad": "Materiales 5 lamparas hermeticas LED IP65 bajo Torre", "responsable": "Proveedor Electrico", "ivaRegimen": "19%", "ops": {"Op1": {"base": 630000, "iva": 119700, "total": 749700}, "Op2": {"base": 630000, "iva": 119700, "total": 749700}, "Op3": {"base": 630000, "iva": 119700, "total": 749700}, "Op4": {"base": 630000, "iva": 119700, "total": 749700}, "Op4_SoloBB": {"base": 630000, "iva": 119700, "total": 749700}}}, {"edt": "4.5b", "actividad": "MO conexion 5 lamparas bajo Torre", "responsable": "Victor Herrera y Javier Diaz", "ivaRegimen": "0% Exento", "ops": {"Op1": {"base": 350000, "iva": 0, "total": 350000}, "Op2": {"base": 350000, "iva": 0, "total": 350000}, "Op3": {"base": 350000, "iva": 0, "total": 350000}, "Op4": {"base": 350000, "iva": 0, "total": 350000}, "Op4_SoloBB": {"base": 350000, "iva": 0, "total": 350000}}}, {"edt": "4.7", "actividad": "Sinfin Traspaso Automatico Linea A -> Linea B Inox 304 (8 pulg x 3.5m) + 3 Sensores + Control", "responsable": "Taller Inox / Gabriel Rendon", "ivaRegimen": "19%", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 17000000, "iva": 3230000, "total": 20230000}, "Op4": {"base": 0, "iva": 0, "total": 0}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}}}, {"edt": "5.1", "actividad": "Tanque Pesaje Aceite Inox 304 (30kg/6bar) + Electrovalvulas y Control", "responsable": "Fabricante Inox", "ivaRegimen": "19%", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 8500000, "iva": 1615000, "total": 10115000}, "Op4_SoloBB": {"base": 8500000, "iva": 1615000, "total": 10115000}}}, {"edt": "5.2", "actividad": "Materiales Hidraulica Puente Aereo PVC Presion 1 pulg (200 PSI) + 3 Cheques", "responsable": "Tuberia PVC / Bronce", "ivaRegimen": "19%", "ops": {"Op1": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op2": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op3": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op4": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op4_SoloBB": {"base": 1300000, "iva": 247000, "total": 1547000}}}, {"edt": "5.3", "actividad": "Materiales Neumatica Puente Aereo Galv 3/4 + FRL + Soporteria Strut", "responsable": "Tuberia Galv / Neumatica", "ivaRegimen": "19%", "ops": {"Op1": {"base": 2150000, "iva": 408500, "total": 2558500}, "Op2": {"base": 2150000, "iva": 408500, "total": 2558500}, "Op3": {"base": 2150000, "iva": 408500, "total": 2558500}, "Op4": {"base": 2150000, "iva": 408500, "total": 2558500}, "Op4_SoloBB": {"base": 2150000, "iva": 408500, "total": 2558500}}}, {"edt": "6.1", "actividad": "Cableado de sensores y control desde Tablero Principal (Gabriel Rendon)", "responsable": "Gabriel Rendon", "ivaRegimen": "19%", "ops": {"Op1": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op2": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op3": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op4": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op4_SoloBB": {"base": 2000000, "iva": 380000, "total": 2380000}}}, {"edt": "7.1.1", "actividad": "Tolva Reempaque Big Bag H=90cm con extraccion polvos", "responsable": "Taller Metalmecanico", "ivaRegimen": "19%", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 5000000, "iva": 950000, "total": 5950000}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}}}, {"edt": "7.1.2", "actividad": "Montaje mecanico + electrico interno Ensacadora Cota (saldo Cot. Tecnisol 27.7M)", "responsable": "Tecnisol", "ivaRegimen": "19%", "ops": {"Op1": {"base": 17700000, "iva": 3363000, "total": 21063000}, "Op2": {"base": 17700000, "iva": 3363000, "total": 21063000}, "Op3": {"base": 17700000, "iva": 3363000, "total": 21063000}, "Op4": {"base": 17700000, "iva": 3363000, "total": 21063000}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}}}, {"edt": "7.1.3", "actividad": "Puesta en marcha Ensacadora (Pesa Pack 4 dias habiles)", "responsable": "Pesa Pack", "ivaRegimen": "19%", "ops": {"Op1": {"base": 9500000, "iva": 1805000, "total": 11305000}, "Op2": {"base": 9500000, "iva": 1805000, "total": 11305000}, "Op3": {"base": 9500000, "iva": 1805000, "total": 11305000}, "Op4": {"base": 9500000, "iva": 1805000, "total": 11305000}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}}}, {"edt": "7.2.1", "actividad": "Llenadora Big Bags JBPV-1000-DS-304-CT Inox 304 (600kg +-600g)", "responsable": "Pesa Pack", "ivaRegimen": "19%", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 268000000, "iva": 50920000, "total": 318920000}, "Op4_SoloBB": {"base": 268000000, "iva": 50920000, "total": 318920000}}}, {"edt": "7.2.2", "actividad": "Sistema de Inflado y Aspiracion Big Bag (2 valvulas 4 pulg)", "responsable": "Pesa Pack", "ivaRegimen": "19%", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 24500000, "iva": 4655000, "total": 29155000}, "Op4_SoloBB": {"base": 24500000, "iva": 4655000, "total": 29155000}}}, {"edt": "7.2.3", "actividad": "Flete Manizales a Cota y descargue", "responsable": "Flota propia NOVAMIX", "ivaRegimen": "N/A", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 0, "iva": 0, "total": 0}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}}}];
-    const EDT_SUMMARIES = {"SUBTOTAL OPERATIVO SIN BIG BAG": {"edt": "SUBTOTAL OPERATIVO SIN BIG BAG", "actividad": "", "responsable": "", "ivaRegimen": "", "ops": {"Op1": {"base": 99480000, "iva": 17424900, "total": 116904900}, "Op2": {"base": 100700000, "iva": 17656700, "total": 118356700}, "Op3": {"base": 116480000, "iva": 20654900, "total": 137134900}, "Op4": {"base": 119280000, "iva": 21186900, "total": 140466900}, "Op4_SoloBB": {"base": 87300000, "iva": 15110700, "total": 102410700}}}, "OPCIONAL 5.1": {"edt": "OPCIONAL 5.1", "actividad": "Adicional Opcional Tanque Pesaje Aceite (corrige merma >10%)", "responsable": "Fabricante Inox", "ivaRegimen": "19%", "ops": {"Op1": {"base": 8500000, "iva": 1615000, "total": 10115000}, "Op2": {"base": 8500000, "iva": 1615000, "total": 10115000}, "Op3": {"base": 8500000, "iva": 1615000, "total": 10115000}, "Op4": {"base": 0, "iva": 0, "total": 0}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}}}, "GRAN TOTAL FASE 1": {"edt": "GRAN TOTAL FASE 1", "actividad": "", "responsable": "", "ivaRegimen": "", "ops": {"Op1": {"base": 99480000, "iva": 17424900, "total": 116904900}, "Op2": {"base": 100700000, "iva": 17656700, "total": 118356700}, "Op3": {"base": 116480000, "iva": 20654900, "total": 137134900}, "Op4": {"base": 411780000, "iva": 76761900, "total": 488541900}, "Op4_SoloBB": {"base": 379800000, "iva": 70685700, "total": 450485700}}}, "FASE 2 FUTURA (OP1/2/3->OP4)": {"edt": "FASE 2 FUTURA (OP1/2/3->OP4)", "actividad": "Big Bag Pesa Pack ($292.5M) + Tolva 90cm/Mezcl/Asp/Reubicacion", "responsable": "Tecnisol / Pesa Pack / Talleres", "ivaRegimen": "19%", "ops": {"Op1": {"base": 326300000, "iva": 61997000, "total": 388297000}, "Op2": {"base": 317800000, "iva": 60382000, "total": 378182000}, "Op3": {"base": 303800000, "iva": 57722000, "total": 361522000}, "Op4": {"base": 0, "iva": 0, "total": 0}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}}}};
-    const STAGES = [
-      { id: 0, short: '0. Vacía', name: 'Bodega Azul Vacía (Base Civil)', desc: 'Estructura civil existente en Parcelas de Cota: losa 30×10 m, muros perimetrales, portón Oeste y placa base de oficinas.' },
-      { id: 1, short: '1. Cap. 3 Civil', name: 'Cap. 3: Adecuación Bodega Cota', desc: 'Sellado de rejillas (3.1), cuarto de herramientas Drywall R-07 (3.4), cielo raso PVC (3.2a), división oficina gerencia (3.2b) y 6 reflectores LED (3.3).' },
-      { id: 2, short: '2. Cap. 1 Racks', name: 'Cap. 1: Racks (17) y Equipos Pesados', desc: 'Montaje de los 17 Racks de 5 niveles (1.2), ubicación de Planta Eléctrica y traslado del Montacargas Eléctrico con pantógrafo (1.7).' },
-      { id: 3, short: '3. Cap. 4 Torre', name: 'Cap. 1.6 y 4: Mueble, Mezcladora y Polvos', desc: 'Armado y soldadura del Mueble (+4,44 m) y caracol (1.6), anclajes (4.2), Mezcladora 1.600 kg empotrada (1.5), Tolva de Relleno (4.3), Aspiración Ø6" (4.4) y 5 LED IP65 (4.5).' },
-      { id: 4, short: '4. Cap. 5–6 Redes', name: 'Cap. 4.1, 5 y 6: Puentes Aéreos y Control', desc: 'Acometida eléctrica aérea y Tablero T-MZ (4.1/6.1), Tanque Pesaje Aceite Inox 30 kg (5.1), Hidráulica PVC 1" (5.2) y Neumática Galv 3/4" (5.3).' },
-      { id: 5, short: '5. Cap. 7 Empaque', name: 'Cap. 7: Líneas de Empaque (Sacos y Big Bag)', desc: 'Mini-Tolva H=90 cm en Tolva A (7.1.1), Ensacadora 25 kg y puesta en marcha (7.1.2/7.1.3), Estación Big Bag Pesa Pack 600 kg + Inflado (7.2.1/7.2.2).' },
-      { id: 6, short: '6. Operando', name: 'Planta Operando (100% Montaje Completado)', desc: 'Todas las etapas instaladas, pruebas en carga y operación continua de producción y empaque en Bodega Azul.' }
-    ];
+    const EDT_ITEMS = [{"edt": "1.1", "actividad": "Soplado y limpieza general en alturas San Isidro", "responsable": "Equipo propio NOVAMIX", "ivaRegimen": "N/A", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 0, "iva": 0, "total": 0}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}, "Op5": {"base": 0, "iva": 0, "total": 0}, "Op6": {"base": 0, "iva": 0, "total": 0}}}, {"edt": "1.2", "actividad": "Desmonte traslado y montaje 17 Racks", "responsable": "Contratista Estanteria", "ivaRegimen": "19%", "ops": {"Op1": {"base": 7000000, "iva": 1330000, "total": 8330000}, "Op2": {"base": 7000000, "iva": 1330000, "total": 8330000}, "Op3": {"base": 7000000, "iva": 1330000, "total": 8330000}, "Op4": {"base": 7000000, "iva": 1330000, "total": 8330000}, "Op4_SoloBB": {"base": 7000000, "iva": 1330000, "total": 8330000}, "Op5": {"base": 7000000, "iva": 1330000, "total": 8330000}, "Op6": {"base": 7000000, "iva": 1330000, "total": 8330000}}}, {"edt": "1.3", "actividad": "Desinstalacion electrica e hidraulica San Isidro (50% de 7M)", "responsable": "Victor Herrera y Javier Diaz", "ivaRegimen": "0% Exento", "ops": {"Op1": {"base": 3500000, "iva": 0, "total": 3500000}, "Op2": {"base": 3500000, "iva": 0, "total": 3500000}, "Op3": {"base": 3500000, "iva": 0, "total": 3500000}, "Op4": {"base": 3500000, "iva": 0, "total": 3500000}, "Op4_SoloBB": {"base": 3500000, "iva": 0, "total": 3500000}, "Op5": {"base": 3500000, "iva": 0, "total": 3500000}, "Op6": {"base": 3500000, "iva": 0, "total": 3500000}}}, {"edt": "1.4", "actividad": "Desconexion control G. Rendon (1.5M) + Desmonte mecanico Ensacadora Tecnisol (10M)", "responsable": "Gabriel Rendon / Tecnisol", "ivaRegimen": "19%", "ops": {"Op1": {"base": 11500000, "iva": 2185000, "total": 13685000}, "Op2": {"base": 11500000, "iva": 2185000, "total": 13685000}, "Op3": {"base": 11500000, "iva": 2185000, "total": 13685000}, "Op4": {"base": 11500000, "iva": 2185000, "total": 13685000}, "Op4_SoloBB": {"base": 11500000, "iva": 2185000, "total": 13685000}, "Op5": {"base": 11500000, "iva": 2185000, "total": 13685000}, "Op6": {"base": 11500000, "iva": 2185000, "total": 13685000}}}, {"edt": "1.5", "actividad": "Kit insumos overhaul y mantenimiento maquinas San Isidro", "responsable": "Ferreteria + MO Propia", "ivaRegimen": "19%", "ops": {"Op1": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op2": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op3": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op4": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op4_SoloBB": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op5": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op6": {"base": 2000000, "iva": 380000, "total": 2380000}}}, {"edt": "1.6", "actividad": "Instalacion del Mueble: materiales, pintura, soldadura y adecuacion", "responsable": "Taller / Ferreteria / MO", "ivaRegimen": "19%", "ops": {"Op1": {"base": 5000000, "iva": 950000, "total": 5950000}, "Op2": {"base": 5000000, "iva": 950000, "total": 5950000}, "Op3": {"base": 5000000, "iva": 950000, "total": 5950000}, "Op4": {"base": 5000000, "iva": 950000, "total": 5950000}, "Op4_SoloBB": {"base": 5000000, "iva": 950000, "total": 5950000}, "Op5": {"base": 5000000, "iva": 950000, "total": 5950000}, "Op6": {"base": 6220000, "iva": 1181800, "total": 7401800}}}, {"edt": "1.6b", "actividad": "Corte y cierre estructural del Mueble a la mitad (1 sola tolva)", "responsable": "Ferreteria + MO Propia", "ivaRegimen": "19%", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 1220000, "iva": 231800, "total": 1451800}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 0, "iva": 0, "total": 0}, "Op4_SoloBB": {"base": 1220000, "iva": 231800, "total": 1451800}, "Op5": {"base": 0, "iva": 0, "total": 0}, "Op6": {"base": 0, "iva": 0, "total": 0}}}, {"edt": "1.7", "actividad": "Traslado especializado Montacargas Electrico (5.0M) + Grua Planta Electrica (0.5M)", "responsable": "Transporte Especializado", "ivaRegimen": "19%", "ops": {"Op1": {"base": 5500000, "iva": 1045000, "total": 6545000}, "Op2": {"base": 5500000, "iva": 1045000, "total": 6545000}, "Op3": {"base": 5500000, "iva": 1045000, "total": 6545000}, "Op4": {"base": 5500000, "iva": 1045000, "total": 6545000}, "Op4_SoloBB": {"base": 5500000, "iva": 1045000, "total": 6545000}, "Op5": {"base": 5500000, "iva": 1045000, "total": 6545000}, "Op6": {"base": 5500000, "iva": 1045000, "total": 6545000}}}, {"edt": "1.8", "actividad": "Fletes camiones: 2 viajes oficinas/enseres (1.0M) + 5 viajes maquinaria/estructura (3.25M)", "responsable": "Transporte Carga Sabana", "ivaRegimen": "19%", "ops": {"Op1": {"base": 4250000, "iva": 807500, "total": 5057500}, "Op2": {"base": 4250000, "iva": 807500, "total": 5057500}, "Op3": {"base": 4250000, "iva": 807500, "total": 5057500}, "Op4": {"base": 4250000, "iva": 807500, "total": 5057500}, "Op4_SoloBB": {"base": 4250000, "iva": 807500, "total": 5057500}, "Op5": {"base": 4250000, "iva": 807500, "total": 5057500}, "Op6": {"base": 4250000, "iva": 807500, "total": 5057500}}}, {"edt": "2.1", "actividad": "Arreglo y resane epoxico de piso bodega San Isidro + corte/sello pernos", "responsable": "Contratista Locativo", "ivaRegimen": "19%", "ops": {"Op1": {"base": 3000000, "iva": 570000, "total": 3570000}, "Op2": {"base": 3000000, "iva": 570000, "total": 3570000}, "Op3": {"base": 3000000, "iva": 570000, "total": 3570000}, "Op4": {"base": 3000000, "iva": 570000, "total": 3570000}, "Op4_SoloBB": {"base": 3000000, "iva": 570000, "total": 3570000}, "Op5": {"base": 3000000, "iva": 570000, "total": 3570000}, "Op6": {"base": 3000000, "iva": 570000, "total": 3570000}}}, {"edt": "2.2a", "actividad": "Tapar huecos de tuberias y resanes puntuales en muros San Isidro", "responsable": "Locativo / Ferreteria", "ivaRegimen": "19%", "ops": {"Op1": {"base": 400000, "iva": 76000, "total": 476000}, "Op2": {"base": 400000, "iva": 76000, "total": 476000}, "Op3": {"base": 400000, "iva": 76000, "total": 476000}, "Op4": {"base": 400000, "iva": 76000, "total": 476000}, "Op4_SoloBB": {"base": 400000, "iva": 76000, "total": 476000}, "Op5": {"base": 400000, "iva": 76000, "total": 476000}, "Op6": {"base": 400000, "iva": 76000, "total": 476000}}}, {"edt": "2.2b", "actividad": "Reparacion y pintura completa de oficinas San Isidro (materiales + MO)", "responsable": "Pintor + Ayudante Ext.", "ivaRegimen": "19%", "ops": {"Op1": {"base": 3800000, "iva": 722000, "total": 4522000}, "Op2": {"base": 3800000, "iva": 722000, "total": 4522000}, "Op3": {"base": 3800000, "iva": 722000, "total": 4522000}, "Op4": {"base": 3800000, "iva": 722000, "total": 4522000}, "Op4_SoloBB": {"base": 3800000, "iva": 722000, "total": 4522000}, "Op5": {"base": 3800000, "iva": 722000, "total": 4522000}, "Op6": {"base": 3800000, "iva": 722000, "total": 4522000}}}, {"edt": "2.3", "actividad": "Limpieza industrial completa entrega San Isidro (1 semana / 8 personas + insumos)", "responsable": "Cuadrilla Aseo Industrial", "ivaRegimen": "19%", "ops": {"Op1": {"base": 3500000, "iva": 665000, "total": 4165000}, "Op2": {"base": 3500000, "iva": 665000, "total": 4165000}, "Op3": {"base": 3500000, "iva": 665000, "total": 4165000}, "Op4": {"base": 3500000, "iva": 665000, "total": 4165000}, "Op4_SoloBB": {"base": 3500000, "iva": 665000, "total": 4165000}, "Op5": {"base": 3500000, "iva": 665000, "total": 4165000}, "Op6": {"base": 3500000, "iva": 665000, "total": 4165000}}}, {"edt": "3.1", "actividad": "Lamina sellado tapas de alcantarillado bajo estanteria izquierda Cota", "responsable": "Compra Acero + MO Propia", "ivaRegimen": "19%", "ops": {"Op1": {"base": 400000, "iva": 76000, "total": 476000}, "Op2": {"base": 400000, "iva": 76000, "total": 476000}, "Op3": {"base": 400000, "iva": 76000, "total": 476000}, "Op4": {"base": 400000, "iva": 76000, "total": 476000}, "Op4_SoloBB": {"base": 400000, "iva": 76000, "total": 476000}, "Op5": {"base": 400000, "iva": 76000, "total": 476000}, "Op6": {"base": 400000, "iva": 76000, "total": 476000}}}, {"edt": "3.2a", "actividad": "Techo Falso PVC blanco 7mm Oficinas P2 Cota (50 m2)", "responsable": "Instalador PVC", "ivaRegimen": "19%", "ops": {"Op1": {"base": 3380000, "iva": 642200, "total": 4022200}, "Op2": {"base": 3380000, "iva": 642200, "total": 4022200}, "Op3": {"base": 3380000, "iva": 642200, "total": 4022200}, "Op4": {"base": 3380000, "iva": 642200, "total": 4022200}, "Op4_SoloBB": {"base": 3380000, "iva": 642200, "total": 4022200}, "Op5": {"base": 3380000, "iva": 642200, "total": 4022200}, "Op6": {"base": 3380000, "iva": 642200, "total": 4022200}}}, {"edt": "3.2b", "actividad": "Division Mixta Oficina Gerencia + Ventana Supervision Cota", "responsable": "Contratista Drywall/Vidrio", "ivaRegimen": "19%", "ops": {"Op1": {"base": 3150000, "iva": 598500, "total": 3748500}, "Op2": {"base": 3150000, "iva": 598500, "total": 3748500}, "Op3": {"base": 3150000, "iva": 598500, "total": 3748500}, "Op4": {"base": 3150000, "iva": 598500, "total": 3748500}, "Op4_SoloBB": {"base": 3150000, "iva": 598500, "total": 3748500}, "Op5": {"base": 3150000, "iva": 598500, "total": 3748500}, "Op6": {"base": 3150000, "iva": 598500, "total": 3748500}}}, {"edt": "3.3a", "actividad": "Suministro 6 reflectores LED refuerzo Bodega Cota", "responsable": "Proveedor Iluminacion", "ivaRegimen": "19%", "ops": {"Op1": {"base": 1800000, "iva": 342000, "total": 2142000}, "Op2": {"base": 1800000, "iva": 342000, "total": 2142000}, "Op3": {"base": 1800000, "iva": 342000, "total": 2142000}, "Op4": {"base": 1800000, "iva": 342000, "total": 2142000}, "Op4_SoloBB": {"base": 1800000, "iva": 342000, "total": 2142000}, "Op5": {"base": 1800000, "iva": 342000, "total": 2142000}, "Op6": {"base": 1800000, "iva": 342000, "total": 2142000}}}, {"edt": "3.3b", "actividad": "MO conexion 6 reflectores Bodega Cota", "responsable": "Victor Herrera y Javier Diaz", "ivaRegimen": "0% Exento", "ops": {"Op1": {"base": 420000, "iva": 0, "total": 420000}, "Op2": {"base": 420000, "iva": 0, "total": 420000}, "Op3": {"base": 420000, "iva": 0, "total": 420000}, "Op4": {"base": 420000, "iva": 0, "total": 420000}, "Op4_SoloBB": {"base": 420000, "iva": 0, "total": 420000}, "Op5": {"base": 420000, "iva": 0, "total": 420000}, "Op6": {"base": 420000, "iva": 0, "total": 420000}}}, {"edt": "3.4a", "actividad": "Materiales Cuarto Herramientas Drywall doble cara Cota", "responsable": "Compra Livianos", "ivaRegimen": "19%", "ops": {"Op1": {"base": 2070000, "iva": 393300, "total": 2463300}, "Op2": {"base": 2070000, "iva": 393300, "total": 2463300}, "Op3": {"base": 2070000, "iva": 393300, "total": 2463300}, "Op4": {"base": 2070000, "iva": 393300, "total": 2463300}, "Op4_SoloBB": {"base": 2070000, "iva": 393300, "total": 2463300}, "Op5": {"base": 2070000, "iva": 393300, "total": 2463300}, "Op6": {"base": 2070000, "iva": 393300, "total": 2463300}}}, {"edt": "3.4b", "actividad": "MO construccion Cuarto Herramientas Drywall Cota", "responsable": "Instalador Drywall", "ivaRegimen": "19%", "ops": {"Op1": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op2": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op3": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op4": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op4_SoloBB": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op5": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op6": {"base": 1300000, "iva": 247000, "total": 1547000}}}, {"edt": "4.1", "actividad": "MO instalacion electrica neumatica e hidraulica en Cota (50% de 7M)", "responsable": "Victor Herrera y Javier Diaz", "ivaRegimen": "0% Exento", "ops": {"Op1": {"base": 3500000, "iva": 0, "total": 3500000}, "Op2": {"base": 3500000, "iva": 0, "total": 3500000}, "Op3": {"base": 3500000, "iva": 0, "total": 3500000}, "Op4": {"base": 3500000, "iva": 0, "total": 3500000}, "Op4_SoloBB": {"base": 3500000, "iva": 0, "total": 3500000}, "Op5": {"base": 3500000, "iva": 0, "total": 3500000}, "Op6": {"base": 3500000, "iva": 0, "total": 3500000}}}, {"edt": "4.2", "actividad": "Pernos y chazos de anclaje Mueble y maquinas", "responsable": "Ferreteria Industrial", "ivaRegimen": "19%", "ops": {"Op1": {"base": 380000, "iva": 72200, "total": 452200}, "Op2": {"base": 380000, "iva": 72200, "total": 452200}, "Op3": {"base": 380000, "iva": 72200, "total": 452200}, "Op4": {"base": 380000, "iva": 72200, "total": 452200}, "Op4_SoloBB": {"base": 380000, "iva": 72200, "total": 452200}, "Op5": {"base": 380000, "iva": 72200, "total": 452200}, "Op6": {"base": 380000, "iva": 72200, "total": 452200}}}, {"edt": "4.3", "actividad": "Tolva de Relleno Mezcladora 1.25x1.04m Inox + cortina + malla", "responsable": "Taller Inox", "ivaRegimen": "19%", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 4200000, "iva": 798000, "total": 4998000}, "Op4_SoloBB": {"base": 4200000, "iva": 798000, "total": 4998000}, "Op5": {"base": 4200000, "iva": 798000, "total": 4998000}, "Op6": {"base": 4200000, "iva": 798000, "total": 4998000}}}, {"edt": "4.4", "actividad": "Red Superior Aspiracion de Polvos 6 pulg a Extractor Finos", "responsable": "Ducteria Industrial", "ivaRegimen": "19%", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 2100000, "iva": 399000, "total": 2499000}, "Op4_SoloBB": {"base": 1100000, "iva": 209000, "total": 1309000}, "Op5": {"base": 2100000, "iva": 399000, "total": 2499000}, "Op6": {"base": 1100000, "iva": 209000, "total": 1309000}}}, {"edt": "4.5a", "actividad": "Materiales 5 lamparas hermeticas LED IP65 bajo Torre", "responsable": "Proveedor Electrico", "ivaRegimen": "19%", "ops": {"Op1": {"base": 630000, "iva": 119700, "total": 749700}, "Op2": {"base": 630000, "iva": 119700, "total": 749700}, "Op3": {"base": 630000, "iva": 119700, "total": 749700}, "Op4": {"base": 630000, "iva": 119700, "total": 749700}, "Op4_SoloBB": {"base": 630000, "iva": 119700, "total": 749700}, "Op5": {"base": 630000, "iva": 119700, "total": 749700}, "Op6": {"base": 630000, "iva": 119700, "total": 749700}}}, {"edt": "4.5b", "actividad": "MO conexion 5 lamparas bajo Torre", "responsable": "Victor Herrera y Javier Diaz", "ivaRegimen": "0% Exento", "ops": {"Op1": {"base": 350000, "iva": 0, "total": 350000}, "Op2": {"base": 350000, "iva": 0, "total": 350000}, "Op3": {"base": 350000, "iva": 0, "total": 350000}, "Op4": {"base": 350000, "iva": 0, "total": 350000}, "Op4_SoloBB": {"base": 350000, "iva": 0, "total": 350000}, "Op5": {"base": 350000, "iva": 0, "total": 350000}, "Op6": {"base": 350000, "iva": 0, "total": 350000}}}, {"edt": "4.7", "actividad": "Sinfin Traspaso Automatico Linea A -> Linea B Inox 304 (8 pulg x 3.5m) + 3 Sensores + Control", "responsable": "Taller Inox / Gabriel Rendon", "ivaRegimen": "19%", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 17000000, "iva": 3230000, "total": 20230000}, "Op4": {"base": 0, "iva": 0, "total": 0}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}, "Op5": {"base": 0, "iva": 0, "total": 0}, "Op6": {"base": 0, "iva": 0, "total": 0}}}, {"edt": "5.1", "actividad": "Tanque Pesaje Aceite Inox 304 (30kg/6bar) + Electrovalvulas y Control", "responsable": "Fabricante Inox", "ivaRegimen": "19%", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 8500000, "iva": 1615000, "total": 10115000}, "Op4_SoloBB": {"base": 8500000, "iva": 1615000, "total": 10115000}, "Op5": {"base": 8500000, "iva": 1615000, "total": 10115000}, "Op6": {"base": 8500000, "iva": 1615000, "total": 10115000}}}, {"edt": "5.2", "actividad": "Materiales Hidraulica Puente Aereo PVC Presion 1 pulg (200 PSI) + 3 Cheques", "responsable": "Tuberia PVC / Bronce", "ivaRegimen": "19%", "ops": {"Op1": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op2": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op3": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op4": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op4_SoloBB": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op5": {"base": 1300000, "iva": 247000, "total": 1547000}, "Op6": {"base": 1300000, "iva": 247000, "total": 1547000}}}, {"edt": "5.3", "actividad": "Materiales Neumatica Puente Aereo Galv 3/4 + FRL + Soporteria Strut", "responsable": "Tuberia Galv / Neumatica", "ivaRegimen": "19%", "ops": {"Op1": {"base": 2150000, "iva": 408500, "total": 2558500}, "Op2": {"base": 2150000, "iva": 408500, "total": 2558500}, "Op3": {"base": 2150000, "iva": 408500, "total": 2558500}, "Op4": {"base": 2150000, "iva": 408500, "total": 2558500}, "Op4_SoloBB": {"base": 2150000, "iva": 408500, "total": 2558500}, "Op5": {"base": 2150000, "iva": 408500, "total": 2558500}, "Op6": {"base": 2150000, "iva": 408500, "total": 2558500}}}, {"edt": "6.1", "actividad": "Cableado de sensores y control desde Tablero Principal (Gabriel Rendon)", "responsable": "Gabriel Rendon", "ivaRegimen": "19%", "ops": {"Op1": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op2": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op3": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op4": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op4_SoloBB": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op5": {"base": 2000000, "iva": 380000, "total": 2380000}, "Op6": {"base": 2000000, "iva": 380000, "total": 2380000}}}, {"edt": "7.1.1", "actividad": "Tolva Reempaque Big Bag H=90cm con extraccion polvos", "responsable": "Taller Metalmecanico", "ivaRegimen": "19%", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 5000000, "iva": 950000, "total": 5950000}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}, "Op5": {"base": 5000000, "iva": 950000, "total": 5950000}, "Op6": {"base": 0, "iva": 0, "total": 0}}}, {"edt": "7.1.2", "actividad": "Montaje mecanico + electrico interno Ensacadora Cota (saldo Cot. Tecnisol 27.7M)", "responsable": "Tecnisol", "ivaRegimen": "19%", "ops": {"Op1": {"base": 17700000, "iva": 3363000, "total": 21063000}, "Op2": {"base": 17700000, "iva": 3363000, "total": 21063000}, "Op3": {"base": 17700000, "iva": 3363000, "total": 21063000}, "Op4": {"base": 17700000, "iva": 3363000, "total": 21063000}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}, "Op5": {"base": 17700000, "iva": 3363000, "total": 21063000}, "Op6": {"base": 0, "iva": 0, "total": 0}}}, {"edt": "7.1.3", "actividad": "Puesta en marcha Ensacadora (Pesa Pack 4 dias habiles)", "responsable": "Pesa Pack", "ivaRegimen": "19%", "ops": {"Op1": {"base": 9500000, "iva": 1805000, "total": 11305000}, "Op2": {"base": 9500000, "iva": 1805000, "total": 11305000}, "Op3": {"base": 9500000, "iva": 1805000, "total": 11305000}, "Op4": {"base": 9500000, "iva": 1805000, "total": 11305000}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}, "Op5": {"base": 9500000, "iva": 1805000, "total": 11305000}, "Op6": {"base": 0, "iva": 0, "total": 0}}}, {"edt": "7.2.1", "actividad": "Llenadora Big Bags JBPV-1000-DS-304-CT Inox 304 (600kg +-600g)", "responsable": "Pesa Pack", "ivaRegimen": "19%", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 268000000, "iva": 50920000, "total": 318920000}, "Op4_SoloBB": {"base": 268000000, "iva": 50920000, "total": 318920000}, "Op5": {"base": 0, "iva": 0, "total": 0}, "Op6": {"base": 0, "iva": 0, "total": 0}}}, {"edt": "7.2.2", "actividad": "Sistema de Inflado y Aspiracion Big Bag (2 valvulas 4 pulg)", "responsable": "Pesa Pack", "ivaRegimen": "19%", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 24500000, "iva": 4655000, "total": 29155000}, "Op4_SoloBB": {"base": 24500000, "iva": 4655000, "total": 29155000}, "Op5": {"base": 0, "iva": 0, "total": 0}, "Op6": {"base": 0, "iva": 0, "total": 0}}}, {"edt": "7.2.3", "actividad": "Flete Manizales a Cota y descargue", "responsable": "Flota propia NOVAMIX", "ivaRegimen": "N/A", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 0, "iva": 0, "total": 0}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}, "Op5": {"base": 0, "iva": 0, "total": 0}, "Op6": {"base": 0, "iva": 0, "total": 0}}}, {"edt": "7.3.1", "actividad": "Estacion Llenado Big Bag ENESVAL Espana (48.000 EUR EXW puesto Cota)", "responsable": "ENESVAL Madrid (Import.)", "ivaRegimen": "Import. incl.", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 0, "iva": 0, "total": 0}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}, "Op5": {"base": 298080000, "iva": 0, "total": 298080000}, "Op6": {"base": 236256000, "iva": 0, "total": 236256000}}}, {"edt": "7.3.2", "actividad": "Tren Automatico Sacos ENESVAL (2xBSB + Coloc. + Fischbein + PFT-900.1 + ENF-500, 496,8k EUR EXW)", "responsable": "ENESVAL Madrid (Import.)", "ivaRegimen": "Import. incl.", "ops": {"Op1": {"base": 0, "iva": 0, "total": 0}, "Op2": {"base": 0, "iva": 0, "total": 0}, "Op3": {"base": 0, "iva": 0, "total": 0}, "Op4": {"base": 0, "iva": 0, "total": 0}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}, "Op5": {"base": 0, "iva": 0, "total": 0}, "Op6": {"base": 2445249600, "iva": 0, "total": 2445249600}}}];
+    const EDT_SUMMARIES = {"SUBTOTAL OPERATIVO SIN BIG BAG": {"edt": "SUBTOTAL OPERATIVO SIN BIG BAG", "actividad": "", "responsable": "", "ivaRegimen": "", "ops": {"Op1": {"base": 99480000, "iva": 17424900, "total": 116904900}, "Op2": {"base": 100700000, "iva": 17656700, "total": 118356700}, "Op3": {"base": 116480000, "iva": 20654900, "total": 137134900}, "Op4": {"base": 119280000, "iva": 21186900, "total": 140466900}, "Op4_SoloBB": {"base": 87300000, "iva": 15110700, "total": 102410700}, "Op5": {"base": 119280000, "iva": 21186900, "total": 140466900}, "Op6": {"base": 87300000, "iva": 15110700, "total": 102410700}}}, "OPCIONAL 5.1": {"edt": "OPCIONAL 5.1", "actividad": "Adicional Opcional Tanque Pesaje Aceite (corrige merma >10%)", "responsable": "Fabricante Inox", "ivaRegimen": "19%", "ops": {"Op1": {"base": 8500000, "iva": 1615000, "total": 10115000}, "Op2": {"base": 8500000, "iva": 1615000, "total": 10115000}, "Op3": {"base": 8500000, "iva": 1615000, "total": 10115000}, "Op4": {"base": 0, "iva": 0, "total": 0}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}, "Op5": {"base": 0, "iva": 0, "total": 0}, "Op6": {"base": 0, "iva": 0, "total": 0}}}, "GRAN TOTAL FASE 1": {"edt": "GRAN TOTAL FASE 1", "actividad": "", "responsable": "", "ivaRegimen": "", "ops": {"Op1": {"base": 99480000, "iva": 17424900, "total": 116904900}, "Op2": {"base": 100700000, "iva": 17656700, "total": 118356700}, "Op3": {"base": 116480000, "iva": 20654900, "total": 137134900}, "Op4": {"base": 411780000, "iva": 76761900, "total": 488541900}, "Op4_SoloBB": {"base": 379800000, "iva": 70685700, "total": 450485700}, "Op5": {"base": 417360000, "iva": 21186900, "total": 438546900}, "Op6": {"base": 2768805600, "iva": 15110700, "total": 2783916300}}}, "FASE 2 FUTURA (OP1/2/3->OP4)": {"edt": "FASE 2 FUTURA (OP1/2/3->OP4)", "actividad": "Big Bag Pesa Pack ($292.5M) + Tolva 90cm/Mezcl/Asp/Reubicacion", "responsable": "Tecnisol / Pesa Pack / Talleres", "ivaRegimen": "19%", "ops": {"Op1": {"base": 326300000, "iva": 61997000, "total": 388297000}, "Op2": {"base": 317800000, "iva": 60382000, "total": 378182000}, "Op3": {"base": 303800000, "iva": 57722000, "total": 361522000}, "Op4": {"base": 0, "iva": 0, "total": 0}, "Op4_SoloBB": {"base": 0, "iva": 0, "total": 0}, "Op5": {"base": 0, "iva": 0, "total": 0}, "Op6": {"base": 0, "iva": 0, "total": 0}}}};
+    const STAGES_BY_OP = {
+      Op1: [
+        { id: 0, short: '0. Vacía', name: 'Bodega Azul Vacía (Base Civil)', desc: 'Estructura civil existente en Cota (30×10 m): losa, muros, 2 ventanas de fachada y portón vehicular de 2 hojas.' },
+        { id: 1, short: '1. Civil/SI', name: 'Cap. 3 Civil Cota + Entrega San Isidro', desc: 'Tapas alcantarillado bajo racks izq. (3.1), cuarto Drywall R-07 (3.4), cielo raso PVC P2 (3.2a), gerencia (3.2b), 6 LED (3.3) + entrega San Isidro.' },
+        { id: 2, short: '2. Racks', name: 'Cap. 1: 17 Racks + Planta/Montacargas', desc: 'Montaje de los 17 Racks de 5 niveles (1.2), planta eléctrica, montacargas con grúa (1.7) y 7 fletes de camión (1.8).' },
+        { id: 3, short: '3. Mueble 2T', name: 'Mueble Completo (2 Tolvas) + Mezcladora', desc: 'Armado y pintura del mueble original SIN modificaciones (1.6), anclajes (4.2), Mezcladora 1.600 kg y 2 tolvas tal cual San Isidro (1.5).' },
+        { id: 4, short: '4. Redes', name: 'Redes Eléctrica, Aceite, Aire y Sensores', desc: 'Acometida eléctrica aérea + T-MZ (4.1), hidráulica PVC 1" (5.2), neumática Galv 3/4" (5.3) y cableado de sensores (6.1).' },
+        { id: 5, short: '5. Ensac. A', name: 'Ensacadora 25 kg BAJO Mezcladora (Tal Cual)', desc: 'Montaje Tecnisol (7.1.2) y puesta en marcha Pesa Pack (7.1.3) directo debajo de la tolva de la Mezcladora (Línea A — tal cual hoy). Tolva B libre.' },
+        { id: 6, short: '6. Operando', name: 'Op. 1 Operando (~24 días hábiles)', desc: 'Traslado mínimo tal cual San Isidro operando al 100%. Base $99,5M sin modificaciones.' }
+      ],
+      Op2: [
+        { id: 0, short: '0. Vacía', name: 'Bodega Azul Vacía (Base Civil)', desc: 'Estructura civil existente en Cota (30×10 m): losa, muros, 2 ventanas de fachada y portón vehicular de 2 hojas.' },
+        { id: 1, short: '1. Civil/SI', name: 'Cap. 3 Civil Cota + Entrega San Isidro', desc: 'Adecuación civil completa en Cota (tapas, cuarto R-07, PVC P2, gerencia, 6 LED) + entrega obligatoria San Isidro.' },
+        { id: 2, short: '2. Racks', name: 'Cap. 1: 17 Racks + Planta/Montacargas', desc: 'Montaje de los 17 Racks (1.2), traslado especializado Montacargas/Planta (1.7) y 7 fletes de camión (1.8).' },
+        { id: 3, short: '3. Corte 1T', name: 'Corte del Mueble a la Mitad (1 Sola Tolva)', desc: 'Se corta el mezzanine por la mitad (1.6b, +$1,22M), dejando 1 sola tolva bajo la Mezcladora y liberando el espacio Norte.' },
+        { id: 4, short: '4. Redes', name: 'Redes Eléctrica, Aceite, Aire y Sensores', desc: 'Acometida eléctrica aérea + T-MZ reubicado sobre plataforma recortada (4.1), PVC 1" (5.2), Galv 3/4" (5.3) y sensores (6.1).' },
+        { id: 5, short: '5. Ensac. 1T', name: 'Ensacadora 25 kg Bajo Única Tolva A', desc: 'Montaje Tecnisol (7.1.2) y puesta en marcha (7.1.3) directo debajo de la única tolva (Mezcladora).' },
+        { id: 6, short: '6. Operando', name: 'Op. 2 Operando (~25 días hábiles)', desc: 'Planta compacta operando con 1 sola tolva y zona Norte despejada para futura expansión. Base $100,7M.' }
+      ],
+      Op3: [
+        { id: 0, short: '0. Vacía', name: 'Bodega Azul Vacía (Base Civil)', desc: 'Estructura civil existente en Cota (30×10 m): losa, muros, 2 ventanas de fachada y portón vehicular de 2 hojas.' },
+        { id: 1, short: '1. Civil/SI', name: 'Cap. 3 Civil Cota + Entrega San Isidro', desc: 'Tapas alcantarillado bajo racks izq. (3.1), cuarto R-07 (3.4), cielo raso PVC P2 (3.2a), gerencia (3.2b), 6 LED (3.3) + entrega San Isidro.' },
+        { id: 2, short: '2. Racks', name: 'Cap. 1: 17 Racks + Planta/Montacargas', desc: 'Montaje de los 17 Racks de 5 niveles (1.2), planta eléctrica, montacargas (1.7) y 7 fletes de camión (1.8).' },
+        { id: 3, short: '3. Torre+Sinfín', name: 'Mueble 2T + Mezcladora + Sinfín A→B (4.7)', desc: 'Mueble completo (1.6), Mezcladora + 2 tolvas (1.5) y Sinfín automático Ø8"×3,5 m Inox 304 (4.7) conectando Línea A hacia Línea B.' },
+        { id: 4, short: '4. Redes+3Sens', name: 'Redes + 3 Sensores Nivel en T-MZ', desc: 'Acometida eléctrica (4.1), PVC 1" (5.2), aire Galv 3/4" (5.3), cableado sensores (6.1) y lazo LSL-B/LSL-A/LSH-A en T-MZ.' },
+        { id: 5, short: '5. Ensac. B', name: 'Ensacadora en Línea B + Reserva Big Bag', desc: 'Ensacadora 25 kg reubicada bajo Tolva B (Línea B intacta) y huella bajo Mezcladora (Línea A) lista para Big Bag futuro (0 días parada).' },
+        { id: 6, short: '6. Operando', name: 'Op. 3 ★ Operando (~27 días hábiles)', desc: 'Sistema bypass automático Línea A→B operando al 100%, listo para acoplar Big Bag Pesa Pack o ENESVAL. Base $116,5M.' }
+      ],
+      Op4: [
+        { id: 0, short: '0. Vacía', name: 'Bodega Azul Vacía (Base Civil)', desc: 'Estructura civil existente en Cota (30×10 m): losa, muros, 2 ventanas de fachada y portón vehicular de 2 hojas.' },
+        { id: 1, short: '1. Civil/SI', name: 'Cap. 3 Civil Cota + Entrega San Isidro', desc: 'Adecuación civil completa en Cota + entrega obligatoria de San Isidro ($10,7M).' },
+        { id: 2, short: '2. Racks', name: 'Cap. 1: 17 Racks + Planta/Montacargas', desc: 'Montaje de los 17 Racks de 5 niveles (1.2), planta eléctrica, montacargas (1.7) y 7 fletes de camión (1.8).' },
+        { id: 3, short: '3. Torre+Polvo', name: 'Mueble + Mezcladora + Tolva Dosis + Polvos', desc: 'Mueble completo (1.6), Mezcladora (1.5), Tolva de Relleno Inox (4.3), Aspiración Ø6" (4.4) y 5 LED IP65 (4.5).' },
+        { id: 4, short: '4. Redes+Aceite', name: 'Redes + Tanque Aceite Inox 30 kg', desc: 'Eléctrica T-MZ (4.1), Tanque Pesaje Aceite Inox 30 kg (5.1), PVC 1" (5.2), aire Galv 3/4" (5.3) y sensores (6.1).' },
+        { id: 5, short: '5. BB Pesa Pack', name: 'Ensacadora (Línea B) + Big Bag Pesa Pack', desc: 'Mini-Tolva H=90 cm (7.1.1), Ensacadora 25 kg en Línea B (7.1.2/7.1.3) + Llenadora Big Bag Pesa Pack Inox 304 600 kg + Inflado (7.2.1/7.2.2).' },
+        { id: 6, short: '6. Operando', name: 'Op. 4 Operando Doble Línea (~34 días)', desc: 'Planta completa nacional operando Sacos 25 kg + Big Bag 600 kg Pesa Pack. Base $411,8M ($403,8M en carbono).' }
+      ],
+      Op5: [
+        { id: 0, short: '0. Vacía', name: 'Bodega Azul Vacía (Base Civil)', desc: 'Estructura civil existente en Cota (30×10 m): losa, muros, 2 ventanas de fachada y portón vehicular de 2 hojas.' },
+        { id: 1, short: '1. Civil/SI', name: 'Cap. 3 Civil Cota + Entrega San Isidro', desc: 'Adecuación civil completa en Cota + entrega obligatoria de San Isidro ($10,7M).' },
+        { id: 2, short: '2. Racks', name: 'Cap. 1: 17 Racks + Planta/Montacargas', desc: 'Montaje de los 17 Racks de 5 niveles (1.2), planta eléctrica, montacargas (1.7) y 7 fletes de camión (1.8).' },
+        { id: 3, short: '3. Torre+Polvo', name: 'Mueble + Mezcladora + Tolva Dosis + Polvos', desc: 'Mueble completo (1.6), Mezcladora (1.5), Tolva de Relleno Inox (4.3), Aspiración Ø6" (4.4) y 5 LED IP65 (4.5).' },
+        { id: 4, short: '4. Redes+Aceite', name: 'Redes + Tanque Aceite Inox 30 kg', desc: 'Eléctrica T-MZ (4.1), Tanque Pesaje Aceite Inox 30 kg (5.1), PVC 1" (5.2), aire Galv 3/4" (5.3) y sensores (6.1).' },
+        { id: 5, short: '5. BB ENESVAL', name: 'Ensacadora (Línea B) + Big Bag ENESVAL', desc: 'Mini-Tolva (7.1.1), Ensacadora NOVAMIX Línea B (7.1.2/7.1.3) + Estación Big Bag ENESVAL España 48k € RAL 7035 (7.3.1).' },
+        { id: 6, short: '6. Operando', name: 'Op. 5 Operando (~45 días + import.)', desc: 'Planta híbrida: Ensacadora nacional + Estación Big Bag española ENESVAL. Base est. ~$417,4M.' }
+      ],
+      Op6: [
+        { id: 0, short: '0. Vacía', name: 'Bodega Azul Vacía (Base Civil)', desc: 'Estructura civil existente en Cota (30×10 m): losa, muros, 2 ventanas de fachada y portón vehicular de 2 hojas.' },
+        { id: 1, short: '1. Civil/SI', name: 'Cap. 3 Civil Cota + Entrega San Isidro', desc: 'Adecuación civil completa en Cota + entrega obligatoria de San Isidro ($10,7M).' },
+        { id: 2, short: '2. Racks', name: 'Racks Optimizados + Zona Eléctrica', desc: 'Montaje de los 17 Racks (1.2, dejando libre la bahía Oeste para PFT-900.1 y ENF-500), planta y montacargas (1.7).' },
+        { id: 3, short: '3. Torre+BB Esp', name: 'Mueble + Mezcladora + Big Bag ENESVAL (A)', desc: 'Estructura adecuada a línea europea (1.6), Mezcladora (1.5), Polvos (4.4) y Estación Big Bag ENESVAL en Línea A (7.3.1).' },
+        { id: 4, short: '4. Redes+Aceite', name: 'Acometidas Potencia, Aire y Aceite Inox', desc: 'Acometida eléctrica de mayor potencia + T-MZ (4.1), Tanque Aceite 30 kg (5.1), PVC 1" (5.2), aire Galv 3/4" (5.3) y sensores (6.1).' },
+        { id: 5, short: '5. Tren ENESVAL', name: 'Tren Automático ENESVAL (496,8k € EXW)', desc: '2×BSB + Colocador Doble Boca + Cinta 3m + Fischbein + Vuelca 90° + Paletizador PFT-900.1 + Enfardadora ENF-500 (7.3.2).' },
+        { id: 6, short: '6. Full Auto', name: 'Op. 6 Planta Automatizada (~90 días + import.)', desc: 'Línea completa europea ENESVAL (544,8k € EXW) operando 100% automatizada. Base est. ~$2.768,8M.' }
+      ]
+    };
 
-    // Asignación de cada rubro EDT a su etapa constructiva (1..5; 0 = origen/admin San Isidro)
+    function getStagesForOp(op) {
+      return STAGES_BY_OP[op] || STAGES_BY_OP.Op3;
+    }
+
+    // Asignación base de cada rubro EDT a su etapa constructiva (1..5; 0 = origen/admin San Isidro)
     const EDT_STAGE_MAP = {
       '1.1': 0, '1.3': 0, '1.4': 0, '2.1': 0, '2.2a': 0, '2.2b': 0, '2.3': 0,
       '3.1': 1, '3.2a': 1, '3.2b': 1, '3.3a': 1, '3.3b': 1, '3.4a': 1, '3.4b': 1,
       '1.2': 2, '1.7': 2, '1.8': 2,
       '1.5': 3, '1.6': 3, '1.6b': 3, '4.2': 3, '4.3': 3, '4.4': 3, '4.5a': 3, '4.5b': 3, '4.7': 3,
       '4.1': 4, '5.1': 4, '5.2': 4, '5.3': 4, '6.1': 4,
-      '7.1.1': 5, '7.1.2': 5, '7.1.3': 5, '7.2.1': 5, '7.2.2': 5, '7.2.3': 5
+      '7.1.1': 5, '7.1.2': 5, '7.1.3': 5, '7.2.1': 5, '7.2.2': 5, '7.2.3': 5, '7.3.1': 5, '7.3.2': 5
     };
 
+    function getStageForItem(code, op) {
+      if (code === '7.3.1' && op === 'Op6') return 3;
+      return (EDT_STAGE_MAP[code] !== undefined) ? EDT_STAGE_MAP[code] : 0;
+    }
+
     const OPTION_LABELS = {
-      Op1: 'Opción 1 — Traslado Tal Cual (Sin Modificaciones)',
+      Op1: 'Opción 1 — Traslado Tal Cual (Ensacadora bajo Mezcladora)',
       Op2: 'Opción 2 — Solo 1 Tolva + Ensacadora (Mueble Cortado)',
-      Op3: 'Opción 3 — 2 Tolvas + Sinfín Automático (Línea A → B ★)',
+      Op3: 'Opción 3 ★ — 2 Tolvas + Sinfín Automático (Línea A → B)',
       Op4: 'Opción 4 — Big Bag Nacional Pesa Pack + Planta Completa',
-      Op4_SoloBB: 'Opción 4B — Solo Big Bag Pesa Pack (Sin Ensacadora)'
+      Op5: 'Opción 5 — Big Bag Español ENESVAL (48k €) + Ensacadora',
+      Op6: 'Opción 6 — Línea Completa ENESVAL (544,8k € EXW)'
+    };
+
+    const OPTION_BADGES = {
+      Op1: 'Mostrando: Op 1 · Tal Cual',
+      Op2: 'Mostrando: Op 2 · 1 Tolva Cortada',
+      Op3: 'Mostrando: Op 3 ★ · Sinfín A→B',
+      Op4: 'Mostrando: Op 4 · Big Bag Pesa Pack',
+      Op5: 'Mostrando: Op 5 · ENESVAL Big Bag',
+      Op6: 'Mostrando: Op 6 · ENESVAL Full'
     };
 
     let currentOption = 'Op3';
     let currentStage = 6;
     let animOn = true;
     let playTimer = null;
+
+    const layerMask = {
+      racks: true,
+      outerWalls: true,
+      offices: true,
+      pvc: true,
+      roof: false,
+      heavy: true,
+      process: true,
+      redes: true,
+      civil: true
+    };
 
     function fmtCOP(v) {
       return '$' + Math.round(v || 0).toLocaleString('es-CO');
@@ -1406,7 +1532,7 @@
       }
       if (item.edt === '1.5' || item.edt === '1.6' || item.edt === '6.1') return true;
       if (item.edt === '7.1.2' || item.edt === '7.1.3') {
-        return op !== 'Op4_SoloBB';
+        return op !== 'Op4_SoloBB' && op !== 'Op6';
       }
       if (item.edt === '1.1' || item.edt === '7.2.3') {
         return true;
@@ -1430,7 +1556,7 @@
       const tbHidden = (tb.style.display === 'none');
       const yTop = tbHidden ? 46 : ((tb ? tb.offsetHeight : 76) + 12);
       const tl = document.getElementById('timeline-bar');
-      const yBot = (tl && tl.style.display !== 'none') ? (tl.offsetHeight + 16) : 14;
+      const yBot = (tl && tl.style.display !== 'none') ? (tl.offsetHeight + 16) : 44;
       const maxH = `calc(100vh - ${yTop + yBot}px)`;
       document.getElementById('panel-left').style.top = yTop + 'px';
       document.getElementById('panel-right').style.top = yTop + 'px';
@@ -1464,10 +1590,33 @@
       p.style.display = open ? 'block' : 'none';
       b.style.display = open ? 'none' : 'block';
     }
+    function toggleTimeline(forceOpen) {
+      const tl = document.getElementById('timeline-bar');
+      const bt = document.getElementById('btn-restore-timeline');
+      const open = (typeof forceOpen === 'boolean') ? forceOpen : (tl.style.display === 'none');
+      tl.style.display = open ? 'block' : 'none';
+      bt.style.display = open ? 'none' : 'block';
+      syncLayout();
+    }
     function minimizeAllPanels() {
       toggleTopbar(false);
       toggleLeftPanel(false);
       toggleRightPanel(false);
+      toggleTimeline(false);
+    }
+    function restoreAllPanels() {
+      toggleTopbar(true);
+      toggleLeftPanel(true);
+      toggleRightPanel(true);
+      toggleTimeline(true);
+    }
+    function toggleAllLabels() {
+      const cEdt = document.getElementById('chk-lbl-edt');
+      const cRk = document.getElementById('chk-lbl-rk');
+      const anyOn = cEdt.checked || cRk.checked;
+      cEdt.checked = !anyOn;
+      cRk.checked = !anyOn && layerMask.racks;
+      updateLabelVis();
     }
 
     // =========================================================================
@@ -1539,11 +1688,14 @@
       ledGlow: new THREE.MeshBasicMaterial({ color: 0xe0f2fe }),
       ledBeam: new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.14, side: THREE.DoubleSide }),
       skin: new THREE.MeshStandardMaterial({ color: 0xfdba74, roughness: 0.7 }),
-      vest: new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.5 })
+      vest: new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.5 }),
+      fence: new THREE.MeshStandardMaterial({ color: 0x2563eb, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false }),
+      film: new THREE.MeshStandardMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.42, roughness: 0.15, depthWrite: false })
     };
 
     const layers = {
-      walls: new THREE.Group(),
+      outerWalls: new THREE.Group(),
+      offices: new THREE.Group(),
       roof: new THREE.Group(),
       redes: new THREE.Group()
     };
@@ -1592,7 +1744,7 @@
         div.innerHTML = lblText;
         div.onclick = () => focusKey(key);
         labelsWrap.appendChild(div);
-        labels3D.push({ div, pos: new THREE.Vector3(...tgtPos), type: lblType || 'edt', refObj: obj });
+        labels3D.push({ div, pos: new THREE.Vector3(...tgtPos), type: lblType || 'edt', refObj: obj, key });
       }
     }
 
@@ -1619,17 +1771,17 @@
     scene.add(northMarker);
 
     // Muros perimetrales Oeste: Puerta Peatonal pegada al Portón Vehicular (mirando desde afuera X<0: izq=Z=0, der=Z=10)
-    layers.walls.add(box(30, 7.4, 0.14, M.wall, 15, 3.7, -0.07));
-    layers.walls.add(box(30, 7.4, 0.14, M.wall, 15, 3.7, 10.07));
-    layers.walls.add(box(0.14, 7.4, 10, M.wall, 30.07, 3.7, 5));
+    layers.outerWalls.add(box(30, 7.4, 0.14, M.wall, 15, 3.7, -0.07));
+    layers.outerWalls.add(box(30, 7.4, 0.14, M.wall, 15, 3.7, 10.07));
+    layers.outerWalls.add(box(0.14, 7.4, 10, M.wall, 30.07, 3.7, 5));
     // Paño sólido P1 izquierdo (Z=0.00..3.68) + dintel puerta peatonal (Z=3.68..4.80) + parante 12cm (Z=4.68..4.80)
-    layers.walls.add(box(0.14, 4.47, 3.68, M.wall, -0.07, 2.235, 1.84));
-    layers.walls.add(box(0.14, 2.27, 1.12, M.wall, -0.07, 3.335, 4.24));
-    layers.walls.add(box(0.14, 2.20, 0.12, M.wall, -0.07, 1.10, 4.74));
+    layers.outerWalls.add(box(0.14, 4.47, 3.68, M.wall, -0.07, 2.235, 1.84));
+    layers.outerWalls.add(box(0.14, 2.27, 1.12, M.wall, -0.07, 3.335, 4.24));
+    layers.outerWalls.add(box(0.14, 2.20, 0.12, M.wall, -0.07, 1.10, 4.74));
     // Puerta peatonal (Z=3.68..4.68, Y=0..2.20 — articulada hacia adentro a la derecha para no invadir escalera izq.)
-    layers.walls.add(box(0.18, 2.20, 0.08, M.ral5002, 0, 1.10, 3.68));
-    layers.walls.add(box(0.18, 2.20, 0.08, M.ral5002, 0, 1.10, 4.68));
-    layers.walls.add(box(0.18, 0.08, 1.08, M.ral5002, 0, 2.20, 4.18));
+    layers.outerWalls.add(box(0.18, 2.20, 0.08, M.ral5002, 0, 1.10, 3.68));
+    layers.outerWalls.add(box(0.18, 2.20, 0.08, M.ral5002, 0, 1.10, 4.68));
+    layers.outerWalls.add(box(0.18, 0.08, 1.08, M.ral5002, 0, 2.20, 4.18));
     const pedDoorPivot = new THREE.Group();
     pedDoorPivot.position.set(0.04, 0, 4.64);
     pedDoorPivot.add(box(0.05, 2.14, 0.92, M.glass, 0, 1.08, -0.46));
@@ -1637,12 +1789,12 @@
     pedDoorPivot.add(box(0.06, 2.16, 0.05, M.darkSteel, 0, 1.08, -0.90));
     pedDoorPivot.add(box(0.06, 0.05, 0.92, M.darkSteel, 0, 2.14, -0.46));
     pedDoorPivot.rotation.y = -1.10;
-    layers.walls.add(pedDoorPivot);
+    layers.outerWalls.add(pedDoorPivot);
     // Portón Vehicular derecho de 2 hojas iguales abriendo hacia adentro (+X) — SIN cortina enrollable!
-    layers.walls.add(box(0.14, 4.47, 0.40, M.wall, -0.07, 2.235, 9.80));
-    layers.walls.add(box(0.18, 4.30, 0.16, M.yellow, 0, 2.15, 4.80));
-    layers.walls.add(box(0.18, 4.30, 0.16, M.yellow, 0, 2.15, 9.60));
-    layers.walls.add(box(0.18, 0.18, 4.96, M.yellow, 0, 4.30, 7.20));
+    layers.outerWalls.add(box(0.14, 4.47, 0.40, M.wall, -0.07, 2.235, 9.80));
+    layers.outerWalls.add(box(0.18, 4.30, 0.16, M.yellow, 0, 2.15, 4.80));
+    layers.outerWalls.add(box(0.18, 4.30, 0.16, M.yellow, 0, 2.15, 9.60));
+    layers.outerWalls.add(box(0.18, 0.18, 4.96, M.yellow, 0, 4.30, 7.20));
     const gateL = new THREE.Group();
     gateL.position.set(0.06, 0, 4.88);
     gateL.add(box(0.05, 4.14, 2.26, M.ral5002, 0, 2.09, 1.15));
@@ -1653,7 +1805,7 @@
     gateL.add(box(0.08, 4.18, 0.08, M.darkSteel, 0, 2.09, 0.04));
     gateL.add(box(0.08, 4.18, 0.08, M.darkSteel, 0, 2.09, 2.26));
     gateL.rotation.y = 1.36;
-    layers.walls.add(gateL);
+    layers.outerWalls.add(gateL);
     const gateR = new THREE.Group();
     gateR.position.set(0.06, 0, 9.52);
     gateR.add(box(0.05, 4.14, 2.26, M.ral5002, 0, 2.09, -1.15));
@@ -1664,23 +1816,23 @@
     gateR.add(box(0.08, 4.18, 0.08, M.darkSteel, 0, 2.09, -0.04));
     gateR.add(box(0.08, 4.18, 0.08, M.darkSteel, 0, 2.09, -2.26));
     gateR.rotation.y = -1.36;
-    layers.walls.add(gateR);
+    layers.outerWalls.add(gateR);
     // Demarcación amarilla carril vehicular despejado bajo P2
     scene.add(box(5.6, 0.015, 0.10, M.yellow, 2.8, 0.01, 4.90));
     scene.add(box(5.6, 0.015, 0.10, M.yellow, 2.8, 0.01, 9.50));
     // Fachada P2 continua (Z=0..10m) con 2 vanos de ventana REALES recortados (sin solapar muro con vidrio!)
-    layers.walls.add(box(0.14, 0.91, 10.0, M.officeWall, -0.07, 4.925, 5.0));   // Antepecho Y=4.47..5.38
-    layers.walls.add(box(0.14, 0.76, 10.0, M.officeWall, -0.07, 7.02, 5.0));    // Dintel Y=6.64..7.40
-    layers.walls.add(box(0.14, 1.26, 2.10, M.officeWall, -0.07, 6.01, 1.05));   // Machón izq. Z=0..2.10
-    layers.walls.add(box(0.14, 1.26, 1.80, M.officeWall, -0.07, 6.01, 5.80));   // Machón central Z=4.90..6.70
-    layers.walls.add(box(0.14, 1.26, 0.70, M.officeWall, -0.07, 6.01, 9.65));   // Machón der. Z=9.30..10.00
+    layers.outerWalls.add(box(0.14, 0.91, 10.0, M.officeWall, -0.07, 4.925, 5.0));   // Antepecho Y=4.47..5.38
+    layers.outerWalls.add(box(0.14, 0.76, 10.0, M.officeWall, -0.07, 7.02, 5.0));    // Dintel Y=6.64..7.40
+    layers.outerWalls.add(box(0.14, 1.26, 2.10, M.officeWall, -0.07, 6.01, 1.05));   // Machón izq. Z=0..2.10
+    layers.outerWalls.add(box(0.14, 1.26, 1.80, M.officeWall, -0.07, 6.01, 5.80));   // Machón central Z=4.90..6.70
+    layers.outerWalls.add(box(0.14, 1.26, 0.70, M.officeWall, -0.07, 6.01, 9.65));   // Machón der. Z=9.30..10.00
     for (let [cz, wz] of [[3.50, 2.80], [8.00, 2.60]]) {
-      layers.walls.add(box(0.20, 0.07, wz + 0.08, M.darkSteel, -0.07, 6.64, cz));
-      layers.walls.add(box(0.22, 0.07, wz + 0.08, M.darkSteel, -0.07, 5.38, cz));
-      layers.walls.add(box(0.20, 1.26, 0.07, M.darkSteel, -0.07, 6.01, cz - wz / 2));
-      layers.walls.add(box(0.20, 1.26, 0.07, M.darkSteel, -0.07, 6.01, cz + wz / 2));
-      layers.walls.add(box(0.18, 1.20, 0.05, M.darkSteel, -0.07, 6.01, cz));
-      layers.walls.add(box(0.04, 1.19, wz - 0.07, M.glass, -0.07, 6.01, cz));
+      layers.outerWalls.add(box(0.20, 0.07, wz + 0.08, M.darkSteel, -0.07, 6.64, cz));
+      layers.outerWalls.add(box(0.22, 0.07, wz + 0.08, M.darkSteel, -0.07, 5.38, cz));
+      layers.outerWalls.add(box(0.20, 1.26, 0.07, M.darkSteel, -0.07, 6.01, cz - wz / 2));
+      layers.outerWalls.add(box(0.20, 1.26, 0.07, M.darkSteel, -0.07, 6.01, cz + wz / 2));
+      layers.outerWalls.add(box(0.18, 1.20, 0.05, M.darkSteel, -0.07, 6.01, cz));
+      layers.outerWalls.add(box(0.04, 1.19, wz - 0.07, M.glass, -0.07, 6.01, cz));
     }
 
     // =========================================================================
@@ -1803,7 +1955,7 @@
     gOffBase.add(box(0.70, 0.75, 1.35, woodDesk, 1.10, yOff + 0.375, 8.15));
     gOffBase.add(cyl(0.52, 0.52, 0.74, woodDesk, 3.45, yOff + 0.37, 8.20));
     gOffBase.add(box(0.45, 0.85, 1.75, M.ral7035, 4.55, yOff + 0.425, 8.95));
-    layers.walls.add(gOffBase);
+    layers.offices.add(gOffBase);
     registerItem(gOffBase, 'oficinas_cota', '3.2b', 'Oficinas P2 (50 m²) + P1 Abierto + Escalera/Pasillo sobre Baño', 'P1 abierto sin divisiones, portón 2 hojas hacia adentro, 2 ventanas de fachada con vano real. Escalera sube sobre techo de Baño P1, sigue en pasillo recto hasta columna esquina y sube derecha a la rejita.', [11.8, 7.6, 12.2], [2.5, 4.8, 5.2], '<b>P2</b> Oficinas 50 m²', 'civil');
 
     // Techo y cerchas (capa separada, apagada por defecto)
@@ -1959,8 +2111,13 @@
     const xTB = 23.35, zTB = 7.25;
     const xTA = 23.85, zTA = 4.75;
 
-    // EDT 1.6 — Mueble de Producción (+4,44 m) REAL: 4 Columnas (borde Izq/Norte, 60 cm adentro Der/Sur) + Pies de Amigo
+    // EDT 1.6 — Mueble de Producción (+4,44 m): dividido en Mitad Sur (base), Mitad Norte (oculta en Op2) y Cierre de Corte (solo Op2)
     const g16 = getEdtGroup('1.6');
+    const g16Base = new THREE.Group();
+    const g16NorthHalf = new THREE.Group();
+    const g16CutClosure = new THREE.Group();
+    g16.add(g16Base, g16NorthHalf, g16CutClosure);
+
     const colXs = [xM0 + 0.70, xM1 - 1.15];      // 2 ejes en X (voladizo delantero y trasero)
     const colZs = [zM0 + 0.14, zM1 - 0.60];      // Izquierdo (Norte) al borde; Derecho (Sur) 60 cm hacia adentro!
     function addBrace(parent, x1, y1, z1, x2, y2, z2) {
@@ -1972,26 +2129,42 @@
       m.castShadow = true;
       parent.add(m);
     }
+    // Base Sur (Z=5.65..9.75): siempre visible con el mueble
     for (let px of colXs) {
-      for (let pz of colZs) {
-        g16.add(box(0.20, yPlat, 0.20, M.darkSteel, px, yPlat / 2, pz));
-        // Pies de amigo diagonales hacia bordes en X (voladizos delantero/trasero)
-        const targetX = (px === colXs[0]) ? (xM0 + 0.10) : (xM1 - 0.10);
-        addBrace(g16, px, yPlat - 1.05, pz, targetX, yPlat - 0.12, pz);
-        // Pie de amigo en costado Derecho (Sur) sosteniendo el voladizo de 60 cm
-        if (pz === colZs[1]) {
-          addBrace(g16, px, yPlat - 0.85, pz, px, yPlat - 0.12, zM1 - 0.08);
-        }
-      }
-      // Travesaño horizontal entre columnas (Izq-Der) a media altura
-      g16.add(box(0.10, 0.10, colZs[1] - colZs[0], M.darkSteel, px, 2.35, (colZs[0] + colZs[1]) / 2));
+      const pz = colZs[1];
+      g16Base.add(box(0.20, yPlat, 0.20, M.darkSteel, px, yPlat / 2, pz));
+      const targetX = (px === colXs[0]) ? (xM0 + 0.10) : (xM1 - 0.10);
+      addBrace(g16Base, px, yPlat - 1.05, pz, targetX, yPlat - 0.12, pz);
+      addBrace(g16Base, px, yPlat - 0.85, pz, px, yPlat - 0.12, zM1 - 0.08);
     }
-    for (let pz of colZs) {
-      // Vigas horizontales longitudinales entre columna delantera y trasera
-      g16.add(box(colXs[1] - colXs[0], 0.10, 0.10, M.darkSteel, (colXs[0] + colXs[1]) / 2, 2.35, pz));
+    g16Base.add(box(colXs[1] - colXs[0], 0.10, 0.10, M.darkSteel, (colXs[0] + colXs[1]) / 2, 2.35, colZs[1]));
+    g16Base.add(box(4.94, 0.20, 4.12, M.deckBlue, xMC, yPlat - 0.08, 7.70));
+    g16Base.add(box(4.86, 0.04, 4.04, M.ral7035, xMC, yPlat + 0.03, 7.70));
+
+    // Mitad Norte (Z=3.85..5.65): visible en Op1, Op3, Op4, Op5, Op6 (oculta en Op2 cortada)
+    for (let px of colXs) {
+      const pz = colZs[0];
+      g16NorthHalf.add(box(0.20, yPlat, 0.20, M.darkSteel, px, yPlat / 2, pz));
+      const targetX = (px === colXs[0]) ? (xM0 + 0.10) : (xM1 - 0.10);
+      addBrace(g16NorthHalf, px, yPlat - 1.05, pz, targetX, yPlat - 0.12, pz);
+      g16NorthHalf.add(box(0.10, 0.10, colZs[1] - colZs[0], M.darkSteel, px, 2.35, (colZs[0] + colZs[1]) / 2));
     }
-    g16.add(box(4.94, 0.20, 5.94, M.deckBlue, xMC, yPlat - 0.08, zMC));
-    g16.add(box(4.86, 0.04, 5.86, M.ral7035, xMC, yPlat + 0.03, zMC));
+    g16NorthHalf.add(box(colXs[1] - colXs[0], 0.10, 0.10, M.darkSteel, (colXs[0] + colXs[1]) / 2, 2.35, colZs[0]));
+    g16NorthHalf.add(box(4.94, 0.20, 1.82, M.deckBlue, xMC, yPlat - 0.08, 4.75));
+    g16NorthHalf.add(box(4.86, 0.04, 1.74, M.ral7035, xMC, yPlat + 0.03, 4.75));
+
+    // Cierre de Corte (solo visible en Op2)
+    const zCutCol = 5.79;
+    for (let px of colXs) {
+      g16CutClosure.add(box(0.20, yPlat, 0.20, M.darkSteel, px, yPlat / 2, zCutCol));
+      const targetX = (px === colXs[0]) ? (xM0 + 0.10) : (xM1 - 0.10);
+      addBrace(g16CutClosure, px, yPlat - 1.05, zCutCol, targetX, yPlat - 0.12, zCutCol);
+      g16CutClosure.add(box(0.10, 0.10, colZs[1] - zCutCol, M.darkSteel, px, 2.35, (zCutCol + colZs[1]) / 2));
+    }
+    g16CutClosure.add(box(colXs[1] - colXs[0], 0.10, 0.10, M.darkSteel, (colXs[0] + colXs[1]) / 2, 2.35, zCutCol));
+    const cutFreeMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false });
+    g16CutClosure.add(box(4.90, 0.025, 1.70, cutFreeMat, xMC, 0.015, 4.70));
+    g16CutClosure.add(box(4.90, 0.04, 1.70, new THREE.MeshBasicMaterial({ color: 0x0284c7, wireframe: true }), xMC, 0.03, 4.70));
 
     function addRailing(parent, x1, z1, x2, z2) {
       const len = Math.hypot(x2 - x1, z2 - z1);
@@ -2009,20 +2182,26 @@
       rg.rotation.y = ang;
       parent.add(rg);
     }
-    addRailing(g16, xM0 + 0.05, zM0 + 0.05, xM0 + 0.05, zM1 - 0.05);
-    addRailing(g16, xM0 + 0.05, zM1 - 0.05, xM1 - 0.05, zM1 - 0.05);
-    addRailing(g16, xM0 + 0.05, zM0 + 0.05, 23.05, zM0 + 0.05);
-    addRailing(g16, 24.65, zM0 + 0.05, xM1 - 0.05, zM0 + 0.05);
-    // Costado Este / Posterior: cerrado en Norte (esquina despejada para montacargas), vano carga Z=6.60..8.35, vano caracol en costado derecho Z=8.65..9.70
-    addRailing(g16, xM1 - 0.05, zM0 + 0.05, xM1 - 0.05, 6.60);
-    addRailing(g16, xM1 - 0.05, 8.35, xM1 - 0.05, 8.68);
+    // Barandas Sur (g16Base)
+    addRailing(g16Base, xM0 + 0.05, 5.65, xM0 + 0.05, zM1 - 0.05);
+    addRailing(g16Base, xM0 + 0.05, zM1 - 0.05, xM1 - 0.05, zM1 - 0.05);
+    addRailing(g16Base, xM1 - 0.05, 5.65, xM1 - 0.05, 6.60);
+    addRailing(g16Base, xM1 - 0.05, 8.35, xM1 - 0.05, 8.68);
+    // Barandas Norte (g16NorthHalf)
+    addRailing(g16NorthHalf, xM0 + 0.05, zM0 + 0.05, xM0 + 0.05, 5.65);
+    addRailing(g16NorthHalf, xM0 + 0.05, zM0 + 0.05, 23.05, zM0 + 0.05);
+    addRailing(g16NorthHalf, 24.65, zM0 + 0.05, xM1 - 0.05, zM0 + 0.05);
+    addRailing(g16NorthHalf, xM1 - 0.05, zM0 + 0.05, xM1 - 0.05, 5.65);
+    // Baranda de cierre en el corte (Op2)
+    addRailing(g16CutClosure, xM0 + 0.05, 5.68, xM1 - 0.05, 5.68);
+    g16CutClosure.visible = false;
 
     // Escalera en caracol independiente en costado derecho (Sur) de la bodega (esquina Sureste del mueble)
     // Columna propia en X=26.58, Z=9.12 -> despeja 100% el giro del montacargas desde el pasillo Norte!
     const cxSt = 26.58, czSt = 9.12, rSt = 0.68;
-    g16.add(cyl(0.11, 0.11, yPlat + 1.15, M.darkSteel, cxSt, (yPlat + 1.15) / 2, czSt));
-    g16.add(cyl(0.32, 0.34, 0.08, M.redCab, cxSt, 0.04, czSt)); // Placa base columna propia
-    g16.add(cyl(rSt + 0.05, rSt + 0.05, 0.04, M.darkSteel, cxSt, 0.02, czSt));
+    g16Base.add(cyl(0.11, 0.11, yPlat + 1.15, M.darkSteel, cxSt, (yPlat + 1.15) / 2, czSt));
+    g16Base.add(cyl(0.32, 0.34, 0.08, M.redCab, cxSt, 0.04, czSt)); // Placa base columna propia
+    g16Base.add(cyl(rSt + 0.05, rSt + 0.05, 0.04, M.darkSteel, cxSt, 0.02, czSt));
     for (let s = 0; s < 18; s++) {
       const frac = (s + 1) / 18;
       // Termina en frac=1 con ang=Math.PI (-X), apuntando directo al ingreso en costado derecho del mueble
@@ -2035,24 +2214,26 @@
       const railSeg = box(0.05, 0.05, 0.34, M.yellow, rSt + 0.05, 0.95, 0.12);
       railSeg.rotation.x = -0.34;
       stepGrp.add(railSeg);
-      g16.add(stepGrp);
+      g16Base.add(stepGrp);
     }
     // Pasarela de desembarco conectando el último peldaño (-X) con el vano costado derecho (X=25.75, Z=8.70..9.66)
-    g16.add(box(0.86, 0.10, 0.96, M.deckBlue, 26.14, yPlat - 0.03, 9.18));
+    g16Base.add(box(0.86, 0.10, 0.96, M.deckBlue, 26.14, yPlat - 0.03, 9.18));
     // Baranda lateral Sur de la pasarela de desembarco
-    addRailing(g16, 25.72, 9.66, 26.55, 9.66);
-    registerItem(g16, 'edt_1_6', '1.6', 'EDT 1.6 · Mueble Producción (+4,44 m) y Caracol', 'Corte, soldadura y armado de plataforma 2° piso (4 columnas reales) + escalera en caracol reubicada al costado derecho de la bodega para dar paso libre al montacargas.', [21.0, 8.6, 14.5], [cxSt, 2.8, czSt], '<b>1.6</b> Mueble + Caracol', 'edt');
+    addRailing(g16Base, 25.72, 9.66, 26.55, 9.66);
+    registerItem(g16, 'edt_1_6', '1.6', 'EDT 1.6 · Mueble Producción (+4,44 m) y Caracol', 'Plataforma 2° piso (4 columnas reales; se corta a la mitad en Op. 2 dejando espacio Norte libre) + escalera en caracol costado derecho.', [21.0, 8.6, 14.5], [cxSt, 2.8, czSt], '<b>1.6</b> Mueble + Caracol', 'edt');
 
-    // EDT 4.2 — Pernos y Chazos de Anclaje (en las 4 columnas reales del mueble)
+    // EDT 4.2 — Pernos y Chazos de Anclaje (en las 4 columnas reales; Norte se corre en Op2)
     const g42 = getEdtGroup('4.2');
+    const g42North = new THREE.Group();
+    const g42South = new THREE.Group();
     for (let px of colXs) {
-      for (let pz of colZs) {
-        g42.add(box(0.36, 0.24, 0.36, M.redCab, px, 0.12, pz));
-      }
+      g42North.add(box(0.36, 0.24, 0.36, M.redCab, px, 0.12, colZs[0]));
+      g42South.add(box(0.36, 0.24, 0.36, M.redCab, px, 0.12, colZs[1]));
     }
-    registerItem(g42, 'edt_4_2', '4.2', 'EDT 4.2 · Pernos y Chazos de Anclaje', 'Anclaje estructural con placas base y pernos de expansión en las 4 columnas reales del mueble (borde izquierdo y 60 cm adentro en costado derecho).', [17.8, 4.2, 12.2], [colXs[0], 0.4, colZs[1]], '<b>4.2</b> Anclajes (4 Col.)', 'edt');
+    g42.add(g42North, g42South);
+    registerItem(g42, 'edt_4_2', '4.2', 'EDT 4.2 · Pernos y Chazos de Anclaje', 'Anclaje estructural con placas base y pernos de expansión en las 4 columnas reales del mueble (en Op. 2 se reubican al borde del corte).', [17.8, 4.2, 12.2], [colXs[0], 0.4, colZs[1]], '<b>4.2</b> Anclajes (4 Col.)', 'edt');
 
-    // EDT 1.5 — Mezcladora 1.600 kg Empotrada (90 cm) + Tolva B + Tolva A inferior + Operario
+    // EDT 1.5 — Mezcladora 1.600 kg Empotrada (90 cm) + Tolva A (Mezcladora) + Tolva B (oculta en Op2) + Operario
     const g15 = getEdtGroup('1.5');
     g15.add(cyl(0.62, 0.62, 2.25, M.inox, xTB, yPlat - 0.15, zTB, Math.PI / 2, 0));
     g15.add(box(1.26, 0.90, 2.25, M.inox, xTB, yPlat + 0.45, zTB));
@@ -2062,9 +2243,11 @@
     const coneB = new THREE.Mesh(new THREE.ConeGeometry(1.25, 1.90, 4), M.inoxWarm);
     coneB.position.set(xTB, 3.45, zTB); coneB.rotation.set(Math.PI, Math.PI / 4, 0);
     g15.add(coneB);
+    const gConeA = new THREE.Group();
     const coneA = new THREE.Mesh(new THREE.ConeGeometry(0.86, 1.75, 4), M.inoxWarm);
     coneA.position.set(xTA, 3.48, zTA); coneA.rotation.set(Math.PI, Math.PI / 4, 0);
-    g15.add(coneA);
+    gConeA.add(coneA);
+    g15.add(gConeA);
     // Operario 3D
     const gOp = new THREE.Group();
     gOp.position.set(xTB + 0.78, yPlat + 0.04, zTB - 0.92);
@@ -2102,21 +2285,25 @@
     g44.add(cyl(0.055, 0.055, 1.50, M.galvPipe, xTA + 0.35, 6.10, zTA));
     registerItem(g44, 'edt_4_4', '4.4', 'EDT 4.4 · Red Aspiración Polvos Ø6" + Capturador', 'Capturador de polvos compacto en esquina trasera derecha (X=29,25, Z=9,15) + ductería superior Ø6". Incluido en Op1 y Op2.', [24.2, 6.2, 6.0], [xEx, 2.5, zEx], '<b>4.4</b> Aspiración Ø6"', 'edt');
 
-    // EDT 4.5a/b — 5 Lámparas Herméticas LED IP65 bajo Torre (Op1/Op2/Op3)
+    // EDT 4.5a/b — 5 Lámparas Herméticas LED IP65 bajo Torre (2 Norte ocultas en Op2)
     const g45 = getEdtGroup('4.5a');
-    for (let [lx, lz] of [[22.0, 4.9], [24.5, 4.9], [22.0, 8.2], [24.5, 8.2], [23.3, 6.6]]) {
-      g45.add(box(1.05, 0.07, 0.15, M.ledGlow, lx, yPlat - 0.20, lz));
-    }
-    registerItem(g45, 'edt_4_5', '4.5a', 'EDT 4.5a/b · 5 Lámparas Herméticas LED IP65', 'Iluminación hermética IP65 bajo plataforma de producción. Incluida en Op1, Op2 y Op3.', [17.8, 3.6, 8.5], [23.3, 4.1, 6.6], '<b>4.5</b> 5 LED IP65', 'edt');
+    const g45North = new THREE.Group();
+    const g45South = new THREE.Group();
+    for (let [lx, lz] of [[22.0, 4.9], [24.5, 4.9]]) g45North.add(box(1.05, 0.07, 0.15, M.ledGlow, lx, yPlat - 0.20, lz));
+    for (let [lx, lz] of [[22.0, 8.2], [24.5, 8.2], [23.3, 6.6]]) g45South.add(box(1.05, 0.07, 0.15, M.ledGlow, lx, yPlat - 0.20, lz));
+    g45.add(g45North, g45South);
+    registerItem(g45, 'edt_4_5', '4.5a', 'EDT 4.5a/b · 5 Lámparas Herméticas LED IP65', 'Iluminación hermética IP65 bajo plataforma de producción.', [17.8, 3.6, 8.5], [23.3, 4.1, 6.6], '<b>4.5</b> 5 LED IP65', 'edt');
 
     // =========================================================================
     // ETAPA 4: CAP. 4.1, 5 y 6 — PUENTES AÉREOS, ACEITE Y CONTROL
     // =========================================================================
-    // EDT 4.1 / 6.1 — Acometida Eléctrica Aérea + Tablero T-MZ
+    // EDT 4.1 / 6.1 — Acometida Eléctrica Aérea + Tablero T-MZ (se corre en Op2)
     const g41 = getEdtGroup('4.1', layers.redes);
-    g41.add(box(1.10, 1.62, 0.42, M.ral7035, 21.65, yPlat + 0.83, 4.22));
-    g41.add(box(0.48, 1.46, 0.04, M.redCab, 21.38, yPlat + 0.83, 4.45));
-    g41.add(box(0.48, 1.46, 0.04, M.ral5002, 21.92, yPlat + 0.83, 4.45));
+    const g41Cab = new THREE.Group();
+    g41Cab.add(box(1.10, 1.62, 0.42, M.ral7035, 21.65, yPlat + 0.83, 4.22));
+    g41Cab.add(box(0.48, 1.46, 0.04, M.redCab, 21.38, yPlat + 0.83, 4.45));
+    g41Cab.add(box(0.48, 1.46, 0.04, M.ral5002, 21.92, yPlat + 0.83, 4.45));
+    g41.add(g41Cab);
     g41.add(cyl(0.045, 0.045, 5.2, M.redCab, 9.0, 4.4, 0.35));
     g41.add(cyl(0.045, 0.045, 12.65, M.redCab, 15.32, 6.95, 0.35, 0, Math.PI / 2));
     g41.add(cyl(0.045, 0.045, 3.90, M.redCab, 21.65, 6.95, 2.30, Math.PI / 2, 0));
@@ -2158,20 +2345,22 @@
     g711.add(box(1.00, 0.04, 1.00, M.powder, xTA, yPlat + 0.90, zTA));
     registerItem(g711, 'edt_7_1_1', '7.1.1', 'EDT 7.1.1 · Mini-Tolva Reempaque Big Bag (H=90 cm)', 'Tolva superior verde de reempaque sobre Tolva A con extracción de polvos. Incluida en Opción 1.', [18.8, 6.8, 2.0], [xTA, yPlat + 1.0, zTA], '<b>7.1.1</b> Mini-Tolva 90cm', 'edt');
 
-    // EDT 7.1.2 / 7.1.3 — Ensacadora 25 kg bajo Tolva A (Op1, Op3, Op4A, Op4B)
+    // EDT 7.1.2 / 7.1.3 — Ensacadora 25 kg (coordenadas LOCALES: se ubica bajo Mezcladora en Op1/Op2 y bajo Tolva B en Op3/Op4/Op5!)
     const g712 = getEdtGroup('7.1.2');
     const zs = zTA;
-    g712.add(cyl(0.11, 0.11, 2.3, M.greenEq, 22.6, 2.55, zs, 0, Math.PI / 2));
-    g712.add(box(1.02, 2.12, 0.90, M.greenEq, 21.35, 1.06, zs));
-    g712.add(box(2.70, 0.50, 0.46, M.yellow, 19.5, 0.44, zs));
-    g712.add(box(1.18, 0.14, 0.98, M.wood, 17.45, 0.12, zs));
+    g712.add(cyl(0.11, 0.11, 2.20, M.greenEq, -1.05, 2.55, 0, 0, Math.PI / 2));
+    g712.add(box(1.02, 2.12, 0.90, M.greenEq, -2.40, 1.06, 0));
+    g712.add(box(2.70, 0.50, 0.46, M.yellow, -4.25, 0.44, 0));
+    g712.add(box(1.18, 0.14, 0.98, M.wood, -6.30, 0.12, 0));
     const simOutSacks = [];
     for (let i = 0; i < 3; i++) {
-      const ms = box(0.45, 0.19, 0.34, M.bag, 20.5 - i * 0.9, 0.80, zs);
+      const ms = box(0.45, 0.19, 0.34, M.bag, -3.25 - i * 0.9, 0.80, 0);
       g712.add(ms);
       simOutSacks.push(ms);
     }
-    registerItem(g712, 'edt_7_1_2', '7.1.2', 'EDT 7.1.2/7.1.3 · Ensacadora 25 kg + Puesta en Marcha', 'Montaje mecánico/eléctrico y puesta en marcha de la línea de ensacado de 25 kg con banda transportadora.', [15.0, 4.8, 2.2], [20.2, 1.6, zs], '<b>7.1.2</b> Ensacadora 25kg', 'edt');
+    g712.position.set(xTA, 0, zTA);
+    registerItem(g712, 'edt_7_1_2', '7.1.2', 'EDT 7.1.2/7.1.3 · Ensacadora 25 kg + Puesta en Marcha', 'En Op. 1 y Op. 2 queda DIRECTAMENTE bajo la Tolva de la Mezcladora (Línea A — tal cual San Isidro). En Op. 3, 4 y 5 se reubica bajo Tolva B (Línea B).', [15.0, 4.8, 2.2], [20.2, 1.6, zs], '<b>7.1.2</b> Ensacadora 25kg', 'edt');
+    const ensLblItem = labels3D.find(l => l.key === 'edt_7_1_2');
     focusMap['EDT_7.1.3'] = focusMap['edt_7_1_2'];
 
     // EDT 7.2.1 / 7.2.2 — Estación Big Bag Pesa Pack Inox 304 (Op1 y Op2)
@@ -2262,40 +2451,133 @@
     g47.add(box(2.60, 0.03, 2.80, reserveZoneMat, bbx, 0.02, bbz));
     g47.add(box(2.60, 2.75, 2.80, new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.35 }), bbx, 1.38, bbz));
 
-    registerItem(g47, 'edt_4_7', '4.7', 'EDT 4.7 · Sinfín Traspaso Automático Tolva B→A + 3 Sensores', 'Sinfín tubular Inox 304 (Ø8" × 3,50 m a 37,9°, 60–90 RPM) con registro rápido de limpieza, guillotina de aislamiento, brida ciega Oeste para Big Bag futuro y control automático con 3 sensores de paleta rotativa (LSL-B, LSL-A, LSH-A) en T-MZ.', [17.2, 3.7, 4.9], [23.5, 3.3, 6.2], '<b>4.7</b> Sinfín Traspaso ($17M)', 'edt');
+    registerItem(g47, 'edt_4_7', '4.7', 'EDT 4.7 · Sinfín Traspaso Automático Tolva A→B + 3 Sensores', 'Sinfín tubular Inox 304 (Ø8" × 3,50 m a 37,9°, 60–90 RPM) con registro rápido de limpieza, guillotina de aislamiento, brida ciega Oeste para Big Bag futuro y control automático con 3 sensores de paleta rotativa (LSL-B, LSL-A, LSH-A) en T-MZ.', [17.2, 3.7, 4.9], [23.5, 3.3, 6.2], '<b>4.7</b> Sinfín Traspaso ($17M)', 'edt');
 
-    // Mapeo de visibilidad de cada grupo 3D respecto a su código EDT y etapa
+    // =========================================================================
+    // EQUIPOS ENESVAL (ESPAÑA) INTEGRADOS EN EL MISMO VISOR (Op. 5 y Op. 6)
+    // =========================================================================
+    // EDT 7.3.1 — Estación Big Bag ENESVAL (48.000 € EXW, Op5 y Op6)
+    const g731 = getEdtGroup('7.3.1');
+    g731.add(cyl(0.14, 0.14, 4.3, M.ral7035, 21.8, 3.05, bbz, 0, Math.PI / 2));
+    for (let dx of [-0.82, 0.82]) for (let dz of [-0.80, 0.80]) {
+      g731.add(box(0.09, 3.30, 0.09, M.ral7035, bbx + dx, 1.65, bbz + dz));
+    }
+    g731.add(box(1.74, 0.10, 1.68, M.ral7035, bbx, 3.30, bbz));
+    g731.add(box(1.05, 0.68, 1.05, M.ral7035, bbx, 2.84, bbz));
+    const bbEnBody = box(0.90, 1.15, 0.90, M.bigbag, bbx, 1.22, bbz);
+    g731.add(bbEnBody);
+    g731.add(box(1.12, 0.13, 1.06, M.wood, bbx, 0.56, bbz));
+    g731.add(box(1.48, 0.44, 1.35, M.darkSteel, bbx, 0.22, bbz));
+    registerItem(g731, 'edt_7_3_1', '7.3.1', 'EDT 7.3.1 · Estación Big Bag ENESVAL (España)', 'Llenado por pesada neta en acero al carbono RAL 7035 (48.000 € EXW puesto en Cota). Opcionales alimentador/mesa (+22,2k € EXW).', [15.5, 5.2, 11.5], [bbx, 2.3, bbz], '<b>7.3.1</b> Big Bag ENESVAL 48k€', 'enesval');
+
+    // EDT 7.3.2 — Tren Automático Sacos ENESVAL (496.800 € EXW, SOLO Op6)
+    const g732 = getEdtGroup('7.3.2');
+    // 2×BSB + Colocador Doble Boca (216k €)
+    g732.add(box(1.75, 0.12, 1.85, M.darkSteel, 20.9, 2.35, zs));
+    for (let offsetZ of [-0.45, 0.45]) {
+      g732.add(box(1.55, 0.65, 0.68, M.ral7035, 21.0, 2.75, zs + offsetZ));
+    }
+    g732.add(box(1.40, 2.02, 2.00, M.ral7035, 20.15, 1.01, zs));
+    // Cinta 3m + Fischbein + Vuelca 90° (61,1k €)
+    g732.add(box(2.90, 0.12, 0.45, M.ral7035, 17.80, 0.52, zs));
+    g732.add(box(0.32, 1.92, 0.32, M.ral7035, 17.95, 0.96, zs - 0.45));
+    g732.add(box(0.50, 0.36, 0.50, M.ral5002, 17.95, 1.50, zs - 0.18));
+    g732.add(box(0.72, 1.12, 0.74, M.ral7035, 15.95, 0.56, zs));
+    // Cinta inclinada + Paletizador PFT-900.1 + Vallado (141,9k €)
+    const cInc = box(3.80, 0.16, 0.58, M.ral5002, 13.85, 1.62, zs); cInc.rotation.z = -0.48;
+    g732.add(cInc);
+    const pxEn = 10.65, pzEn = 5.35;
+    for (let dx of [-1.42, 1.42]) for (let dz of [-1.18, 1.18]) {
+      g732.add(box(0.14, 3.32, 0.14, M.ral7035, pxEn + dx, 1.66, pzEn + dz));
+    }
+    g732.add(box(2.98, 0.18, 2.48, M.ral7035, pxEn, 3.32, pzEn));
+    const palCar = box(1.32, 0.26, 1.60, M.ral5002, pxEn, 2.72, pzEn);
+    g732.add(palCar);
+    g732.add(box(1.20, 0.14, 1.00, M.wood, pxEn, 0.52, pzEn));
+    g732.add(box(1.12, 0.92, 0.92, M.bag, pxEn, 1.05, pzEn));
+    g732.add(box(3.25, 2.12, 0.04, M.fence, pxEn, 1.06, pzEn - 1.32));
+    g732.add(box(3.25, 2.12, 0.04, M.fence, pxEn, 1.06, pzEn + 2.45));
+    // Enfardadora ENF-500 (42,8k €)
+    const exEn = 6.55, ezEn = pzEn;
+    g732.add(box(2.00, 0.22, 2.00, M.darkSteel, exEn, 0.11, ezEn));
+    const turnTable = new THREE.Group();
+    turnTable.position.set(exEn, 0, ezEn);
+    turnTable.add(cyl(1.00, 1.00, 0.16, M.ral5002, 0, 0.30, 0));
+    turnTable.add(box(1.18, 0.14, 0.98, M.wood, 0, 0.48, 0));
+    turnTable.add(box(1.12, 1.38, 0.92, M.bag, 0, 1.24, 0));
+    turnTable.add(box(1.16, 1.32, 0.96, M.film, 0, 1.24, 0));
+    g732.add(turnTable);
+    g732.add(box(0.40, 3.14, 0.40, M.ral7035, exEn, 1.57, ezEn - 1.52));
+    const filmCarriage = new THREE.Group();
+    filmCarriage.position.set(exEn, 1.4, ezEn - 1.20);
+    filmCarriage.add(box(0.36, 0.50, 0.30, M.ral5002, 0, 0, 0));
+    g732.add(filmCarriage);
+    const animSacks = [];
+    for (let i = 0; i < 4; i++) {
+      const sb = box(0.50, 0.18, 0.35, M.bag, 15.4 - i * 1.1, 0.9, zs);
+      g732.add(sb);
+      animSacks.push(sb);
+    }
+    registerItem(g732, 'edt_7_3_2', '7.3.2', 'EDT 7.3.2 · Tren Automático ENESVAL (496,8k € EXW)', '2×BSB + Colocador Doble Boca (216k €) + Cinta/Fischbein/Vuelca 90° (61,1k €) + Paletizador PFT-900.1 (141,9k €) + Enfardadora ENF-500 (42,8k €).', [12.5, 9.5, 16.5], [13.5, 2.2, zs], '<b>7.3.2</b> Tren ENESVAL 496,8k€', 'enesval');
+
+    // Mapeo de visibilidad de cada grupo 3D respecto a su código EDT, etapa y capa
     const GROUP_RULES = [
-      { code: '3.1', group: g31, stage: 1 },
-      { code: '3.2a', group: g32a, stage: 1 },
-      { code: '3.2b', group: g32b, stage: 1 },
-      { code: '3.3a', group: g33, stage: 1 },
-      { code: '3.4a', group: g34, stage: 1 },
-      { code: '1.2', group: g12, stage: 2 },
-      { code: '1.7', group: g17, stage: 2 },
-      { code: '1.6', group: g16, stage: 3 },
-      { code: '4.2', group: g42, stage: 3 },
-      { code: '1.5', group: g15, stage: 3 },
-      { code: '4.3', group: g43, stage: 3 },
-      { code: '4.4', group: g44, stage: 3 },
-      { code: '4.5a', group: g45, stage: 3 },
-      { code: '4.6', group: g46, stage: 3 },
-      { code: '4.7', group: g47, stage: 3 },
-      { code: '4.1', group: g41, stage: 4 },
-      { code: '5.1', group: g51, stage: 4 },
-      { code: '5.2', group: g52, stage: 4 },
-      { code: '5.3', group: g53, stage: 4 },
-      { code: '7.1.1', group: g711, stage: 5 },
-      { code: '7.1.2', group: g712, stage: 5 },
-      { code: '7.2.1', group: g721, stage: 5 }
+      { code: '3.1', group: g31, stage: 1, layer: 'civil' },
+      { code: '3.2a', group: g32a, stage: 1, layer: 'pvc' },
+      { code: '3.2b', group: g32b, stage: 1, layer: 'offices' },
+      { code: '3.3a', group: g33, stage: 1, layer: 'civil' },
+      { code: '3.4a', group: g34, stage: 1, layer: 'heavy' },
+      { code: '1.2', group: g12, stage: 2, layer: 'racks' },
+      { code: '1.7', group: g17, stage: 2, layer: 'heavy' },
+      { code: '1.6', group: g16, stage: 3, layer: 'process' },
+      { code: '4.2', group: g42, stage: 3, layer: 'process' },
+      { code: '1.5', group: g15, stage: 3, layer: 'process' },
+      { code: '4.3', group: g43, stage: 3, layer: 'process' },
+      { code: '4.4', group: g44, stage: 3, layer: 'process' },
+      { code: '4.5a', group: g45, stage: 3, layer: 'process' },
+      { code: '4.6', group: g46, stage: 3, layer: 'process' },
+      { code: '4.7', group: g47, stage: 3, layer: 'process' },
+      { code: '4.1', group: g41, stage: 4, layer: 'redes' },
+      { code: '5.1', group: g51, stage: 4, layer: 'process' },
+      { code: '5.2', group: g52, stage: 4, layer: 'redes' },
+      { code: '5.3', group: g53, stage: 4, layer: 'redes' },
+      { code: '7.1.1', group: g711, stage: 5, layer: 'process' },
+      { code: '7.1.2', group: g712, stage: 5, layer: 'process' },
+      { code: '7.2.1', group: g721, stage: 5, layer: 'process' },
+      { code: '7.3.1', group: g731, stage: 5, layer: 'process' },
+      { code: '7.3.2', group: g732, stage: 5, layer: 'process' }
     ];
 
     const ITEM_BY_CODE = {};
     EDT_ITEMS.forEach(it => { ITEM_BY_CODE[it.edt] = it; });
 
     function toggleLayer(name, vis) {
+      layerMask[name] = vis;
       if (layers[name]) layers[name].visible = vis;
-      updateLabelVis();
+      refreshScene();
+    }
+
+    function applyLayerPreset(preset) {
+      if (preset === 'all') {
+        Object.assign(layerMask, { racks: true, outerWalls: true, offices: true, pvc: true, roof: false, heavy: true, process: true, redes: true, civil: true });
+        document.getElementById('chk-lbl-rk').checked = true;
+        document.getElementById('chk-lbl-edt').checked = true;
+      } else if (preset === 'no_racks') {
+        Object.assign(layerMask, { racks: false, outerWalls: true, offices: true, pvc: true, roof: false, heavy: true, process: true, redes: true, civil: true });
+        document.getElementById('chk-lbl-rk').checked = false;
+      } else if (preset === 'process_only') {
+        Object.assign(layerMask, { racks: false, outerWalls: false, offices: false, pvc: false, roof: false, heavy: false, process: true, redes: true, civil: false });
+        document.getElementById('chk-lbl-rk').checked = false;
+      }
+      document.getElementById('chk-racks').checked = layerMask.racks;
+      document.getElementById('chk-walls').checked = layerMask.outerWalls;
+      document.getElementById('chk-offices').checked = layerMask.offices;
+      document.getElementById('chk-pvc').checked = layerMask.pvc;
+      document.getElementById('chk-roof').checked = layerMask.roof;
+      document.getElementById('chk-heavy').checked = layerMask.heavy;
+      document.getElementById('chk-process').checked = layerMask.process;
+      document.getElementById('chk-conn').checked = layerMask.redes;
+      refreshScene();
     }
 
     function updateLabelVis() {
@@ -2364,7 +2646,7 @@
     }
 
     function focusEdtCode(code) {
-      const st = EDT_STAGE_MAP[code] || 0;
+      const st = getStageForItem(code, currentOption);
       if (st > currentStage) setStage(st);
       const info = focusMap['EDT_' + code];
       if (info) {
@@ -2400,15 +2682,20 @@
     // MOTOR DE OPCIONES Y SECUENCIA CONSTRUCTIVA (TIMELINE EDT)
     // =========================================================================
     function setOption(op) {
-      if (op === 'Op5B' || op === 'Op5A') op = 'Op3';
-      if (op === 'Op4A' || op === 'Op4B') op = 'Op1';
+      if (op === 'Op5B' || op === 'Op5A' || op === '5b' || op === '5a') op = 'Op3';
+      else if (op === 'Op4A' || op === 'Op4B' || op === 'op1') op = 'Op1';
+      else if (op === 'enesval_bb') op = 'Op5';
+      else if (op === 'enesval_full') op = 'Op6';
+      else if (!OPTION_LABELS[op]) op = 'Op3';
       currentOption = op;
-      ['Op1', 'Op2', 'Op3', 'Op4'].forEach(o => {
+      ['Op1', 'Op2', 'Op3', 'Op4', 'Op5', 'Op6'].forEach(o => {
         const mEl = document.getElementById('m-' + o);
         const rmEl = document.getElementById('rm-' + o);
         if (mEl) mEl.classList.toggle('active', o === op);
         if (rmEl) rmEl.classList.toggle('active', o === op);
       });
+      const badge = document.getElementById('active-op-badge');
+      if (badge) badge.textContent = OPTION_BADGES[op] || op;
       document.getElementById('op3-oil-box').style.display = (op === 'Op1' || op === 'Op2' || op === 'Op3') ? 'block' : 'none';
       refreshScene();
     }
@@ -2452,11 +2739,49 @@
     }
 
     function refreshScene() {
-      // 1. Visibilidad 3D por opción y etapa
+      const isOp2 = (currentOption === 'Op2');
+      const isDirectMix = (currentOption === 'Op1' || currentOption === 'Op2');
+
+      // 0. Sincronizar capas estructurales
+      layers.outerWalls.visible = layerMask.outerWalls;
+      layers.offices.visible = layerMask.offices;
+      layers.roof.visible = layerMask.roof;
+      layers.redes.visible = layerMask.redes;
+
+      // 0b. Adaptación física por opción (Corte de mueble en Op2 + Ensacadora bajo Mezcladora en Op1/Op2)
+      g16NorthHalf.visible = !isOp2;
+      g16CutClosure.visible = isOp2;
+      gConeA.visible = !isOp2;
+      g45North.visible = !isOp2;
+      g42North.position.z = isOp2 ? (5.79 - colZs[0]) : 0;
+      g41Cab.position.z = isOp2 ? 1.70 : 0;
+      g51.position.z = isOp2 ? 1.62 : 0;
+
+      if (isDirectMix) {
+        g712.position.set(xTB, 0, zTB);
+        if (ensLblItem) {
+          ensLblItem.pos.set(xTB - 2.40, 2.0, zTB);
+          ensLblItem.div.innerHTML = isOp2 ? '<b>7.1.2</b> Ensac. (1 Tolva)' : '<b>7.1.2</b> Ensac. (Bajo Mezcl.)';
+        }
+        focusMap['edt_7_1_2'].camPos = [15.0, 4.8, 12.2];
+        focusMap['edt_7_1_2'].tgtPos = [xTB - 2.40, 1.6, zTB];
+      } else {
+        g712.position.set(xTA, 0, zTA);
+        if (ensLblItem) {
+          ensLblItem.pos.set(xTA - 2.40, 2.0, zTA);
+          ensLblItem.div.innerHTML = '<b>7.1.2</b> Ensacadora (Línea B)';
+        }
+        focusMap['edt_7_1_2'].camPos = [15.0, 4.8, 2.2];
+        focusMap['edt_7_1_2'].tgtPos = [xTA - 2.40, 1.6, zTA];
+      }
+
+      // 1. Visibilidad 3D por opción, etapa y capa
       GROUP_RULES.forEach(rule => {
         const it = ITEM_BY_CODE[rule.code];
-        const inc = it ? isItemIncluded(it, currentOption) : true;
-        rule.group.visible = inc && (currentStage >= rule.stage);
+        const inc = it ? isItemIncluded(it, currentOption) : false;
+        const stageReq = getStageForItem(rule.code, currentOption);
+        const layerOn = (layerMask[rule.layer] !== false);
+        rule.group.visible = inc && (currentStage >= stageReq) && layerOn;
       });
 
       // 2. Calcular totales y acumulado por etapa
@@ -2467,31 +2792,35 @@
         totalBase += c.base;
         totalIva += c.iva;
         totalConIva += c.total;
-        const st = EDT_STAGE_MAP[it.edt] || 0;
+        const st = getStageForItem(it.edt, currentOption);
         if (st <= currentStage) execBase += c.base;
       });
       const pctExec = totalBase > 0 ? Math.round((execBase / totalBase) * 100) : 100;
 
       // 3. Actualizar KPIs y encabezados
+      const isImp = (currentOption === 'Op5' || currentOption === 'Op6');
       document.getElementById('edt-panel-title').textContent = `EDT MAESTRA — ${currentOption.toUpperCase()}`;
-      document.getElementById('kpi-base').textContent = fmtCOP(totalBase);
-      document.getElementById('kpi-iva').textContent = 'IVA: ' + fmtCOP(totalIva);
-      document.getElementById('kpi-total').textContent = fmtCOP(totalConIva);
+      document.getElementById('kpi-base').textContent = (isImp ? '~' : '') + fmtCOP(totalBase);
+      document.getElementById('kpi-iva').textContent = isImp ? 'IVA Nac. Cota: ' + fmtCOP(totalIva) : 'IVA: ' + fmtCOP(totalIva);
+      document.getElementById('kpi-total').textContent = (isImp ? '~' : '') + fmtCOP(totalConIva);
       document.getElementById('kpi-exec').textContent = `Etapa ${currentStage}/6 · ${pctExec}% ejecutado`;
 
-      const stInfo = STAGES[currentStage];
-      document.getElementById('tl-title').textContent = `Etapa ${currentStage}/6: ${stInfo.name}`;
+      const opStages = getStagesForOp(currentOption);
+      const stInfo = opStages[currentStage] || opStages[opStages.length - 1];
+      document.getElementById('tl-title').textContent = `${OPTION_BADGES[currentOption]} · Etapa ${currentStage}/6: ${stInfo.name}`;
       document.getElementById('tl-cost').textContent = `Acumulado: ${fmtM(execBase)} / ${fmtM(totalBase)} Base (${pctExec}%)`;
+      const rtBtn = document.getElementById('btn-restore-timeline');
+      if (rtBtn) rtBtn.textContent = `➕ Montaje · ${currentOption} (Etapa ${currentStage}/6)`;
 
       // 4. Chips timeline y tarjetas de etapas
       const tlWrap = document.getElementById('tl-steps');
-      tlWrap.innerHTML = STAGES.map(s => {
+      tlWrap.innerHTML = opStages.map(s => {
         const cls = s.id === currentStage ? 'current' : (s.id < currentStage ? 'done' : '');
         return `<div class="tl-chip ${cls}" onclick="stopPlay();setStage(${s.id})">${s.short}</div>`;
       }).join('');
 
       const scWrap = document.getElementById('stage-cards-wrap');
-      scWrap.innerHTML = STAGES.map(s => {
+      scWrap.innerHTML = opStages.map(s => {
         const cls = s.id === currentStage ? 'current' : (s.id < currentStage ? 'done' : '');
         return `<div class="stage-card ${cls}" onclick="stopPlay();setStage(${s.id})"><strong>${s.id}. ${s.name}</strong>${s.desc}</div>`;
       }).join('');
@@ -2503,7 +2832,7 @@
         { prefix: '4.', title: 'CAP. 4 — MONTAJE TORRE, TOLVA Y POLVOS (Etapa 3)' },
         { prefix: '5.', title: 'CAP. 5 — REDES ACEITE Y NEUMÁTICA (Etapa 4)' },
         { prefix: '6.', title: 'CAP. 6 — CONTROL Y SENSORES (Etapa 4)' },
-        { prefix: '7.', title: 'CAP. 7 — ENSACADORA Y BIG BAG (Etapa 5)' },
+        { prefix: '7.', title: 'CAP. 7 — ENSACADORA, BIG BAG Y ENESVAL (Etapa 5)' },
         { prefix: '2.', title: 'CAP. 2 — ENTREGA BODEGA SAN ISIDRO (Obligatorio)' }
       ];
       let html = '';
@@ -2514,7 +2843,7 @@
         list.forEach(it => {
           const c = getItemCost(it, currentOption);
           const inc = isItemIncluded(it, currentOption);
-          const st = EDT_STAGE_MAP[it.edt] || 0;
+          const st = getStageForItem(it.edt, currentOption);
           let cls = 'item';
           if (!inc) cls += ' excluded';
           else if (st === currentStage) cls += ' active-stage';
@@ -2526,8 +2855,8 @@
           </tr>`;
         });
       });
-      html += `<tr class="sub"><td colspan="2">TOTAL BASE SIN IVA (${currentOption})</td><td class="num">${fmtCOP(totalBase)}</td></tr>`;
-      html += `<tr class="tot"><td colspan="2">GRAN TOTAL FASE 1 CON IVA</td><td class="num">${fmtCOP(totalConIva)}</td></tr>`;
+      html += `<tr class="sub"><td colspan="2">TOTAL BASE SIN IVA (${currentOption})</td><td class="num">${isImp ? '~' : ''}${fmtCOP(totalBase)}</td></tr>`;
+      html += `<tr class="tot"><td colspan="2">GRAN TOTAL FASE 1 ${isImp ? '(EST.)' : 'CON IVA'}</td><td class="num">${isImp ? '~' : ''}${fmtCOP(totalConIva)}</td></tr>`;
       document.getElementById('edt-tbody').innerHTML = html;
 
       updateLabelVis();
@@ -2552,16 +2881,31 @@
       }
 
       if (animOn && currentStage >= 6) {
-        simOutSacks.forEach((s, idx) => {
-          const cycle = ((clock * 0.55 + idx * 0.33) % 1);
-          s.position.x = 20.6 - cycle * 2.55;
-        });
-        bbBody.scale.y = 0.94 + 0.06 * Math.sin(clock * 2.2);
+        if (g712.visible) {
+          simOutSacks.forEach((s, idx) => {
+            const cycle = ((clock * 0.55 + idx * 0.33) % 1);
+            s.position.x = -3.15 - cycle * 2.55;
+          });
+        }
+        if (g721.visible) bbBody.scale.y = 0.94 + 0.06 * Math.sin(clock * 2.2);
+        if (g731.visible) bbEnBody.scale.y = 0.94 + 0.06 * Math.sin(clock * 2.2);
         if (g47.visible) {
           const cyc = (Math.sin(clock * 2.0) * 0.5 + 0.5);
           sensorLedB.scale.setScalar(0.95 + 0.25 * cyc);
           sensorLedALow.scale.setScalar(cyc < 0.5 ? 1.35 : 0.85);
           sensorLedAHigh.scale.setScalar(cyc >= 0.5 ? 1.35 : 0.85);
+        }
+        if (g732.visible) {
+          turnTable.rotation.y += 0.022;
+          filmCarriage.position.y = 1.35 + Math.sin(clock * 1.5) * 0.72;
+          palCar.position.x = pxEn + Math.sin(clock * 2.0) * 0.45;
+          animSacks.forEach((s, i) => {
+            const u = (clock * 0.32 + i * 0.25) % 1;
+            const x = 15.4 - u * 3.4;
+            s.position.x = x;
+            s.position.y = 0.78 + (15.4 - x) * 0.50;
+            s.rotation.z = -0.48;
+          });
         }
       }
 
@@ -2584,40 +2928,50 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    // Parámetros URL para verificación automatizada (?op=Op3&step=6&clean=1&view=tapas)
+    // Comunicación instantánea desde presentacion_ceo.html (sin recargar WebGL)
+    window.addEventListener('message', (ev) => {
+      const msg = ev.data;
+      if (!msg || msg.type !== 'setOption') return;
+      if (msg.op) setOption(msg.op);
+      if (typeof msg.step === 'number') setStage(msg.step);
+      if (msg.view) applyViewImmediate(msg.view);
+    });
+
+    function applyViewImmediate(v) {
+      if (v === 'caracol') { camera.position.set(29.0, 8.2, 7.6); controls.target.set(25.8, 3.2, 4.6); }
+      else if (v === 'traspaso') { camera.position.set(17.2, 3.7, 4.9); controls.target.set(23.5, 3.3, 6.2); }
+      else if (v === 'oficinas') { camera.position.set(11.8, 9.2, 12.6); controls.target.set(2.5, 4.2, 5.0); }
+      else if (v === 'oficinas_top') { camera.position.set(2.8, 13.8, 3.6); controls.target.set(2.4, 2.8, 2.9); }
+      else if (v === 'oficinas_u') { camera.position.set(8.6, 10.2, 2.8); controls.target.set(2.1, 3.2, 2.3); }
+      else if (v === 'fachada') { camera.position.set(-10.5, 5.8, 12.2); controls.target.set(1.5, 3.6, 4.8); }
+      else if (v === 'tapas') { camera.position.set(13.8, 2.2, 3.8); controls.target.set(12.4, 0.05, 0.62); }
+      else if (v === 'empaque') { camera.position.set(13.5, 5.6, 13.2); controls.target.set(20.6, 1.8, 6.8); }
+      else if (v === 'mueble') { camera.position.set(17.5, 9.2, 14.5); controls.target.set(23.3, 3.8, 6.6); }
+      else if (v === 'top') { camera.position.set(15.5, 34.0, 5.01); controls.target.set(15.5, 0.0, 5.0); }
+      else if (v === 'iso') { camera.position.set(14.0, 22.0, 23.0); controls.target.set(17.5, 2.2, 5.2); }
+    }
+
+    // Parámetros URL (?op=Op1..Op6&step=0..6&clean=1&embed=1&noracks=1&view=...)
     const params = new URLSearchParams(window.location.search);
     const reqOp = params.get('op');
-    if (reqOp) {
-      if (reqOp === 'Op5B' || reqOp === 'Op5A') currentOption = 'Op3';
-      else if (reqOp === 'Op4A' || reqOp === 'Op4B') currentOption = 'Op1';
-      else if (OPTION_LABELS[reqOp]) currentOption = reqOp;
-    }
     if (params.get('step') !== null) currentStage = Math.max(0, Math.min(6, parseInt(params.get('step'), 10) || 0));
-    setOption(currentOption);
-    setStage(currentStage);
-    if (params.get('clean') === '1') minimizeAllPanels();
-    if (params.get('view') === 'caracol') {
-      camera.position.set(29.0, 8.2, 7.6);
-      controls.target.set(25.8, 3.2, 4.6);
-    } else if (params.get('view') === 'traspaso') {
-      camera.position.set(17.2, 3.7, 4.9);
-      controls.target.set(23.5, 3.3, 6.2);
-    } else if (params.get('view') === 'oficinas') {
-      camera.position.set(11.8, 9.2, 12.6);
-      controls.target.set(2.5, 4.2, 5.0);
-    } else if (params.get('view') === 'oficinas_top') {
-      camera.position.set(2.8, 13.8, 3.6);
-      controls.target.set(2.4, 2.8, 2.9);
-    } else if (params.get('view') === 'oficinas_u') {
-      camera.position.set(8.6, 10.2, 2.8);
-      controls.target.set(2.1, 3.2, 2.3);
-    } else if (params.get('view') === 'fachada') {
-      camera.position.set(-10.5, 5.8, 12.2);
-      controls.target.set(1.5, 3.6, 4.8);
-    } else if (params.get('view') === 'tapas') {
-      camera.position.set(13.8, 2.2, 3.8);
-      controls.target.set(12.4, 0.05, 0.62);
+    if (params.get('noracks') === '1') {
+      layerMask.racks = false;
+      document.getElementById('chk-racks').checked = false;
+      document.getElementById('chk-lbl-rk').checked = false;
     }
+    setOption(reqOp || currentOption);
+    setStage(currentStage);
+    if (params.get('embed') === '1') {
+      const back = document.getElementById('link-back-pres');
+      if (back) back.style.display = 'none';
+      toggleTopbar(false);
+      toggleLeftPanel(false);
+      toggleRightPanel(false);
+      toggleTimeline(true);
+    }
+    if (params.get('clean') === '1') minimizeAllPanels();
+    if (params.get('view')) applyViewImmediate(params.get('view'));
 
     animate();
   </script>
