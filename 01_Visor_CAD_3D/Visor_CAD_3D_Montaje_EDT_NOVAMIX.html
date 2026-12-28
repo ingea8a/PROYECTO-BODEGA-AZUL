@@ -2748,21 +2748,255 @@
     waveMeshes.push(pWave711);
     registerItem(g711, 'edt_7_1_1', '7.1.1', 'EDT 7.1.1 · Mini-Tolva Reempaque Big Bag (H=90 cm)', 'Tolva superior verde de reempaque sobre Tolva A con extracción de polvos. Incluida en Opción 1.', [18.8, 6.8, 2.0], [xTA, yPlat + 1.0, zTA], '<b>7.1.1</b> Mini-Tolva 90cm', 'edt');
 
-    // EDT 7.1.2 / 7.1.3 — Ensacadora 25 kg (coordenadas LOCALES: se ubica bajo Mezcladora en Op1/Op2 y bajo Tolva B en Op3/Op4/Op5!)
+    // EDT 7.1.2 / 7.1.3 — Línea de Ensaque PESA PACK / JJ & CIA (EB-30-DS-AC + BC-300-50-AC + PC-F900AT-AC + BTI-250-60-AC, 6,994 m)
+    // Coordenadas LOCALES: (0,0,0) = piso bajo el centro de descarga de la tolva activa; -X = avance hacia puerta de bodega.
     const g712 = getEdtGroup('7.1.2');
     const zs = zTA;
-    g712.add(cyl(0.11, 0.11, 2.20, M.greenEq, -1.05, 2.55, 0, 0, Math.PI / 2));
-    g712.add(box(1.02, 2.12, 0.90, M.greenEq, -2.40, 1.06, 0));
-    g712.add(box(2.70, 0.50, 0.46, M.yellow, -4.25, 0.44, 0));
-    g712.add(box(1.18, 0.14, 0.98, M.wood, -6.30, 0.12, 0));
-    const simOutSacks = [];
-    for (let i = 0; i < 3; i++) {
-      const ms = box(0.45, 0.19, 0.34, M.bag, -3.25 - i * 0.9, 0.80, 0);
-      g712.add(ms);
-      simOutSacks.push(ms);
+
+    function createSculptedSack(w, h, d, mat, upright) {
+      const sg = new THREE.Group();
+      const bodyGeo = new THREE.SphereGeometry(0.5, 16, 12);
+      bodyGeo.scale(w, h, d);
+      const body = new THREE.Mesh(bodyGeo, mat);
+      body.castShadow = true; body.receiveShadow = true;
+      sg.add(body);
+      if (upright) {
+        // Pliegue/costura superior e inferior realista de saco de rafia 25 kg
+        sg.add(box(w * 0.30, 0.04, d * 0.84, mat, 0, h * 0.44, 0));
+        sg.add(box(0.028, 0.024, d * 0.86, M.ral7035, 0, h * 0.475, 0));
+        sg.add(box(w * 0.62, 0.04, d * 0.76, mat, 0, -h * 0.43, 0));
+      } else {
+        // Saco acostado sobre banda inclinada o estiba
+        sg.add(box(0.03, h * 0.34, d * 0.86, M.ral7035, -w * 0.46, 0, 0));
+        sg.add(box(0.03, h * 0.30, d * 0.86, M.ral7035, w * 0.46, 0, 0));
+      }
+      return sg;
     }
+
+    function buildPesapackEB30Line(parent) {
+      const simHorizSacks = [];
+      const simInclSacks = [];
+      const darkRubber = M.belt;
+      const seamMat = M.darkSteel;
+
+      // -----------------------------------------------------------------------
+      // A. EB-30-DS-AC — ENSACADORA PESO BRUTO DOBLE TORNILLO
+      // -----------------------------------------------------------------------
+      // A1. Brida de acople a tolva (Y = 2,58 m) + manga flexible + tolva de admisión
+      parent.add(box(0.56, 0.05, 0.56, M.inox, 0, 2.58, 0));
+      for (let bx of [-0.23, 0, 0.23]) for (let bz of [-0.23, 0.23]) {
+        parent.add(cyl(0.014, 0.014, 0.08, seamMat, bx, 2.58, bz));
+      }
+      parent.add(box(0.42, 0.26, 0.42, darkRubber, 0, 2.43, 0));
+      parent.add(box(0.45, 0.035, 0.45, M.inox, 0, 2.50, 0));
+      parent.add(box(0.45, 0.035, 0.45, M.inox, 0, 2.34, 0));
+      parent.add(box(0.44, 0.28, 0.44, M.inoxWarm, 0, 2.18, 0));
+
+      // A2. Alimentador Doble Tornillo Inclinado (~18,5° subiendo de +X a -X)
+      const feederGrp = new THREE.Group();
+      feederGrp.position.set(0.0, 2.02, 0);
+      feederGrp.rotation.z = -0.32;
+      // Artesa principal inoxidable + dos cilindros paralelos de tornillos (grueso/fino)
+      feederGrp.add(box(2.04, 0.22, 0.34, M.inox, -0.08, 0.03, 0));
+      feederGrp.add(cyl(0.088, 0.088, 2.06, M.inoxWarm, -0.08, -0.03, -0.095, 0, Math.PI / 2));
+      feederGrp.add(cyl(0.088, 0.088, 2.06, M.inoxWarm, -0.08, -0.03, 0.095, 0, Math.PI / 2));
+      // Tapas de inspección superiores con bridas y broches rápidos
+      for (let lx of [-0.72, -0.26, 0.20, 0.66]) {
+        feederGrp.add(box(0.38, 0.035, 0.38, M.inoxWarm, lx, 0.155, 0));
+        feederGrp.add(box(0.04, 0.045, 0.42, seamMat, lx, 0.15, 0));
+      }
+      // Placas terminales bridadas
+      feederGrp.add(box(0.05, 0.34, 0.42, seamMat, 0.94, 0.01, 0));
+      feederGrp.add(box(0.05, 0.34, 0.42, seamMat, -1.10, 0.01, 0));
+      // Doble motorreductor trasero (+X -> cota ~1,61 m) + guarda de poleas negra/amarilla
+      feederGrp.add(box(0.20, 0.34, 0.44, seamMat, 1.07, 0.01, 0));
+      feederGrp.add(box(0.22, 0.26, 0.03, M.yellow, 1.07, 0.01, 0.23));
+      feederGrp.add(box(0.22, 0.26, 0.03, M.yellow, 1.07, 0.01, -0.23));
+      for (let mz of [-0.11, 0.11]) {
+        feederGrp.add(cyl(0.095, 0.095, 0.28, M.ral5002, 1.30, 0.02, mz, 0, Math.PI / 2));
+        feederGrp.add(cyl(0.075, 0.088, 0.08, seamMat, 1.18, 0.02, mz, 0, Math.PI / 2));
+        feederGrp.add(cyl(0.088, 0.070, 0.05, seamMat, 1.46, 0.02, mz, 0, Math.PI / 2));
+      }
+      parent.add(feederGrp);
+
+      // A3. Cabezal Vertical Pesador y Mordazas Neumáticas (suspendido en X = -1,12)
+      const xH = -1.12;
+      parent.add(box(0.44, 0.36, 0.44, M.inox, xH, 2.38, 0));
+      parent.add(box(0.48, 0.04, 0.48, seamMat, xH, 2.57, 0));
+      // Actuador neumático vertical superior (cota máx = 2,93 m, ref. Detalle B: 2926 mm)
+      parent.add(cyl(0.055, 0.055, 0.34, M.inox, xH, 2.75, 0));
+      parent.add(cyl(0.068, 0.068, 0.04, seamMat, xH, 2.91, 0));
+      parent.add(cyl(0.068, 0.068, 0.04, seamMat, xH, 2.60, 0));
+      parent.add(cyl(0.020, 0.020, 0.10, M.ral7035, xH, 2.94, 0));
+      // Marco exterior de celdas de carga (báscula)
+      for (let sz of [-0.26, 0.26]) {
+        parent.add(box(0.06, 0.90, 0.05, seamMat, xH, 2.10, sz));
+        parent.add(box(0.32, 0.06, 0.05, seamMat, xH, 1.68, sz));
+      }
+      parent.add(box(0.10, 0.06, 0.56, seamMat, xH, 2.52, 0));
+      // Boquilla cónica de ensaque + cilindros neumáticos + mordazas negras
+      parent.add(cyl(0.16, 0.115, 0.44, M.inox, xH, 1.98, 0));
+      parent.add(cyl(0.115, 0.095, 0.28, M.inoxWarm, xH, 1.62, 0));
+      parent.add(cyl(0.135, 0.135, 0.05, seamMat, xH, 1.48, 0));
+      for (let sz of [-0.19, 0.19]) {
+        parent.add(cyl(0.032, 0.032, 0.26, M.ral5002, xH + 0.08, 1.78, sz));
+        parent.add(cyl(0.012, 0.012, 0.16, M.inox, xH + 0.08, 1.62, sz));
+        parent.add(box(0.22, 0.18, 0.045, darkRubber, xH, 1.54, sz * 0.72));
+      }
+      // Tablero / Indicador digital de peso en brazo articulado
+      parent.add(box(0.04, 0.04, 0.22, seamMat, xH, 1.92, 0.34));
+      parent.add(box(0.24, 0.30, 0.14, M.ral7035, xH, 1.88, 0.48));
+      parent.add(box(0.16, 0.08, 0.02, new THREE.MeshBasicMaterial({ color: 0x0f172a }), xH, 1.95, 0.555));
+      parent.add(box(0.035, 0.035, 0.02, new THREE.MeshBasicMaterial({ color: 0x22c55e }), xH - 0.04, 1.82, 0.555));
+      parent.add(box(0.035, 0.035, 0.02, new THREE.MeshBasicMaterial({ color: 0xef4444 }), xH + 0.04, 1.82, 0.555));
+
+      // A4. Pórtico independiente rígido de soporte de la ensacadora (no carga a la tolva)
+      for (let sz of [-0.46, 0.46]) {
+        parent.add(box(0.08, 2.66, 0.08, seamMat, -0.66, 1.33, sz));
+        parent.add(box(0.22, 0.03, 0.22, M.redCab, -0.66, 0.015, sz));
+        parent.add(box(0.56, 0.08, 0.08, seamMat, -0.90, 2.64, sz));
+      }
+      parent.add(box(0.08, 0.08, 1.00, seamMat, -0.66, 2.64, 0));
+      parent.add(box(0.08, 0.08, 1.00, seamMat, -1.12, 2.64, 0));
+      // Saco 25 kg colgado en boquilla siendo llenado
+      const hangBag = createSculptedSack(0.26, 0.68, 0.36, M.bag, true);
+      hangBag.position.set(xH, 1.06, 0);
+      parent.add(hangBag);
+
+      // -----------------------------------------------------------------------
+      // B. BC-300-50-AC — BANDA DE COSTURA HORIZONTAL (3,000 m, Y = 0,52 m)
+      // -----------------------------------------------------------------------
+      const bcStart = -0.85, bcEnd = -3.85, bcLen = 3.00, bcMid = (bcStart + bcEnd) / 2;
+      for (let sz of [-0.24, 0.24]) {
+        parent.add(box(bcLen, 0.12, 0.04, M.ral7035, bcMid, 0.50, sz));
+        // Barandas guía regulables de inox para mantener los sacos parados
+        parent.add(cyl(0.013, 0.013, bcLen - 0.10, M.inox, bcMid, 0.78, sz * 0.94, 0, Math.PI / 2));
+        parent.add(cyl(0.013, 0.013, bcLen - 0.10, M.inox, bcMid, 1.00, sz * 0.94, 0, Math.PI / 2));
+        for (let sx of [-1.08, -1.92, -2.76, -3.60]) {
+          parent.add(box(0.028, 0.52, 0.028, seamMat, sx, 0.76, sz * 0.98));
+        }
+      }
+      // Banda de caucho verde + rodillos extremos + motorreductor lateral
+      parent.add(box(bcLen - 0.04, 0.032, 0.42, M.greenEq, bcMid, 0.54, 0));
+      parent.add(cyl(0.064, 0.064, 0.48, seamMat, bcStart, 0.51, 0, Math.PI / 2, 0));
+      parent.add(cyl(0.064, 0.064, 0.48, seamMat, bcEnd, 0.51, 0, Math.PI / 2, 0));
+      parent.add(cyl(0.085, 0.085, 0.24, M.ral5002, -3.72, 0.48, -0.36, Math.PI / 2, 0));
+      parent.add(box(0.18, 0.16, 0.06, M.yellow, -3.78, 0.49, -0.26));
+      // 3 pares de patas tubulares con niveladores y riostras horizontales
+      for (let lx of [-1.05, -2.35, -3.65]) {
+        for (let sz of [-0.22, 0.22]) {
+          parent.add(box(0.055, 0.46, 0.055, seamMat, lx, 0.26, sz));
+          parent.add(cyl(0.045, 0.048, 0.03, seamMat, lx, 0.015, sz));
+        }
+        parent.add(box(0.04, 0.04, 0.44, seamMat, lx, 0.18, 0));
+      }
+      for (let sz of [-0.22, 0.22]) {
+        parent.add(box(2.60, 0.04, 0.04, seamMat, -2.35, 0.18, sz));
+      }
+      // 3 sacos parados animados desplazándose por BC-300 hacia la cosedora
+      for (let i = 0; i < 3; i++) {
+        const sb = createSculptedSack(0.24, 0.64, 0.34, M.bag, true);
+        sb.position.set(-1.55 - i * 0.78, 0.87, 0);
+        parent.add(sb);
+        simHorizSacks.push(sb);
+      }
+
+      // -----------------------------------------------------------------------
+      // C. PC-F900AT-AC — PEDESTAL DE COSTURA INDUSTRIAL (cerca de X = -2,35)
+      // -----------------------------------------------------------------------
+      const pedGrp = new THREE.Group();
+      pedGrp.position.set(-2.35, 0, -0.56);
+      // Base pesada con 4 patas niveladoras
+      pedGrp.add(box(0.56, 0.06, 0.56, seamMat, 0, 0.05, 0));
+      for (let px of [-0.24, 0.24]) for (let pz of [-0.24, 0.24]) {
+        pedGrp.add(cyl(0.04, 0.045, 0.03, seamMat, px, 0.015, pz));
+      }
+      // Columna vertical + volante superior + barra T aérea (ref. Detalle B)
+      pedGrp.add(box(0.11, 1.86, 0.11, M.ral7035, 0, 0.99, 0));
+      pedGrp.add(cyl(0.095, 0.095, 0.024, seamMat, 0, 1.94, 0));
+      pedGrp.add(box(0.04, 0.12, 0.04, seamMat, 0, 2.00, 0));
+      pedGrp.add(box(1.12, 0.032, 0.032, seamMat, 0, 2.05, 0));
+      // Brazo voladizo + cabezal cosedor industrial + 2 conos de hilo blanco + tablero exterior
+      const armGrp = new THREE.Group();
+      armGrp.add(box(0.24, 0.34, 0.18, M.ral7035, 0, 1.18, -0.14));
+      armGrp.add(cyl(0.025, 0.025, 0.04, M.redCab, 0.06, 1.24, -0.24, Math.PI / 2, 0));
+      armGrp.add(box(0.14, 0.10, 0.56, seamMat, 0, 1.38, 0.26));
+      armGrp.add(box(0.28, 0.24, 0.22, M.ral5002, 0, 1.38, 0.54));
+      armGrp.add(box(0.16, 0.14, 0.18, M.inox, 0, 1.26, 0.56));
+      armGrp.add(box(0.42, 0.05, 0.08, M.inoxWarm, 0, 1.21, 0.56));
+      // Portaconos + 2 conos de hilo
+      armGrp.add(box(0.28, 0.02, 0.14, seamMat, 0, 1.51, 0.52));
+      armGrp.add(cyl(0.022, 0.052, 0.16, M.bigbag, -0.07, 1.60, 0.52));
+      armGrp.add(cyl(0.022, 0.052, 0.16, M.bigbag, 0.07, 1.60, 0.52));
+      pedGrp.add(armGrp);
+      parent.add(pedGrp);
+
+      // -----------------------------------------------------------------------
+      // D. BTI-250-60-AC — BANDA INCLINADA DE SALIDA (2,50 m, Y = 0,52 -> 1,62 m, guarda -> 1,80 m)
+      // -----------------------------------------------------------------------
+      const incGrp = new THREE.Group();
+      incGrp.position.set(-3.85, 0.55, 0);
+      incGrp.rotation.z = -0.459; // 26,3° hacia arriba rumbo a -X
+      const incLen = 2.49;
+      // Chasis gris metálico + guardas laterales VERDES distintivas de PESA PACK
+      for (let sz of [-0.30, 0.30]) {
+        incGrp.add(box(incLen, 0.14, 0.04, M.ral7035, -incLen / 2, 0, sz));
+        incGrp.add(box(incLen - 0.04, 0.24, 0.032, M.greenEq, -incLen / 2, 0.13, sz * 1.03));
+        incGrp.add(box(incLen - 0.04, 0.03, 0.042, M.lightGreen, -incLen / 2, 0.255, sz * 1.03));
+      }
+      // Banda oscura + 10 tacos empujadores transversales
+      incGrp.add(box(incLen - 0.04, 0.032, 0.54, darkRubber, -incLen / 2, 0.05, 0));
+      for (let i = 0; i < 10; i++) {
+        const tx = -0.18 - (i / 9) * (incLen - 0.36);
+        incGrp.add(box(0.032, 0.03, 0.50, seamMat, tx, 0.08, 0));
+      }
+      // Rodillos de cabeza/cola + motorreductor superior + guarda amarilla
+      incGrp.add(cyl(0.072, 0.072, 0.60, seamMat, -0.02, 0.02, 0, Math.PI / 2, 0));
+      incGrp.add(cyl(0.072, 0.072, 0.60, seamMat, -incLen + 0.02, 0.02, 0, Math.PI / 2, 0));
+      incGrp.add(cyl(0.09, 0.09, 0.28, M.ral5002, -incLen + 0.26, -0.08, 0.42, Math.PI / 2, 0));
+      incGrp.add(box(0.24, 0.20, 0.07, M.yellow, -incLen + 0.18, -0.02, 0.34));
+      // 2 sacos acostados animados subiendo dentro del sistema local inclinado
+      for (let i = 0; i < 2; i++) {
+        const sf = createSculptedSack(0.46, 0.18, 0.34, M.bag, false);
+        sf.position.set(-0.35 - i * 1.05, 0.155, 0);
+        incGrp.add(sf);
+        simInclSacks.push(sf);
+      }
+      parent.add(incGrp);
+
+      // Patas de soporte aterrizadas en piso (Y = 0) + riostras inferiores (ref. Detalle B)
+      const legRearH = 0.72, legFrontH = 1.40;
+      for (let sz of [-0.28, 0.28]) {
+        parent.add(box(0.06, legRearH, 0.06, seamMat, -4.30, legRearH / 2 + 0.02, sz));
+        parent.add(cyl(0.05, 0.055, 0.03, seamMat, -4.30, 0.015, sz));
+        parent.add(box(0.06, legFrontH, 0.06, seamMat, -5.68, legFrontH / 2 + 0.02, sz));
+        parent.add(cyl(0.05, 0.055, 0.03, seamMat, -5.68, 0.015, sz));
+        // Larguero horizontal inferior conectando patas trasera y delantera
+        parent.add(box(1.38, 0.05, 0.05, seamMat, -4.99, 0.09, sz));
+      }
+      parent.add(box(0.05, 0.05, 0.56, seamMat, -4.30, 0.32, 0));
+      parent.add(box(0.05, 0.05, 0.56, seamMat, -5.68, 0.56, 0));
+      parent.add(box(0.05, 0.05, 0.56, seamMat, -5.68, 1.08, 0));
+
+      // Estiba de salida + 2 tendidos ordenados de sacos terminados 25 kg
+      const palX = -6.78;
+      parent.add(box(1.18, 0.14, 0.98, M.wood, palX, 0.07, 0));
+      for (let ly = 0; ly < 2; ly++) {
+        for (let sx of [-0.28, 0.28]) for (let sz of [-0.22, 0.22]) {
+          const stk = createSculptedSack(0.46, 0.17, 0.34, M.bag, false);
+          stk.position.set(palX + sx, 0.23 + ly * 0.165, sz);
+          parent.add(stk);
+        }
+      }
+
+      return { simHorizSacks, simInclSacks, pedGrp, armGrp };
+    }
+
+    const pesapackLine = buildPesapackEB30Line(g712);
+    const simHorizSacks = pesapackLine.simHorizSacks;
+    const simInclSacks = pesapackLine.simInclSacks;
     g712.position.set(xTA, 0, zTA);
-    registerItem(g712, 'edt_7_1_2', '7.1.2', 'EDT 7.1.2/7.1.3 · Ensacadora 25 kg + Puesta en Marcha', 'En Op. 1 y Op. 2 queda DIRECTAMENTE bajo la Tolva de la Mezcladora (Línea A — tal cual San Isidro). En Op. 3, 4 y 5 se reubica bajo Tolva B (Línea B).', [15.0, 4.8, 2.2], [20.2, 1.6, zs], '<b>7.1.2</b> Ensacadora 25kg', 'edt');
+    registerItem(g712, 'edt_7_1_2', '7.1.2', 'EDT 7.1.2/7.1.3 · Línea Ensacadora PESA PACK (6,99 m)', 'Modelo fiel a plano JJ & CIA: EB-30-DS-AC (doble tornillo inclinado + cabezal pesador/mordazas) + BC-300-50-AC (3,0 m) + Pedestal PC-F900AT-AC + Banda inclinada BTI-250-60-AC (2,5 m, guardas verdes). En Op. 1/2 bajo Mezcladora; en Op. 3/4/5 bajo Tolva B.', [19.8, 2.2, 12.6], [20.6, 1.4, zTB], '<b>7.1.2</b> PESA PACK EB-30', 'edt');
     const ensLblItem = labels3D.find(l => l.key === 'edt_7_1_2');
     focusMap['EDT_7.1.3'] = focusMap['edt_7_1_2'];
 
@@ -3332,20 +3566,25 @@
 
       if (isDirectMix) {
         g712.position.set(xTB, 0, zTB);
+        pesapackLine.pedGrp.position.z = -0.56;
+        pesapackLine.armGrp.scale.z = 1;
         if (ensLblItem) {
-          ensLblItem.pos.set(xTB - 2.40, 2.0, zTB);
-          ensLblItem.div.innerHTML = isOp2 ? '<b>7.1.2</b> Ensac. (1 Tolva)' : '<b>7.1.2</b> Ensac. (Bajo Mezcl.)';
+          ensLblItem.pos.set(xTB - 2.35, 2.35, zTB);
+          ensLblItem.div.innerHTML = isOp2 ? '<b>7.1.2</b> EB-30 (1 Tolva)' : '<b>7.1.2</b> EB-30 (Bajo Mezcl.)';
         }
-        focusMap['edt_7_1_2'].camPos = [15.0, 4.8, 12.2];
-        focusMap['edt_7_1_2'].tgtPos = [xTB - 2.40, 1.6, zTB];
+        focusMap['edt_7_1_2'].camPos = [18.6, 2.8, 12.8];
+        focusMap['edt_7_1_2'].tgtPos = [20.4, 1.5, zTB];
       } else {
         g712.position.set(xTA, 0, zTA);
+        // En Línea B se ubica el pedestal en lado Sur (+Z) para despejar 100% la columna Norte (21.55, 3.99)
+        pesapackLine.pedGrp.position.z = 0.56;
+        pesapackLine.armGrp.scale.z = -1;
         if (ensLblItem) {
-          ensLblItem.pos.set(xTA - 2.40, 2.0, zTA);
-          ensLblItem.div.innerHTML = '<b>7.1.2</b> Ensacadora (Línea B)';
+          ensLblItem.pos.set(xTA - 2.35, 2.35, zTA);
+          ensLblItem.div.innerHTML = '<b>7.1.2</b> EB-30 (Línea B)';
         }
-        focusMap['edt_7_1_2'].camPos = [15.0, 4.8, 2.2];
-        focusMap['edt_7_1_2'].tgtPos = [xTA - 2.40, 1.6, zTA];
+        focusMap['edt_7_1_2'].camPos = [16.4, 2.9, 8.6];
+        focusMap['edt_7_1_2'].tgtPos = [21.2, 1.4, zTA];
       }
 
       // 1. Visibilidad 3D por opción, etapa y capa
@@ -3357,9 +3596,9 @@
         rule.group.visible = inc && (currentStage >= stageReq) && layerOn;
       });
 
-      // Sincronizar partículas GPU con los equipos activos
+      // Sincronizar partículas GPU con los equipos activos (descarga dentro de la boquilla de EB-30)
       pFlowPts.visible = g712.visible && currentStage >= 6;
-      pFlowPts.position.set(isDirectMix ? xTB - 0.15 : xTA - 0.15, 2.65, isDirectMix ? zTB : zTA);
+      pFlowPts.position.set((isDirectMix ? xTB : xTA) - 1.12, 2.02, isDirectMix ? zTB : zTA);
       pBBFlowPts.visible = (g721.visible || g731.visible) && currentStage >= 6;
       pAugerPts.visible = g47.visible && currentStage >= 6;
       pDustPts.visible = currentStage >= 1;
@@ -3464,9 +3703,13 @@
         waveTimeUniform.value = clock;
         particleTimeUniform.value = clock;
         if (g712.visible) {
-          simOutSacks.forEach((s, idx) => {
-            const cycle = ((clock * 0.55 + idx * 0.33) % 1);
-            s.position.x = -3.15 - cycle * 2.55;
+          simHorizSacks.forEach((s, idx) => {
+            const u = ((clock * 0.24 + idx * 0.333) % 1);
+            s.position.x = -1.35 - u * 2.30;
+          });
+          simInclSacks.forEach((s, idx) => {
+            const u = ((clock * 0.28 + idx * 0.50) % 1);
+            s.position.x = -0.22 - u * 1.98;
           });
         }
         if (g721.visible) bbBody.scale.y = 0.96 + 0.04 * Math.sin(clock * 2.2);
@@ -3531,6 +3774,8 @@
       else if (v === 'fachada') { camera.position.set(-10.5, 5.8, 12.2); controls.target.set(1.5, 3.6, 4.8); }
       else if (v === 'tapas') { camera.position.set(13.8, 2.2, 3.8); controls.target.set(12.4, 0.05, 0.62); }
       else if (v === 'empaque') { camera.position.set(13.5, 5.6, 13.2); controls.target.set(20.6, 1.8, 6.8); }
+      else if (v === 'ensacadora') { camera.position.set(18.6, 2.8, 12.8); controls.target.set(20.4, 1.5, 7.25); }
+      else if (v === 'ensacadora_b') { camera.position.set(16.4, 2.9, 8.6); controls.target.set(21.2, 1.4, 4.75); }
       else if (v === 'mueble') { camera.position.set(17.5, 9.2, 14.5); controls.target.set(23.3, 3.8, 6.6); }
       else if (v === 'top') { camera.position.set(15.5, 34.0, 5.01); controls.target.set(15.5, 0.0, 5.0); }
       else if (v === 'iso') { camera.position.set(14.0, 22.0, 23.0); controls.target.set(17.5, 2.2, 5.2); }
