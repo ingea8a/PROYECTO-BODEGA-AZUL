@@ -109,3 +109,13 @@ Script generador: [`01_Visor_CAD_3D/scripts/build_faithful_cad.py`](./01_Visor_C
 - **Reglas completas:** [`FLUJO_DE_TRABAJO_IA.md`](./FLUJO_DE_TRABAJO_IA.md) (leerlo justo después de este documento).
 - **Regla corta:** antes de cada tarea `git pull origin main`; cada frente en su propia rama `tarea/nombre-corto`; se fusiona a `main` solo por Pull Request revisado por el usuario. Nadie edita `main` directamente.
 - **Portal en línea (GitHub Pages, rama `main`, carpeta raíz):** `https://ingea8a.github.io/PROYECTO-BODEGA-AZUL/`. Todo HTML nuevo debe enlazarse en `index.html`.
+
+---
+
+## 7. Estado y cierre (actualizar en cada cierre)
+
+**Corte 29-dic-2026**
+
+- **Hecho:** portal en línea (GitHub Pages desde el 18-dic). Visor CAD 3D con las 6 opciones, capas y paneles minimizables; líneas de ensaque Pesa Pack, ENESVAL y PFT-900.1/ENF-500 modeladas; librería Three.js separada del HTML.
+- **Pendiente:** no hay una tarea abierta registrada.
+- **Siguiente paso:** el que indique Alejandro; antes de cambiar cifras, confirmar con él.

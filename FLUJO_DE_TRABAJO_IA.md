@@ -61,6 +61,13 @@ En PowerShell 5.1 (Windows) ejecutar los comandos uno por uno o separados con `;
 
 ---
 
+### Sesiones cortas y cierre (29-dic-2026)
+
+- Cada hilo o sesión se cierra apenas termina su trabajo. Si a los 2 o 3 días no ha terminado, se anota el cierre (hecho, pendiente, siguiente paso y archivos) en `CONTEXTO_MAESTRO.md`, sección 7, y se retoma en uno nuevo que lo lee.
+- Modelo según el nivel: ligero para leer o revisar, medio por defecto, fuerte solo para lo nuevo y difícil. La tabla completa vive en `AI-Factory-A8a` (`02-CEREBRO/equipo-ia/capacidades.md`).
+
+---
+
 ## 3. Ver todos los HTML en línea (GitHub Pages)
 
 - **Portal:** `https://ingea8a.github.io/PROYECTO-BODEGA-AZUL/` (abre `index.html`, que enlaza los visores 3D, planos, EDT y presentaciones).
